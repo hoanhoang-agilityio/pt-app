@@ -104,3 +104,36 @@ describe("listCopySourceNotesAction", () => {
     expect(result.status).toBe("error");
   });
 });
+
+describe("listCopySourceNotesAction exercise notes", () => {
+  it("returns the exercise note with each exercise", async () => {
+    const withNote: TrainingNote[] = [
+      {
+        id: 4,
+        date: "2026-11-21",
+        title: "Push",
+        note: null,
+        items: [
+          {
+            id: 9,
+            position: 0,
+            exerciseName: "Bench press",
+            exerciseRef: null,
+            muscles: null,
+            note: "Giữ lưng thẳng",
+            sets: [],
+          },
+        ],
+      },
+    ];
+
+    mocks.listTrainingNotes.mockResolvedValue(withNote);
+    const result = await listCopySourceNotesAction({ q: "lưng" });
+
+    expect(result).toEqual({ status: "success", notes: withNote });
+    expect(mocks.listTrainingNotes).toHaveBeenCalledWith(42, {
+      q: "lưng",
+      range: "all",
+    });
+  });
+});

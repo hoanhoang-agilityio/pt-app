@@ -9,6 +9,8 @@
     "skinTone": "Màu da"
   },
   "clear": "Xoá",
+  "seeMore": "Xem thêm",
+  "seeLess": "Thu gọn",
   "close": "Đóng",
   "confirm": { "cancel": "Hủy" },
   "errorFallback": {

@@ -62,13 +62,17 @@ export const getSetNotes = (item: TrainingNoteItem): SetNote[] =>
 export interface NoteSummary {
   exercises: number;
   sets: number;
+  // Exercises that carry a note of their own (set notes are counted apart).
+  notes: number;
 }
 
-// The counts behind the collapsed card ("7 bài · 21 set"): exercises, and every
-// set, since each one renders a chip (a set without values shows "Set n").
+// The counts behind the collapsed card ("7 bài · 21 set · 2 ghi chú"):
+// exercises, every set (each one renders a chip; a set without values shows
+// "Set n") and exercises with a note.
 export const summarizeNote = (note: TrainingNote): NoteSummary => ({
   exercises: note.items.length,
   sets: note.items.reduce((total, item) => total + item.sets.length, 0),
+  notes: note.items.filter((item) => item.note !== null).length,
 });
 
 // Keeps the incoming order (newest day first) and groups by day.

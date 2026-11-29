@@ -11,10 +11,19 @@ import {
   Trash2,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
+import {
+  ExpandableNoteField,
+  ExpandableNoteToggle,
+} from "@/components/common/ExpandableNoteField";
 import { IconButton } from "@/components/common/IconButton";
 import { MuscleDiagram } from "@/features/exercise-library/components/MuscleDiagram";
 import { SetRows } from "@/features/training-notes/components/SetRows";
+import {
+  EXERCISE_NOTE_COUNTER_FROM,
+  EXERCISE_NOTE_MAX,
+} from "@/features/training-notes/constants/limits";
 import {
   type ItemDraft,
   type ItemSummary,
@@ -98,6 +107,11 @@ export const NoteItemFields = ({
   const bodyId = `${id}-body`;
   const name = item.name.trim() || t("exerciseFallback", { n: index + 1 });
   const isOpen = item.open && !isCollapsed;
+  const [isNoteOpen, setIsNoteOpen] = useState(item.note.trim() !== "");
+  const [noteFocusRequest, setNoteFocusRequest] = useState(0);
+  const noteId = `${id}-note`;
+  const hasNote = item.note.trim() !== "";
+  const noteFirstLine = item.note.trim().split("\n")[0];
   const {
     attributes,
     listeners,
@@ -156,8 +170,32 @@ export const NoteItemFields = ({
                 {formatSummary(summarizeItem(item), t)}
               </span>
             )}
+            {!isOpen && hasNote && (
+              <span className="block truncate text-sm text-muted">
+                {noteFirstLine}
+              </span>
+            )}
           </span>
         </button>
+        <ExpandableNoteToggle
+          hasValue={hasNote}
+          isOpen={isNoteOpen && isOpen}
+          controlsId={noteId}
+          label={t(hasNote ? "exerciseNoteEdit" : "exerciseNoteAdd")}
+          onToggle={() => {
+            // Opening from a collapsed card expands it, so the field shows.
+            if (!isOpen) {
+              onChange({ open: true });
+              setIsNoteOpen(true);
+              setNoteFocusRequest((count) => count + 1);
+              return;
+            }
+            if (!isNoteOpen) {
+              setNoteFocusRequest((count) => count + 1);
+            }
+            setIsNoteOpen((open) => !open);
+          }}
+        />
         {isSortable && (
           <>
             <IconButton
@@ -226,6 +264,21 @@ export const NoteItemFields = ({
           </span>
           <Search className="size-5 shrink-0 text-muted" aria-hidden />
         </button>
+        <ExpandableNoteField
+          id={noteId}
+          value={item.note}
+          onChange={(note) => onChange({ note })}
+          isOpen={isNoteOpen && isOpen}
+          focusRequest={noteFocusRequest}
+          maxLength={EXERCISE_NOTE_MAX}
+          counterFrom={EXERCISE_NOTE_COUNTER_FROM}
+          placeholder={t("exerciseNotePlaceholder")}
+          labels={{
+            field: t("exerciseNoteLabel", { n: index + 1 }),
+            clear: t("exerciseNoteClear"),
+            counter: (count, max) => t("exerciseNoteCount", { count, max }),
+          }}
+        />
         <SetRows
           idPrefix={id}
           sets={item.sets}

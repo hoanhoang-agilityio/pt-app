@@ -50,7 +50,9 @@ describe("trainingNoteSchema", () => {
 
     expect(result.title).toBeNull();
     expect(result.note).toBeNull();
-    expect(result.items).toEqual([{ ...item(), exerciseRef: null }]);
+    expect(result.items).toEqual([
+      { ...item(), exerciseRef: null, note: null },
+    ]);
   });
 
   it("rejects an invalid or impossible date", () => {
@@ -98,7 +100,7 @@ describe("trainingNoteSchema", () => {
       );
 
       expect(result.items).toEqual([
-        { exerciseName: "Squat", exerciseRef: null, sets: [] },
+        { exerciseName: "Squat", exerciseRef: null, note: null, sets: [] },
       ]);
     });
 
@@ -317,5 +319,54 @@ describe("trainingNoteSchema", () => {
       expect(refOf("b:a b")).toBeNull();
       expect(refOf(7)).toBeNull();
     });
+  });
+});
+
+describe("exercise note", () => {
+  const parseNote = (value: string | null | undefined) =>
+    trainingNoteSchema.parse(note({ items: [item({ note: value })] })).items[0]
+      .note;
+
+  it("is trimmed, keeping line breaks in the middle", () => {
+    expect(parseNote("  Giữ lưng thẳng\nHạ chậm 3 giây \n ")).toBe(
+      "Giữ lưng thẳng\nHạ chậm 3 giây",
+    );
+  });
+
+  it("is null when empty, blank, null or missing", () => {
+    expect(parseNote("")).toBeNull();
+    expect(parseNote(" \n\t ")).toBeNull();
+    expect(parseNote(null)).toBeNull();
+    expect(parseNote(undefined)).toBeNull();
+  });
+
+  it("accepts exactly 300 characters and rejects 301", () => {
+    expect(parseNote("a".repeat(300))).toHaveLength(300);
+    expect(firstError(note({ items: [item({ note: "a".repeat(301) })] }))).toBe(
+      MESSAGES.EXERCISE_NOTE_TOO_LONG,
+    );
+  });
+
+  it("counts the limit after trimming", () => {
+    expect(parseNote(`  ${"a".repeat(300)}  `)).toHaveLength(300);
+  });
+
+  it("keeps the note of a named exercise that has no sets", () => {
+    const result = trainingNoteSchema.parse(
+      note({ items: [item({ sets: [], note: "Chậm" })] }),
+    );
+
+    expect(result.items).toHaveLength(1);
+    expect(result.items[0].note).toBe("Chậm");
+  });
+
+  it("rejects an exercise with only a note (no name, no sets)", () => {
+    expect(
+      firstError(
+        note({
+          items: [item(), item({ exerciseName: "", sets: [], note: "Chậm" })],
+        }),
+      ),
+    ).toBe(MESSAGES.EXERCISE_NAME_REQUIRED);
   });
 });

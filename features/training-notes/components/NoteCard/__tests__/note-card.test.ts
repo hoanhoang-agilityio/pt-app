@@ -56,6 +56,7 @@ describe("NoteCard initial state", () => {
           exerciseName: "Squat",
           exerciseRef: null,
           muscles: null,
+          note: null,
           sets: [set(1, 8), set(2, 8)],
         },
         {
@@ -64,6 +65,7 @@ describe("NoteCard initial state", () => {
           exerciseName: "Lunge",
           exerciseRef: null,
           muscles: null,
+          note: null,
           sets: [set(1, 10)],
         },
       ],
@@ -102,5 +104,48 @@ describe("NoteCard copy button", () => {
     expect(html).toMatch(
       /<button[^>]*type="button"[^>]*aria-label="Sao chép note"/,
     );
+  });
+});
+
+describe("NoteCard exercise notes", () => {
+  const item = (id: number, name: string, note: string | null) => ({
+    id,
+    position: id,
+    exerciseName: name,
+    exerciseRef: null,
+    muscles: null,
+    note,
+    sets: [set(1, 8)],
+  });
+
+  it("adds the note count to the collapsed summary", () => {
+    const html = render({
+      ...baseNote,
+      items: [
+        item(1, "Squat", "Hạ chậm 3 giây"),
+        item(2, "Lunge", null),
+        item(3, "Row", "Giữ lưng"),
+      ],
+    });
+
+    expect(html).toContain("3 bài · 3 set · 2 ghi chú");
+  });
+
+  it("leaves the summary as it was without exercise notes", () => {
+    const html = render({ ...baseNote, items: [item(1, "Squat", null)] });
+
+    expect(html).toContain("1 bài · 1 set<");
+    expect(html).not.toContain("ghi chú<");
+  });
+
+  it("renders each note under its exercise, not for exercises without one", () => {
+    const html = render({
+      ...baseNote,
+      items: [item(1, "Squat", "Hạ chậm 3 giây"), item(2, "Lunge", null)],
+    });
+
+    expect(html.match(/Hạ chậm 3 giây/g)).toHaveLength(1);
+    expect(html.indexOf("Squat")).toBeLessThan(html.indexOf("Hạ chậm 3 giây"));
+    expect(html.indexOf("Hạ chậm 3 giây")).toBeLessThan(html.indexOf("Lunge"));
   });
 });

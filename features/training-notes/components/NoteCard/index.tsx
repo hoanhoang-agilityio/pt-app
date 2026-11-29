@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { IconButton } from "@/components/common/IconButton";
+import { NoteSnippet } from "@/components/common/NoteSnippet";
 import { MuscleDiagram } from "@/features/exercise-library/components/MuscleDiagram";
 import type { TrainingNote } from "@/features/training-notes/types/training-note";
 import {
@@ -34,6 +35,7 @@ interface NoteCardProps {
 
 export const NoteCard = ({ note, onEdit, onCopy, onDelete }: NoteCardProps) => {
   const t = useTranslations("trainingNotes");
+  const tCommon = useTranslations("common");
   const [isNotesOpen, setIsNotesOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(true);
   const format: ItemFormatter = (key, values) => t(key, values);
@@ -76,6 +78,7 @@ export const NoteCard = ({ note, onEdit, onCopy, onDelete }: NoteCardProps) => {
                 {t("summary", {
                   exercises: summary.exercises,
                   sets: summary.sets,
+                  notes: summary.notes,
                 })}
               </span>
             )}
@@ -106,55 +109,64 @@ export const NoteCard = ({ note, onEdit, onCopy, onDelete }: NoteCardProps) => {
         {note.items.length > 0 && (
           <div className="@container grid gap-2 pr-2 pb-2 pl-3">
             {note.items.map((item, index) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onEdit(index)}
-                aria-label={t("editExercise", {
-                  name: item.exerciseName,
-                  count: item.sets.length,
-                })}
-                className="flex min-h-14 w-full items-center gap-2 rounded-2xl bg-bg p-3 text-left transition hover:bg-[color-mix(in_srgb,var(--fg)_8%,var(--bg))] focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:outline-none"
-              >
-                {item.muscles && (
-                  <MuscleDiagram
-                    primary={item.muscles.primary}
-                    secondary={item.muscles.secondary}
-                    className="w-12"
+              <div key={item.id} className="rounded-2xl bg-bg">
+                <button
+                  type="button"
+                  onClick={() => onEdit(index)}
+                  aria-label={t("editExercise", {
+                    name: item.exerciseName,
+                    count: item.sets.length,
+                  })}
+                  className="flex min-h-14 w-full items-center gap-2 rounded-2xl p-3 text-left transition hover:bg-[color-mix(in_srgb,var(--fg)_8%,var(--bg))] focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:outline-none"
+                >
+                  {item.muscles && (
+                    <MuscleDiagram
+                      primary={item.muscles.primary}
+                      secondary={item.muscles.secondary}
+                      className="w-12"
+                    />
+                  )}
+                  <span className="grid min-w-0 flex-1 gap-2 @min-[420px]:grid-cols-[minmax(8.75rem,1fr)_auto] @min-[420px]:items-center @min-[420px]:gap-3">
+                    <span className="min-w-0 text-sm font-semibold text-accent [overflow-wrap:anywhere]">
+                      {item.exerciseName}
+                    </span>
+                    {item.sets.length > 0 && (
+                      <span className="flex flex-wrap justify-start gap-1 @min-[420px]:justify-end">
+                        {item.sets.map((set) => {
+                          const label = formatSetChip(set, format);
+
+                          return label === null ? null : (
+                            <span
+                              key={set.position}
+                              className="inline-flex h-6 items-center rounded-full border border-line px-2 text-xs font-medium whitespace-nowrap text-fg tabular-nums"
+                            >
+                              {label}
+                              {set.note !== null && (
+                                <span
+                                  aria-hidden
+                                  className="ml-1 size-1.5 rounded-full bg-accent"
+                                />
+                              )}
+                            </span>
+                          );
+                        })}
+                      </span>
+                    )}
+                  </span>
+                  <ChevronRight
+                    className="size-5 shrink-0 text-muted"
+                    aria-hidden
+                  />
+                </button>
+                {item.note !== null && (
+                  <NoteSnippet
+                    text={item.note}
+                    seeMoreLabel={tCommon("seeMore")}
+                    seeLessLabel={tCommon("seeLess")}
+                    className="mx-3 mb-3"
                   />
                 )}
-                <span className="grid min-w-0 flex-1 gap-2 @min-[420px]:grid-cols-[minmax(8.75rem,1fr)_auto] @min-[420px]:items-center @min-[420px]:gap-3">
-                  <span className="min-w-0 text-sm font-semibold text-accent [overflow-wrap:anywhere]">
-                    {item.exerciseName}
-                  </span>
-                  {item.sets.length > 0 && (
-                    <span className="flex flex-wrap justify-start gap-1 @min-[420px]:justify-end">
-                      {item.sets.map((set) => {
-                        const label = formatSetChip(set, format);
-
-                        return label === null ? null : (
-                          <span
-                            key={set.position}
-                            className="inline-flex h-6 items-center rounded-full border border-line px-2 text-xs font-medium whitespace-nowrap text-fg tabular-nums"
-                          >
-                            {label}
-                            {set.note !== null && (
-                              <span
-                                aria-hidden
-                                className="ml-1 size-1.5 rounded-full bg-accent"
-                              />
-                            )}
-                          </span>
-                        );
-                      })}
-                    </span>
-                  )}
-                </span>
-                <ChevronRight
-                  className="size-5 shrink-0 text-muted"
-                  aria-hidden
-                />
-              </button>
+              </div>
             ))}
           </div>
         )}

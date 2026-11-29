@@ -27,6 +27,8 @@ export interface ItemDraft {
   ref: string | null;
   // Its muscles, for the diagram next to the name; not sent on save.
   muscles: ExerciseMuscles | null;
+  // Free text about the whole exercise; travels with the item on reorder.
+  note: string;
   open: boolean;
   sets: SetDraft[];
 }
@@ -61,6 +63,7 @@ export const createEmptyItem = (key: number, setKey: number): ItemDraft => ({
   name: "",
   ref: null,
   muscles: null,
+  note: "",
   open: true,
   sets: [createEmptySet(setKey)],
 });
@@ -98,6 +101,7 @@ const toDraftItem = (
     name: item.exerciseName,
     ref: item.exerciseRef,
     muscles: item.muscles,
+    note: item.note ?? "",
     open,
     sets: sets.length > 0 ? sets : [createEmptySet(next.key++)],
   };
@@ -143,8 +147,9 @@ const withoutSetNotes = (item: ItemDraft): ItemDraft => ({
 });
 
 // The form of a NEW note that starts as a copy of `note`: dated `today`, same
-// title, every exercise (name, library link, muscles) and set (kg, value,
-// unit). Set notes and the free text are not copied: they describe that day.
+// title, every exercise (name, library link, muscles, exercise note) and set
+// (kg, value, unit). Set notes and the free text are not copied: they describe
+// that day, while an exercise note is a reusable reminder.
 export const toCopyDraft = (note: TrainingNote, today: string): NoteDraft => {
   const draft = toDraft(note, today);
 
@@ -172,6 +177,7 @@ export const toInput = (draft: NoteDraft, id?: number): TrainingNoteInput => ({
   items: draft.items.map((item) => ({
     exerciseName: item.name,
     exerciseRef: item.ref,
+    note: item.note,
     sets: item.sets.map((set) => {
       const value = toNumber(set.value);
 
@@ -258,9 +264,12 @@ export const moveItem = (
   return next;
 };
 
-// A lone starter row nobody typed into: no name, nothing in any set.
+// A lone starter row nobody typed into: no name, no exercise note, nothing in
+// any set.
 const isBlankDraftItem = (item: ItemDraft) =>
-  item.name.trim() === "" && item.sets.every(isBlankDraftSet);
+  item.name.trim() === "" &&
+  item.note.trim() === "" &&
+  item.sets.every(isBlankDraftSet);
 
 // A lone blank starter row is replaced by copied exercises, so it takes no slot.
 const keepsStarter = (draft: NoteDraft) =>
@@ -270,8 +279,8 @@ const keepsStarter = (draft: NoteDraft) =>
 export const getFreeItemSlots = (draft: NoteDraft) =>
   Math.max(NOTE_MAX_ITEMS - (keepsStarter(draft) ? draft.items.length : 0), 0);
 
-// Adds exercises of old notes at the end of the form, with fresh keys and no
-// set notes. A single blank starter row is replaced instead of kept above them.
+// Adds exercises of old notes at the end of the form, with fresh keys, their
+// exercise note and no set notes. A single blank starter row is replaced instead of kept above them.
 // Only the first added exercise starts expanded. At most NOTE_MAX_ITEMS fit;
 // the rest is dropped. Returns `draft` itself when nothing is added.
 // `startKey`: the form's key counter, so keys of removed rows are not reused.

@@ -584,3 +584,141 @@ describe("exercise_ref", () => {
     expect(row.exerciseRef).toBe(`c:${id}`);
   });
 });
+
+describe("exercise note", () => {
+  const squatSets = [
+    {
+      unit: "reps" as const,
+      reps: 8,
+      durationSec: null,
+      weightKg: 80,
+      note: null,
+    },
+  ];
+  const withNotes = (...notes: (string | null | undefined)[]) =>
+    input({
+      items: notes.map((note, index) => ({
+        exerciseName: `Bài ${index}`,
+        note,
+        sets: squatSets,
+      })),
+    });
+
+  it("is saved trimmed per exercise and listed in order", async () => {
+    const result = await saveTrainingNoteAction(
+      withNotes("  Giữ lưng thẳng\nHạ chậm 3 giây  ", null, "Chậm"),
+    );
+
+    expect(result.status).toBe("success");
+    const [note] = await listTrainingNotes(alice, { today: "2026-11-25" });
+
+    expect(note.items.map((i) => [i.exerciseName, i.note])).toEqual([
+      ["Bài 0", "Giữ lưng thẳng\nHạ chậm 3 giây"],
+      ["Bài 1", null],
+      ["Bài 2", "Chậm"],
+    ]);
+    const rows = await db
+      .select({ note: adminTrainingNoteItems.note })
+      .from(adminTrainingNoteItems)
+      .orderBy(asc(adminTrainingNoteItems.position));
+
+    expect(rows.map((row) => row.note)).toEqual([
+      "Giữ lưng thẳng\nHạ chậm 3 giây",
+      null,
+      "Chậm",
+    ]);
+  });
+
+  it("stores a blank note as null", async () => {
+    await saveTrainingNoteAction(withNotes("   ", "", undefined));
+    const [note] = await listTrainingNotes(alice, { today: "2026-11-25" });
+
+    expect(note.items.map((i) => i.note)).toEqual([null, null, null]);
+  });
+
+  it("rejects more than 300 characters and saves nothing", async () => {
+    const result = await saveTrainingNoteAction(withNotes("a".repeat(301)));
+
+    expect(result).toEqual({
+      status: "error",
+      message: MESSAGES.EXERCISE_NOTE_TOO_LONG,
+    });
+    expect(await db.select().from(adminTrainingNotes)).toEqual([]);
+  });
+
+  it("is replaced, cleared and moved with its exercise on update", async () => {
+    const created = await saveTrainingNoteAction(withNotes("Một", "Hai"));
+
+    if (created.status !== "success") {
+      throw new Error("save failed");
+    }
+    await saveTrainingNoteAction({
+      ...withNotes("Hai", null),
+      id: created.id,
+    });
+    const [note] = await listTrainingNotes(alice, { today: "2026-11-25" });
+
+    expect(note.items.map((i) => i.note)).toEqual(["Hai", null]);
+  });
+
+  it("reads a legacy row (column never set) as null", async () => {
+    const [created] = await db
+      .insert(adminTrainingNotes)
+      .values({ adminId: alice, date: "2026-11-25", title: "Cũ" })
+      .returning({ id: adminTrainingNotes.id });
+
+    await db.insert(adminTrainingNoteItems).values({
+      noteId: created.id,
+      position: 0,
+      exerciseName: "Squat",
+    });
+    const [note] = await listTrainingNotes(alice, { today: "2026-11-25" });
+
+    expect(note.items[0].note).toBeNull();
+  });
+
+  it("is searched with the notes list, ignoring case and % / _", async () => {
+    await saveTrainingNoteAction(
+      input({
+        title: "A",
+        note: "",
+        items: [
+          {
+            exerciseName: "Squat",
+            note: "Lower SLOWLY for 3 seconds",
+            sets: squatSets,
+          },
+        ],
+      }),
+    );
+    await saveTrainingNoteAction(
+      input({
+        title: "B",
+        note: "",
+        items: [
+          { exerciseName: "Row", note: "100% tập trung", sets: squatSets },
+        ],
+      }),
+    );
+    await saveTrainingNoteAction(
+      input({
+        title: "C",
+        note: "",
+        items: [{ exerciseName: "Dip", sets: squatSets }],
+      }),
+    );
+    const titles = async (q: string) =>
+      (await listTrainingNotes(alice, { q })).map((n) => n.title).sort();
+
+    expect(await titles("slowly")).toEqual(["A"]);
+    expect(await titles("100%")).toEqual(["B"]);
+    expect(await titles("_")).toEqual([]);
+  });
+
+  it("does not leak into another admin's search", async () => {
+    await saveTrainingNoteAction(withNotes("bí mật"));
+    state.adminId = bob;
+
+    expect(await listTrainingNotes(bob, { q: "bí mật" })).toEqual([]);
+  });
+});

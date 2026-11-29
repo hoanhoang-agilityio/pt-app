@@ -320,6 +320,7 @@
     "REPS_RANGE": "次数需为 1 到 99 的数字",
     "TOO_MANY_SETS": "每个动作最多 20 组",
     "SET_NOTE_TOO_LONG": "每组备注最多 120 个字符",
+    "EXERCISE_NOTE_TOO_LONG": "动作备注最多 300 个字符",
     "DURATION_RANGE": "秒数需在 1 到 3600 之间",
     "WEIGHT_RANGE": "公斤需在 0 到 500 之间",
     "QUERY_INVALID": "搜索关键词无效",

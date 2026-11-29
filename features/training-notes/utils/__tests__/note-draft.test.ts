@@ -31,6 +31,7 @@ const saved: TrainingNote = {
       exerciseName: "Squat",
       exerciseRef: null,
       muscles: null,
+      note: null,
       sets: [
         {
           position: 0,
@@ -56,6 +57,7 @@ const saved: TrainingNote = {
       exerciseName: "Plank",
       exerciseRef: null,
       muscles: null,
+      note: null,
       sets: [
         {
           position: 0,
@@ -148,6 +150,7 @@ describe("toInput", () => {
       {
         exerciseName: "Squat",
         exerciseRef: null,
+        note: null,
         sets: [
           {
             unit: "reps",
@@ -168,6 +171,7 @@ describe("toInput", () => {
       {
         exerciseName: "Plank",
         exerciseRef: null,
+        note: null,
         sets: [
           {
             unit: "seconds",
@@ -264,6 +268,7 @@ describe("moveItem", () => {
     name: `Bài ${key}`,
     ref: null,
     muscles: null,
+    note: "",
     open: true,
     sets: [],
   });
@@ -413,6 +418,7 @@ describe("appendCopiedItems", () => {
       exerciseName: "Deadlift",
       exerciseRef: "b:deadlift",
       muscles: null,
+      note: null,
       sets: [
         {
           position: 0,
@@ -430,6 +436,7 @@ describe("appendCopiedItems", () => {
       exerciseName: "Row",
       exerciseRef: null,
       muscles: null,
+      note: null,
       sets: [
         {
           position: 0,
@@ -517,6 +524,21 @@ describe("appendCopiedItems", () => {
     expect(appendCopiedItems(typed, source).items).toHaveLength(3);
   });
 
+  it("keeps a single nameless item that has a typed exercise note", () => {
+    const base = toDraft(null, "2026-11-29");
+    const noted = {
+      ...base,
+      items: [{ ...base.items[0], note: "Giữ lưng thẳng" }],
+    };
+    const next = appendCopiedItems(noted, source);
+
+    expect(next.items.map((i) => i.note)).toEqual([
+      "Giữ lưng thẳng",
+      ...source.map((i) => i.note ?? ""),
+    ]);
+    expect(getFreeItemSlots(noted)).toBe(NOTE_MAX_ITEMS - 1);
+  });
+
   it("keeps several blank rows", () => {
     const base = toDraft(null, "2026-11-29");
     const two = {
@@ -561,5 +583,73 @@ describe("getFreeItemSlots", () => {
     expect(getFreeItemSlots(toDraft(saved, "2026-11-29"))).toBe(
       NOTE_MAX_ITEMS - 2,
     );
+  });
+});
+
+describe("exercise note in the draft", () => {
+  const withNote: TrainingNote = {
+    ...saved,
+    items: [
+      { ...saved.items[0], note: "Giữ lưng thẳng" },
+      { ...saved.items[1], note: null },
+    ],
+  };
+
+  it("starts empty on a new exercise and reads legacy null as empty", () => {
+    expect(toDraft(null, "2026-11-29").items[0].note).toBe("");
+    expect(toDraft(saved, "2026-11-29").items.map((i) => i.note)).toEqual([
+      "",
+      "",
+    ]);
+  });
+
+  it("loads the saved note and sends it back on save", () => {
+    const draft = toDraft(withNote, "2026-11-29");
+
+    expect(draft.items.map((i) => i.note)).toEqual(["Giữ lưng thẳng", ""]);
+    expect(toInput(draft, 7).items.map((i) => i.note)).toEqual([
+      "Giữ lưng thẳng",
+      "",
+    ]);
+  });
+
+  it("travels with its exercise when it is moved", () => {
+    const draft = toDraft(withNote, "2026-11-29");
+    const moved = moveItem(draft.items, draft.items[0].key, 1);
+
+    expect(moved.map((i) => [i.name, i.note])).toEqual([
+      ["Plank", ""],
+      ["Squat", "Giữ lưng thẳng"],
+    ]);
+  });
+
+  it("is copied by toCopyDraft while set notes and the free text are not", () => {
+    const copy = toCopyDraft(
+      {
+        ...withNote,
+        note: "Cả buổi",
+        items: [
+          {
+            ...withNote.items[0],
+            sets: [{ ...withNote.items[0].sets[0], note: "Đau vai" }],
+          },
+          withNote.items[1],
+        ],
+      },
+      "2026-11-29",
+    );
+
+    expect(copy.items.map((i) => i.note)).toEqual(["Giữ lưng thẳng", ""]);
+    expect(copy.items[0].sets[0].note).toBe("");
+    expect(copy.note).toBe("");
+  });
+
+  it("is copied by appendCopiedItems", () => {
+    const next = appendCopiedItems(toDraft(null, "2026-11-29"), [
+      { ...withNote.items[0], note: "Hạ chậm 3 giây" },
+    ]);
+
+    expect(next.items).toHaveLength(1);
+    expect(next.items[0].note).toBe("Hạ chậm 3 giây");
   });
 });

@@ -221,6 +221,11 @@ const PickerBody = ({
                       </span>
                     )}
                   </span>
+                  {item.note !== null && (
+                    <span className="line-clamp-1 text-xs text-muted italic [overflow-wrap:anywhere]">
+                      {item.note}
+                    </span>
+                  )}
                   {summary !== "" && (
                     <span className="text-[13px] text-muted tabular-nums [overflow-wrap:anywhere]">
                       {summary}

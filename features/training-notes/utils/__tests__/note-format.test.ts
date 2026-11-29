@@ -61,6 +61,7 @@ const item = (
   exerciseName,
   exerciseRef: null,
   muscles: null,
+  note: null,
   sets: withPositions(sets),
 });
 
@@ -122,13 +123,14 @@ describe("summarizeNote", () => {
       }),
     );
 
-    expect(summary).toEqual({ exercises: 3, sets: 6 });
+    expect(summary).toEqual({ exercises: 3, sets: 6, notes: 0 });
   });
 
   it("is zero for a note without exercises", () => {
     expect(summarizeNote(note(1, "2026-11-25"))).toEqual({
       exercises: 0,
       sets: 0,
+      notes: 0,
     });
   });
 
@@ -139,7 +141,21 @@ describe("summarizeNote", () => {
       note(1, "2026-11-25", { items: [item([empty, onlyNote, rep(5)])] }),
     );
 
-    expect(summary).toEqual({ exercises: 1, sets: 3 });
+    expect(summary).toEqual({ exercises: 1, sets: 3, notes: 0 });
+  });
+
+  it("counts the exercises that have a note of their own", () => {
+    const summary = summarizeNote(
+      note(1, "2026-11-25", {
+        items: [
+          { ...item([rep(10)], "Squat"), note: "Chậm" },
+          item([rep(10)], "Plank"),
+          { ...item([rep(10)], "Dip"), note: "Giữ vai" },
+        ],
+      }),
+    );
+
+    expect(summary).toEqual({ exercises: 3, sets: 3, notes: 2 });
   });
 });
 

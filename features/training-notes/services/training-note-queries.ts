@@ -78,7 +78,10 @@ export const listTrainingNotes = async (
                   .where(
                     and(
                       eq(adminTrainingNoteItems.noteId, adminTrainingNotes.id),
-                      sql`${adminTrainingNoteItems.exerciseName} LIKE ${pattern} ESCAPE '\\'`,
+                      or(
+                        sql`${adminTrainingNoteItems.exerciseName} LIKE ${pattern} ESCAPE '\\'`,
+                        sql`${adminTrainingNoteItems.note} LIKE ${pattern} ESCAPE '\\'`,
+                      ),
                     ),
                   ),
               ),
@@ -98,6 +101,7 @@ export const listTrainingNotes = async (
       position: adminTrainingNoteItems.position,
       exerciseName: adminTrainingNoteItems.exerciseName,
       exerciseRef: adminTrainingNoteItems.exerciseRef,
+      note: adminTrainingNoteItems.note,
       sets: adminTrainingNoteItems.sets,
       reps: adminTrainingNoteItems.reps,
       durationSec: adminTrainingNoteItems.durationSec,
@@ -160,6 +164,7 @@ export const listTrainingNotes = async (
             ? item.exerciseRef
             : null,
         muscles: (item.exerciseRef && muscles.get(item.exerciseRef)) || null,
+        note: item.note,
         sets: toItemSets(item, setsByItem.get(item.id) ?? []),
       })),
   }));

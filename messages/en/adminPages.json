@@ -4,15 +4,8 @@
     "title": "Overview",
     "eyebrow": "Admin · {username}",
     "workspace": "Workspace of {username}",
-    "actions": "Actions",
     "tiles": {
-      "foods": "Food library",
-      "pts": "PTs & trainees",
-      "reports": "Reports",
-      "social": "Community",
-      "messages": "Messages",
-      "notes": "Training notes",
-      "exercises": "Exercises"
+      "messages": "Messages"
     },
     "usersCard": {
       "label": "Trainees",

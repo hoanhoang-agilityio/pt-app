@@ -4,15 +4,8 @@
     "title": "概览",
     "eyebrow": "管理员 · {username}",
     "workspace": "{username} 的工作区",
-    "actions": "操作",
     "tiles": {
-      "foods": "食物库",
-      "pts": "教练与学员",
-      "reports": "举报",
-      "social": "社交",
-      "messages": "私信",
-      "notes": "训练笔记",
-      "exercises": "动作库"
+      "messages": "私信"
     },
     "usersCard": {
       "label": "学员",

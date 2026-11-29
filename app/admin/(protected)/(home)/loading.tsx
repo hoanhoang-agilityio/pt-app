@@ -16,6 +16,7 @@ import { ICON_BUTTON, SECTION_TITLE } from "@/constants/styles";
 // page opened from it (a chat would otherwise flash this dashboard skeleton).
 export default async function Loading() {
   const t = await getTranslations("adminPages.home");
+  const tTiles = await getTranslations("dashboard.homeTiles");
 
   return (
     <PageSkeleton
@@ -41,7 +42,7 @@ export default async function Loading() {
     >
       <section className="space-y-2" aria-labelledby="admin-actions-title">
         <h2 id="admin-actions-title" className={SECTION_TITLE}>
-          {t("actions")}
+          {tTiles("actions")}
         </h2>
         <div className="grid grid-cols-3 gap-2">
           {Array.from({ length: 6 }, (_, index) => (

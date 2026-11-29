@@ -51,6 +51,9 @@ export const admins = sqliteTable("admins", {
   role: text("role", { enum: ["super_admin", "pt"] }),
   // Blue tick (P1): set by the super admin; null = not verified.
   verifiedAt: integer("verified_at", { mode: "timestamp" }),
+  // Admin home tiles layout: JSON {order, hidden} of tile keys, see
+  // features/dashboard/utils/home-tiles.ts; null = the default layout.
+  homeTiles: text("home_tiles"),
   // Profile bio (P2), up to 150 characters; null = none.
   bio: text("bio"),
   // Preferred UI language (i18n): "vi" or "en", validated on write. Nullable

@@ -28,5 +28,38 @@
     "completed": "đã tập",
     "bestPrefix": "Kỷ lục mới: {best} (trước đó {previous}) · ",
     "schedule": "Lịch {date} · lúc {time}"
+  },
+  "homeTiles": {
+    "actions": "Thao tác",
+    "tiles": {
+      "foods": "Thư viện món",
+      "pts": "PT & học viên",
+      "reports": "Báo cáo",
+      "social": "Mạng xã hội",
+      "notes": "Ghi chú tập",
+      "exercises": "Bài tập",
+      "messages": "Tin nhắn"
+    },
+    "customize": {
+      "button": "Tùy chỉnh",
+      "title": "Tùy chỉnh thao tác",
+      "cancel": "Hủy",
+      "done": "Xong",
+      "hiddenTray": "Đã ẩn ({count})",
+      "hide": "Ẩn {name}",
+      "show": "Hiện lại {name}",
+      "dragHandle": "Kéo để sắp xếp {name}",
+      "reset": "Khôi phục mặc định",
+      "resetConfirm": "Đưa các thao tác về mặc định?",
+      "resetYes": "Khôi phục",
+      "resetNo": "Không",
+      "minVisible": "Cần giữ ít nhất 1 thao tác",
+      "saved": "Đã lưu bố cục",
+      "saveError": "Không lưu được bố cục. Thử lại sau.",
+      "dragStart": "Đã nhấc {name}, vị trí {position} trên {total}.",
+      "dragOver": "{name}: vị trí {position} trên {total}.",
+      "dragEnd": "Đã thả {name} ở vị trí {position} trên {total}.",
+      "dragCancel": "Đã hủy kéo {name}."
+    }
   }
 }

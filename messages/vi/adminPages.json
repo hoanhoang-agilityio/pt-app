@@ -4,15 +4,8 @@
     "title": "Tổng quan",
     "eyebrow": "Admin · {username}",
     "workspace": "Workspace của {username}",
-    "actions": "Thao tác",
     "tiles": {
-      "foods": "Thư viện món",
-      "pts": "PT & học viên",
-      "reports": "Báo cáo",
-      "social": "Mạng xã hội",
-      "messages": "Tin nhắn",
-      "notes": "Ghi chú tập",
-      "exercises": "Bài tập"
+      "messages": "Tin nhắn"
     },
     "usersCard": {
       "label": "Học viên",

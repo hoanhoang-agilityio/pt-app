@@ -47,15 +47,15 @@ Every action calls `requireAdmin()` first, validates with Zod and goes through `
 
 ## Test matrix
 
-| Area                             | Test                                                                                                                                                                         |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search ranking and normalization | `utils/__tests__/exercise-search.test.ts`: accents, case, multi-word, custom first, prefix before substring, limit, muscle filter                                            |
-| Muscle keys                      | `utils/__tests__/muscles.test.ts`: catalog names map to keys, unknown dropped, every key has a path                                                                          |
-| Ref                              | `utils/__tests__/exercise-ref.test.ts`: parse/format, rejects junk                                                                                                           |
-| Zod                              | `services/__tests__/exercise-schemas.test.ts`: limits, muscle enum, dedupe, search input                                                                                     |
-| Owner scoping                    | `services/__tests__/exercise-actions.test.ts` with the in-memory DB: create/update/delete/get scoped to admin, missing rows, photo checks, search merges custom and built-in |
-| Notes                            | `training-note-actions.test.ts`: ref saved and loaded, foreign custom ref dropped; `note-schema.test.ts`: ref parsing                                                        |
-| Catalog                          | `services/__tests__/exercise-catalog.test.ts`: 876 entries, every muscle valid                                                                                               |
+| Area | Test |
+| --- | --- |
+| Search ranking and normalization | `utils/__tests__/exercise-search.test.ts`: accents, case, multi-word, custom first, prefix before substring, limit, muscle filter |
+| Muscle keys | `utils/__tests__/muscles.test.ts`: catalog names map to keys, unknown dropped, every key has a path |
+| Ref | `utils/__tests__/exercise-ref.test.ts`: parse/format, rejects junk |
+| Zod | `services/__tests__/exercise-schemas.test.ts`: limits, muscle enum, dedupe, search input |
+| Owner scoping | `services/__tests__/exercise-actions.test.ts` with the in-memory DB: create/update/delete/get scoped to admin, missing rows, photo checks, search merges custom and built-in |
+| Notes | `training-note-actions.test.ts`: ref saved and loaded, foreign custom ref dropped; `note-schema.test.ts`: ref parsing |
+| Catalog | `services/__tests__/exercise-catalog.test.ts`: 876 entries, every muscle valid |
 
 ## Targets
 
@@ -73,14 +73,14 @@ Server actions plus the photo route handler, as built here. Deploy needs only th
 
 REST (all behind the admin/PT JWT guard, owner-scoped by `adminId` taken from the token):
 
-| Endpoint                               | Purpose                                                                                                                                 |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Endpoint | Purpose |
+| --- | --- |
 | `GET /exercises?q&muscle&source&limit` | Same search as `searchExercises`; built-ins come from the bundled catalog (loaded once into memory at boot), custom rows from Postgres. |
-| `GET /exercises/:ref`                  | `b:<id>` from the catalog, `c:<id>` from Postgres; 404 when missing or not owned.                                                       |
-| `POST /exercises`                      | Create a custom exercise (multipart or base64 photo).                                                                                   |
-| `PATCH /exercises/:id`                 | Update; `photo: null` removes.                                                                                                          |
-| `DELETE /exercises/:id`                | Delete a custom exercise; note items keep their name.                                                                                   |
-| `GET /exercises/:id/photo`             | Photo bytes. In production prefer object storage (S3-compatible) with a signed URL instead of a bytea column.                           |
+| `GET /exercises/:ref` | `b:<id>` from the catalog, `c:<id>` from Postgres; 404 when missing or not owned. |
+| `POST /exercises` | Create a custom exercise (multipart or base64 photo). |
+| `PATCH /exercises/:id` | Update; `photo: null` removes. |
+| `DELETE /exercises/:id` | Delete a custom exercise; note items keep their name. |
+| `GET /exercises/:id/photo` | Photo bytes. In production prefer object storage (S3-compatible) with a signed URL instead of a bytea column. |
 
 TypeORM entity `ExerciseLibrary`: `id serial`, `adminId int` (indexed, `ManyToOne(() => Admin)`), `name varchar(80)`, `primaryMuscles text[]` and `secondaryMuscles text[]` (native arrays instead of JSON text), `equipment varchar nullable`, `instructions text nullable`, photo metadata plus key/bytea, `createdAt`, `updatedAt`. The training note item entity gets `exerciseRef varchar nullable`. A `GET /exercises` response page of 30 rows keeps the picker fast on mobile data. Search uses `unaccent` + `ILIKE` (or `pg_trgm`) in Postgres, with the same ranking applied in SQL (`ORDER BY custom DESC, prefix DESC, name`).
 

@@ -9,8 +9,12 @@ import {
   SETS_PER_ITEM_MAX,
 } from "@/features/training-notes/constants/limits";
 import { saveTrainingNoteAction } from "@/features/training-notes/services/training-note-actions";
-import type { TrainingNote } from "@/features/training-notes/types/training-note";
+import type {
+  TrainingNote,
+  TrainingNoteItem,
+} from "@/features/training-notes/types/training-note";
 import {
+  appendCopiedItems,
   createEmptyItem,
   createSetFrom,
   getNextKey,
@@ -18,12 +22,15 @@ import {
   moveItem as reorderItems,
   type NoteDraft,
   type SetDraft,
+  toCopyDraft,
   toDraft,
   toInput,
 } from "@/features/training-notes/utils/note-draft";
 import { trainingNoteSchema } from "@/features/training-notes/utils/note-schema";
 
 const MOVED_TOAST_ID = "training-note-moved";
+// How long the exercises just copied in stay highlighted.
+const HIGHLIGHT_MS = 1500;
 
 export const useNoteForm = (
   note: TrainingNote | null,
@@ -31,11 +38,17 @@ export const useNoteForm = (
   onDone: () => void,
   // Which exercise of an existing note starts expanded.
   openIndex = 0,
+  // An old note to start from: the form is a NEW note filled with its copy.
+  copyFrom: TrainingNote | null = null,
 ) => {
   const t = useTranslations("trainingNotes.form");
   const [draft, setDraft] = useState<NoteDraft>(() =>
-    toDraft(note, today, openIndex),
+    copyFrom ? toCopyDraft(copyFrom, today) : toDraft(note, today, openIndex),
   );
+  // The note the form was copied from, until the copy is discarded.
+  const [copiedFrom, setCopiedFrom] = useState(copyFrom);
+  // Keys of the exercises just copied in, shown highlighted for a moment.
+  const [highlightedKeys, setHighlightedKeys] = useState<number[]>([]);
   const [error, setError] = useState<string>();
   const [isPending, startTransition] = useTransition();
   // One counter for item and set keys.
@@ -47,6 +60,15 @@ export const useNoteForm = (
   useEffect(() => {
     itemsRef.current = draft.items;
   }, [draft.items]);
+
+  useEffect(() => {
+    if (highlightedKeys.length === 0) {
+      return;
+    }
+    const id = setTimeout(() => setHighlightedKeys([]), HIGHLIGHT_MS);
+
+    return () => clearTimeout(id);
+  }, [highlightedKeys]);
 
   const newItem = () => createEmptyItem(nextKey.current++, nextKey.current++);
 
@@ -111,6 +133,33 @@ export const useNoteForm = (
       // The form always keeps one row to type into.
       return { ...current, items: items.length > 0 ? items : [newItem()] };
     });
+
+  // Adds exercises copied from old notes; a lone blank starter row is replaced.
+  const addCopiedItems = (items: TrainingNoteItem[]) => {
+    const next = appendCopiedItems(draft, items);
+
+    if (next === draft) {
+      return;
+    }
+    nextKey.current = Math.max(nextKey.current, getNextKey(next));
+    setDraft(next);
+    setHighlightedKeys(
+      next.items
+        .filter((item) => !draft.items.some((old) => old.key === item.key))
+        .map((item) => item.key),
+    );
+  };
+
+  // Back to an empty new note: what was copied is dropped.
+  const discardCopy = () => {
+    const empty = toDraft(null, today);
+
+    nextKey.current = getNextKey(empty);
+    setDraft(empty);
+    setCopiedFrom(null);
+    setHighlightedKeys([]);
+    setError(undefined);
+  };
 
   // Moves an exercise to `toIndex`; false when nothing moved. The order is
   // read from a ref that a move updates at once, so two quick taps in one
@@ -180,6 +229,8 @@ export const useNoteForm = (
 
   return {
     draft,
+    copiedFrom,
+    highlightedKeys,
     error,
     isPending,
     canAddItem: draft.items.length < NOTE_MAX_ITEMS,
@@ -190,6 +241,8 @@ export const useNoteForm = (
     removeSet,
     addItem,
     removeItem,
+    addCopiedItems,
+    discardCopy,
     moveItem,
     moveItemBy,
     submit,

@@ -28,6 +28,7 @@
     "chipSet": "Set {n}"
   },
   "edit": "Edit note: {title}",
+  "copy": "Copy note",
   "delete": "Delete note",
   "deleteTitle": "Delete this note?",
   "deleteDescription": "The note and its exercises will be deleted for good.",
@@ -91,7 +92,10 @@
     "exercisePick": "Pick exercise {n}",
     "exerciseHint": "Tap to pick from the library or type a name",
     "exerciseLinked": "In the library",
-    "exerciseEmpty": "Pick or type an exercise name"
+    "exerciseEmpty": "Pick or type an exercise name",
+    "copiedFrom": "Copied from “{title}” · {date}",
+    "discardCopy": "Discard",
+    "pickFromOldNote": "Take from an old note"
   },
   "notesToggle": "{count} notes",
   "setNoteLabel": "{name} · set {n}",
@@ -99,5 +103,20 @@
   "collapse": "Collapse note: {title}",
   "expand": "Expand note: {title}",
   "summary": "{exercises, plural, one {# exercise} other {# exercises}} · {sets, plural, one {# set} other {# sets}}",
-  "editExercise": "Edit {name}, {count, plural, one {# set} other {# sets}}"
+  "editExercise": "Edit {name}, {count, plural, one {# set} other {# sets}}",
+  "picker": {
+    "title": "Take exercises from an old note",
+    "searchLabel": "Search notes or exercises",
+    "searchPlaceholder": "Search notes or exercises",
+    "exerciseCount": "{count, plural, one {# exercise} other {# exercises}}",
+    "chosenCount": "{count} selected",
+    "selectNote": "Select whole note",
+    "alreadyInNote": "Already in this note",
+    "add": "Add {count, plural, one {# exercise} other {# exercises}}",
+    "limit": "At most {max} exercises per note",
+    "empty": "No notes to take exercises from yet.",
+    "noResult": "No matching notes or exercises.",
+    "loadFailed": "Could not load your notes.",
+    "retry": "Try again"
+  }
 }

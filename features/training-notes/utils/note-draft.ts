@@ -1,4 +1,5 @@
 import type { ExerciseMuscles } from "@/features/exercise-library/types/exercise";
+import { NOTE_MAX_ITEMS } from "@/features/training-notes/constants/limits";
 import type {
   SetUnit,
   TrainingNote,
@@ -136,6 +137,25 @@ export const toDraft = (
   };
 };
 
+const withoutSetNotes = (item: ItemDraft): ItemDraft => ({
+  ...item,
+  sets: item.sets.map((set) => ({ ...set, note: "", noteOpen: false })),
+});
+
+// The form of a NEW note that starts as a copy of `note`: dated `today`, same
+// title, every exercise (name, library link, muscles) and set (kg, value,
+// unit). Set notes and the free text are not copied: they describe that day.
+export const toCopyDraft = (note: TrainingNote, today: string): NoteDraft => {
+  const draft = toDraft(note, today);
+
+  return {
+    ...draft,
+    date: today,
+    note: "",
+    items: draft.items.map(withoutSetNotes),
+  };
+};
+
 // Blank text is an empty value; anything else is converted as typed, so a
 // wrong value (NaN, 1.5 reps) reaches the server's validation and is reported.
 const toNumber = (text: string) => {
@@ -236,4 +256,38 @@ export const moveItem = (
 
   next.splice(to, 0, moved);
   return next;
+};
+
+// A lone starter row nobody typed into: no name, nothing in any set.
+const isBlankDraftItem = (item: ItemDraft) =>
+  item.name.trim() === "" && item.sets.every(isBlankDraftSet);
+
+// A lone blank starter row is replaced by copied exercises, so it takes no slot.
+const keepsStarter = (draft: NoteDraft) =>
+  !(draft.items.length === 1 && isBlankDraftItem(draft.items[0]));
+
+// How many exercises can still be copied into the form.
+export const getFreeItemSlots = (draft: NoteDraft) =>
+  Math.max(NOTE_MAX_ITEMS - (keepsStarter(draft) ? draft.items.length : 0), 0);
+
+// Adds exercises of old notes at the end of the form, with fresh keys and no
+// set notes. A single blank starter row is replaced instead of kept above them.
+// Only the first added exercise starts expanded. At most NOTE_MAX_ITEMS fit;
+// the rest is dropped. Returns `draft` itself when nothing is added.
+export const appendCopiedItems = (
+  draft: NoteDraft,
+  items: TrainingNoteItem[],
+): NoteDraft => {
+  const kept = keepsStarter(draft) ? draft.items : [];
+  const accepted = items.slice(0, getFreeItemSlots(draft));
+
+  if (accepted.length === 0) {
+    return draft;
+  }
+  const next = { key: getNextKey(draft) };
+  const added = accepted.map((item, index) =>
+    withoutSetNotes(toDraftItem(item, index === 0, next)),
+  );
+
+  return { ...draft, items: [...kept, ...added] };
 };

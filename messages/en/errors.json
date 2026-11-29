@@ -322,6 +322,7 @@
     "SET_NOTE_TOO_LONG": "A set note can have at most 120 characters",
     "DURATION_RANGE": "Seconds must be from 1 to 3600",
     "WEIGHT_RANGE": "Kg must be from 0 to 500",
+    "QUERY_INVALID": "Invalid search keyword",
     "NOT_FOUND": "This note was not found",
     "SAVED": "Note saved",
     "DELETED": "Note deleted"

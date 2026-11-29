@@ -260,3 +260,22 @@ html[data-embed] [data-app-chrome] {
     animation-duration: 1ms;
   }
 }
+
+/* An exercise just copied into the note form: a soft accent wash that fades
+   out. Reduced motion gets a still tint for the same time instead. */
+@keyframes note-item-flash {
+  from {
+    background-color: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  }
+}
+
+.note-item-flash {
+  animation: note-item-flash 1.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-item-flash {
+    animation: none;
+    background-color: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  }
+}

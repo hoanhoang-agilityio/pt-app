@@ -322,6 +322,7 @@
     "SET_NOTE_TOO_LONG": "每组备注最多 120 个字符",
     "DURATION_RANGE": "秒数需在 1 到 3600 之间",
     "WEIGHT_RANGE": "公斤需在 0 到 500 之间",
+    "QUERY_INVALID": "搜索关键词无效",
     "NOT_FOUND": "未找到此记录",
     "SAVED": "已保存记录",
     "DELETED": "已删除记录"

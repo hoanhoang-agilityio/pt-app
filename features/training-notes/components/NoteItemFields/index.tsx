@@ -39,6 +39,8 @@ interface NoteItemFieldsProps {
   // Some exercise is being dragged: every card shows as its collapsed row
   // without touching `item.open`.
   isCollapsed: boolean;
+  // Just copied in from an old note: flashes once.
+  isHighlighted?: boolean;
   onMoveUp: () => void;
   onMoveDown: () => void;
 }
@@ -87,6 +89,7 @@ export const NoteItemFields = ({
   isSortable,
   isLast,
   isCollapsed,
+  isHighlighted = false,
   onMoveUp,
   onMoveDown,
 }: NoteItemFieldsProps) => {
@@ -108,12 +111,14 @@ export const NoteItemFields = ({
   return (
     <div
       ref={setNodeRef}
+      id={id}
       role="group"
       aria-label={t("toggleItem", { n: index + 1 })}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn(
         "relative rounded-2xl border border-line bg-surface p-3",
         isDragging && "opacity-40",
+        isHighlighted && "note-item-flash",
       )}
     >
       <div className="flex items-center justify-between gap-1">

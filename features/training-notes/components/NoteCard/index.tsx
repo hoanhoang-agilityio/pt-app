@@ -4,6 +4,7 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronUp,
+  Copy,
   Dumbbell,
   MessageCircle,
   Trash2,
@@ -26,10 +27,12 @@ interface NoteCardProps {
   note: TrainingNote;
   // `openIndex`: the exercise to expand in the form; the first when omitted.
   onEdit: (openIndex?: number) => void;
+  // Opens a new note that starts as a copy of this one.
+  onCopy: () => void;
   onDelete: () => void;
 }
 
-export const NoteCard = ({ note, onEdit, onDelete }: NoteCardProps) => {
+export const NoteCard = ({ note, onEdit, onCopy, onDelete }: NoteCardProps) => {
   const t = useTranslations("trainingNotes");
   const [isNotesOpen, setIsNotesOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(true);
@@ -92,6 +95,9 @@ export const NoteCard = ({ note, onEdit, onDelete }: NoteCardProps) => {
             )}
           </IconButton>
         )}
+        <IconButton label={t("copy")} onClick={onCopy}>
+          <Copy className="size-5" aria-hidden />
+        </IconButton>
         <IconButton label={t("delete")} onClick={onDelete}>
           <Trash2 className="size-5" aria-hidden />
         </IconButton>

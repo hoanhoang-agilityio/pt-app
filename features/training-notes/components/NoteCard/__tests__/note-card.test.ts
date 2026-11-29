@@ -36,7 +36,12 @@ const render = (note: TrainingNote) =>
     createElement(
       NextIntlClientProvider,
       providerProps,
-      createElement(NoteCard, { note, onEdit: () => {}, onDelete: () => {} }),
+      createElement(NoteCard, {
+        note,
+        onEdit: () => {},
+        onCopy: () => {},
+        onDelete: () => {},
+      }),
     ),
   );
 
@@ -77,5 +82,25 @@ describe("NoteCard initial state", () => {
     expect(html).not.toContain('aria-controls="note-7-body"');
     expect(html).not.toContain("Mở rộng ghi chú");
     expect(html).not.toContain("Thu gọn ghi chú");
+  });
+});
+
+describe("NoteCard copy button", () => {
+  it("renders a labelled button before the delete button, even without a body", () => {
+    const html = render(baseNote);
+    const copy = html.indexOf('aria-label="Sao chép note"');
+    const remove = html.indexOf('aria-label="Xóa ghi chú"');
+
+    expect(copy).toBeGreaterThan(-1);
+    expect(remove).toBeGreaterThan(copy);
+    expect(html.match(/aria-label="Sao chép note"/g)).toHaveLength(1);
+  });
+
+  it("is a plain button, so it never submits a form", () => {
+    const html = render(baseNote);
+
+    expect(html).toMatch(
+      /<button[^>]*type="button"[^>]*aria-label="Sao chép note"/,
+    );
   });
 });

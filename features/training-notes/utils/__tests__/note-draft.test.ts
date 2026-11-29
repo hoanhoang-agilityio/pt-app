@@ -1,12 +1,19 @@
 import { describe, expect, it } from "vitest";
 
-import type { TrainingNote } from "@/features/training-notes/types/training-note";
+import { NOTE_MAX_ITEMS } from "@/features/training-notes/constants/limits";
+import type {
+  TrainingNote,
+  TrainingNoteItem,
+} from "@/features/training-notes/types/training-note";
 import {
+  appendCopiedItems,
   createSetFrom,
+  getFreeItemSlots,
   getNextKey,
   type ItemDraft,
   moveItem,
   summarizeItem,
+  toCopyDraft,
   toDraft,
   toInput,
 } from "@/features/training-notes/utils/note-draft";
@@ -298,5 +305,261 @@ describe("moveItem", () => {
 
     expect(keys(items)).toEqual([10, 11, 12]);
     expect(moved[2]).toBe(items[0]);
+  });
+});
+
+describe("toCopyDraft", () => {
+  const withExtras: TrainingNote = {
+    ...saved,
+    note: "Felt strong",
+    items: [
+      {
+        ...saved.items[0],
+        exerciseRef: "b:squat",
+        muscles: { primary: ["quadriceps"], secondary: ["glutes"] },
+      },
+      saved.items[1],
+    ],
+  };
+
+  it("resets the date to today and keeps the title", () => {
+    const draft = toCopyDraft(withExtras, "2026-11-29");
+
+    expect(draft.date).toBe("2026-11-29");
+    expect(draft.title).toBe("Full body");
+  });
+
+  it("drops the free text", () => {
+    expect(toCopyDraft(withExtras, "2026-11-29").note).toBe("");
+  });
+
+  it("keeps every exercise and set with kg, value and unit", () => {
+    const [squat, plank] = toCopyDraft(withExtras, "2026-11-29").items;
+
+    expect(squat.sets.map((s) => [s.kg, s.value, s.unit])).toEqual([
+      ["62,5", "10", "reps"],
+      ["90", "5", "reps"],
+    ]);
+    expect(plank.name).toBe("Plank");
+    expect(plank.sets.map((s) => [s.kg, s.value, s.unit])).toEqual([
+      ["", "45", "seconds"],
+    ]);
+  });
+
+  it("clears set notes and closes their inputs", () => {
+    const [squat] = toCopyDraft(withExtras, "2026-11-29").items;
+
+    expect(squat.sets.map((s) => [s.note, s.noteOpen])).toEqual([
+      ["", false],
+      ["", false],
+    ]);
+  });
+
+  it("keeps the library link and muscles", () => {
+    const [squat, plank] = toCopyDraft(withExtras, "2026-11-29").items;
+
+    expect(squat.ref).toBe("b:squat");
+    expect(squat.muscles).toEqual({
+      primary: ["quadriceps"],
+      secondary: ["glutes"],
+    });
+    expect(plank.ref).toBeNull();
+    expect(plank.muscles).toBeNull();
+  });
+
+  it("expands only the first exercise and gives unique keys", () => {
+    const draft = toCopyDraft(withExtras, "2026-11-29");
+    const keys = draft.items.flatMap((i) => [
+      i.key,
+      ...i.sets.map((s) => s.key),
+    ]);
+
+    expect(draft.items.map((i) => i.open)).toEqual([true, false]);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it("gives a note without exercises one blank row to type into", () => {
+    const draft = toCopyDraft({ ...saved, items: [] }, "2026-11-29");
+
+    expect(draft.items).toHaveLength(1);
+    expect(draft.items[0]).toMatchObject({ name: "", open: true });
+    expect(draft.items[0].sets).toHaveLength(1);
+  });
+
+  it("does not change the source note", () => {
+    const before = JSON.stringify(withExtras);
+
+    toCopyDraft(withExtras, "2026-11-29");
+    expect(JSON.stringify(withExtras)).toBe(before);
+  });
+
+  it("serializes to a new note (no id) with the copied values", () => {
+    const input = toInput(toCopyDraft(withExtras, "2026-11-29"));
+
+    expect(input.id).toBeUndefined();
+    expect(input.items[0].sets[1]).toMatchObject({
+      reps: 5,
+      weightKg: 90,
+      note: "",
+    });
+  });
+});
+
+describe("appendCopiedItems", () => {
+  const source: TrainingNoteItem[] = [
+    {
+      id: 101,
+      position: 0,
+      exerciseName: "Deadlift",
+      exerciseRef: "b:deadlift",
+      muscles: null,
+      sets: [
+        {
+          position: 0,
+          unit: "reps",
+          reps: 5,
+          durationSec: null,
+          weightKg: 100,
+          note: "Tight back",
+        },
+      ],
+    },
+    {
+      id: 102,
+      position: 1,
+      exerciseName: "Row",
+      exerciseRef: null,
+      muscles: null,
+      sets: [
+        {
+          position: 0,
+          unit: "seconds",
+          reps: null,
+          durationSec: 30,
+          weightKg: null,
+          note: null,
+        },
+      ],
+    },
+  ];
+  const allKeys = (draft: ReturnType<typeof toDraft>) =>
+    draft.items.flatMap((i) => [i.key, ...i.sets.map((s) => s.key)]);
+
+  it("appends after existing exercises with unique keys", () => {
+    const base = toDraft(saved, "2026-11-29");
+    const next = appendCopiedItems(base, source);
+
+    expect(next.items.map((i) => i.name)).toEqual([
+      "Squat",
+      "Plank",
+      "Deadlift",
+      "Row",
+    ]);
+    expect(new Set(allKeys(next)).size).toBe(allKeys(next).length);
+    expect(next.items.slice(0, 2)).toEqual(base.items);
+  });
+
+  it("copies name, library link, kg, value and unit", () => {
+    const next = appendCopiedItems(toDraft(saved, "2026-11-29"), source);
+    const [deadlift, row] = next.items.slice(2);
+
+    expect(deadlift.ref).toBe("b:deadlift");
+    expect(deadlift.sets.map((s) => [s.kg, s.value, s.unit])).toEqual([
+      ["100", "5", "reps"],
+    ]);
+    expect(row.sets.map((s) => [s.kg, s.value, s.unit])).toEqual([
+      ["", "30", "seconds"],
+    ]);
+  });
+
+  it("drops set notes", () => {
+    const next = appendCopiedItems(toDraft(saved, "2026-11-29"), source);
+
+    expect(next.items[2].sets[0]).toMatchObject({ note: "", noteOpen: false });
+  });
+
+  it("expands only the first added exercise", () => {
+    const next = appendCopiedItems(toDraft(saved, "2026-11-29"), source);
+
+    expect(next.items.map((i) => i.open)).toEqual([true, false, true, false]);
+  });
+
+  it("replaces a single blank starter row", () => {
+    const next = appendCopiedItems(toDraft(null, "2026-11-29"), source);
+
+    expect(next.items.map((i) => i.name)).toEqual(["Deadlift", "Row"]);
+    expect(new Set(allKeys(next)).size).toBe(allKeys(next).length);
+  });
+
+  it("keeps a single item that has a name", () => {
+    const base = toDraft(null, "2026-11-29");
+    const named = { ...base, items: [{ ...base.items[0], name: "Curl" }] };
+
+    expect(appendCopiedItems(named, source).items.map((i) => i.name)).toEqual([
+      "Curl",
+      "Deadlift",
+      "Row",
+    ]);
+  });
+
+  it("keeps a single nameless item that has a typed set value", () => {
+    const base = toDraft(null, "2026-11-29");
+    const typed = {
+      ...base,
+      items: [
+        {
+          ...base.items[0],
+          sets: [{ ...base.items[0].sets[0], value: "8" }],
+        },
+      ],
+    };
+
+    expect(appendCopiedItems(typed, source).items).toHaveLength(3);
+  });
+
+  it("keeps several blank rows", () => {
+    const base = toDraft(null, "2026-11-29");
+    const two = {
+      ...base,
+      items: [base.items[0], { ...base.items[0], key: 50 }],
+    };
+
+    expect(appendCopiedItems(two, source).items).toHaveLength(4);
+  });
+
+  it("is a no-op for an empty list", () => {
+    const base = toDraft(null, "2026-11-29");
+
+    expect(appendCopiedItems(base, [])).toBe(base);
+  });
+
+  it("stops at the exercise limit", () => {
+    const many = Array.from({ length: NOTE_MAX_ITEMS + 5 }, (_, index) => ({
+      ...source[1],
+      id: 200 + index,
+    }));
+    const next = appendCopiedItems(toDraft(saved, "2026-11-29"), many);
+
+    expect(next.items).toHaveLength(NOTE_MAX_ITEMS);
+    expect(appendCopiedItems(next, source)).toBe(next);
+  });
+
+  it("does not change the draft it was given", () => {
+    const base = toDraft(saved, "2026-11-29");
+    const before = JSON.stringify(base);
+
+    appendCopiedItems(base, source);
+    expect(JSON.stringify(base)).toBe(before);
+  });
+});
+
+describe("getFreeItemSlots", () => {
+  it("counts the starter row as free, a named row as taken", () => {
+    const blank = toDraft(null, "2026-11-29");
+
+    expect(getFreeItemSlots(blank)).toBe(NOTE_MAX_ITEMS);
+    expect(getFreeItemSlots(toDraft(saved, "2026-11-29"))).toBe(
+      NOTE_MAX_ITEMS - 2,
+    );
   });
 });

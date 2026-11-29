@@ -22,8 +22,8 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { Plus, Save } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { History, Info, Plus, Save } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -32,6 +32,7 @@ import { Input } from "@/components/common/Input";
 import { SubmitButton } from "@/components/common/SubmitButton";
 import {
   BUTTON_PRIMARY,
+  BUTTON_SECONDARY,
   FIELD_ERROR,
   LABEL,
   TEXTAREA,
@@ -42,12 +43,16 @@ import {
   NoteItemFields,
   NoteItemOverlay,
 } from "@/features/training-notes/components/NoteItemFields";
+import { NotePickerSheet } from "@/features/training-notes/components/NotePickerSheet";
 import {
   NOTE_TEXT_MAX,
   NOTE_TITLE_MAX,
 } from "@/features/training-notes/constants/limits";
 import { useNoteForm } from "@/features/training-notes/hooks/use-note-form";
 import type { TrainingNote } from "@/features/training-notes/types/training-note";
+import { getFreeItemSlots } from "@/features/training-notes/utils/note-draft";
+import { parseLocale } from "@/utils/locale";
+import { formatDayMonth } from "@/utils/week";
 
 interface NoteFormSheetProps {
   isOpen: boolean;
@@ -60,6 +65,8 @@ interface NoteFormSheetProps {
   recentNames: string[];
   // Exercise of `note` to start expanded; the first by default.
   openIndex?: number;
+  // An old note this new one starts as a copy of (`note` is null then).
+  copyFrom?: TrainingNote | null;
 }
 
 export const NoteFormSheet = ({
@@ -69,10 +76,15 @@ export const NoteFormSheet = ({
   today,
   recentNames,
   openIndex,
+  copyFrom = null,
 }: NoteFormSheetProps) => {
   const t = useTranslations("trainingNotes.form");
+  const tNotes = useTranslations("trainingNotes");
+  const locale = parseLocale(useLocale());
   const {
     draft,
+    copiedFrom,
+    highlightedKeys,
     error,
     isPending,
     canAddItem,
@@ -83,13 +95,17 @@ export const NoteFormSheet = ({
     removeSet,
     addItem,
     removeItem,
+    addCopiedItems,
+    discardCopy,
     moveItem,
     moveItemBy,
     submit,
-  } = useNoteForm(note, today, () => onOpenChange(false), openIndex);
+  } = useNoteForm(note, today, () => onOpenChange(false), openIndex, copyFrom);
   const dndId = useId();
   // The exercise row whose picker is open.
   const [pickerKey, setPickerKey] = useState<number | null>(null);
+  // The "take exercises from an old note" sheet.
+  const [isNotePickerOpen, setIsNotePickerOpen] = useState(false);
   // The exercise being dragged: every card shows collapsed meanwhile.
   const [draggingKey, setDraggingKey] = useState<number | null>(null);
   // The arrow to focus once the list has re-rendered in its new order.
@@ -97,6 +113,7 @@ export const NoteFormSheet = ({
   const keys = draft.items.map((item) => item.key);
   const draggingItem = draft.items.find((item) => item.key === draggingKey);
   const isSortable = draft.items.length > 1;
+  const freeSlots = getFreeItemSlots(draft);
 
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 4 } }),
@@ -130,6 +147,25 @@ export const NoteFormSheet = ({
 
     button?.focus();
   }, [draft.items]);
+
+  // Brings the first exercise copied in into view: they land at the end.
+  const firstHighlightedKey = highlightedKeys[0];
+
+  useEffect(() => {
+    if (firstHighlightedKey === undefined) {
+      return;
+    }
+    const isReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    document
+      .getElementById(`note-item-${firstHighlightedKey}`)
+      ?.scrollIntoView({
+        block: "nearest",
+        behavior: isReduced ? "auto" : "smooth",
+      });
+  }, [firstHighlightedKey]);
 
   const move = (key: number, direction: "up" | "down") => {
     const isMoved = moveItemBy(key, direction === "up" ? -1 : 1);
@@ -203,6 +239,27 @@ export const NoteFormSheet = ({
         }}
         className="space-y-4"
       >
+        {copiedFrom && (
+          <div
+            role="status"
+            className="flex items-center gap-2 rounded-xl bg-accent/10 py-1 pr-1 pl-3 text-sm text-fg"
+          >
+            <Info className="size-4 shrink-0 text-accent" aria-hidden />
+            <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+              {t("copiedFrom", {
+                title: copiedFrom.title ?? tNotes("untitled"),
+                date: formatDayMonth(copiedFrom.date, locale),
+              })}
+            </span>
+            <button
+              type="button"
+              onClick={discardCopy}
+              className="min-h-11 shrink-0 rounded-xl px-3 font-semibold text-accent focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:outline-none"
+            >
+              {t("discardCopy")}
+            </button>
+          </div>
+        )}
         <div>
           <label htmlFor="note-date" className={LABEL}>
             {t("date")}
@@ -264,6 +321,7 @@ export const NoteFormSheet = ({
                   isSortable={isSortable}
                   isLast={index === draft.items.length - 1}
                   isCollapsed={draggingKey !== null}
+                  isHighlighted={highlightedKeys.includes(item.key)}
                   onMoveUp={() => move(item.key, "up")}
                   onMoveDown={() => move(item.key, "down")}
                 />
@@ -291,6 +349,15 @@ export const NoteFormSheet = ({
           >
             <Plus className="size-5" aria-hidden />
             {t("addItem")}
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsNotePickerOpen(true)}
+            disabled={freeSlots === 0}
+            className={`${BUTTON_SECONDARY} w-full`}
+          >
+            <History className="size-5" aria-hidden />
+            {t("pickFromOldNote")}
           </button>
         </div>
         <div>
@@ -344,6 +411,14 @@ export const NoteFormSheet = ({
             updateItem(pickerKey, { name, ref, muscles });
           }
         }}
+      />
+      <NotePickerSheet
+        isOpen={isNotePickerOpen}
+        onClose={() => setIsNotePickerOpen(false)}
+        existingNames={draft.items.map((item) => item.name)}
+        excludeNoteId={note?.id}
+        maxSelectable={freeSlots}
+        onConfirm={addCopiedItems}
       />
     </BottomSheet>
   );

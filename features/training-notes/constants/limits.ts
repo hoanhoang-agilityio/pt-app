@@ -10,3 +10,5 @@ export const DURATION_MIN_SEC = 1;
 export const DURATION_MAX_SEC = 3600;
 export const WEIGHT_MIN_KG = 0;
 export const WEIGHT_MAX_KG = 500;
+// Longest search text the note picker sends to the server.
+export const SEARCH_QUERY_MAX = 100;

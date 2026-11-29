@@ -31,6 +31,8 @@ interface SheetState {
   note: TrainingNote | null;
   // Exercise of `note` to start expanded.
   openIndex: number;
+  // Old note a new one starts as a copy of; `note` is null then.
+  copyFrom: TrainingNote | null;
   // Remounts the sheet so each opening starts from its own draft.
   nonce: number;
 }
@@ -60,14 +62,20 @@ export const TrainingNotesView = ({
     isOpen: false,
     note: null,
     openIndex: 0,
+    copyFrom: null,
     nonce: 0,
   });
 
-  const openSheet = (note: TrainingNote | null, openIndex = 0) =>
+  const openSheet = (
+    note: TrainingNote | null,
+    openIndex = 0,
+    copyFrom: TrainingNote | null = null,
+  ) =>
     setSheet((current) => ({
       isOpen: true,
       note,
       openIndex,
+      copyFrom,
       nonce: current.nonce + 1,
     }));
 
@@ -181,6 +189,7 @@ export const TrainingNotesView = ({
                         key={note.id}
                         note={note}
                         onEdit={(openIndex) => openSheet(note, openIndex)}
+                        onCopy={() => openSheet(null, 0, note)}
                         onDelete={() => handleDelete(note)}
                       />
                     ))}
@@ -199,6 +208,7 @@ export const TrainingNotesView = ({
         }
         note={sheet.note}
         openIndex={sheet.openIndex}
+        copyFrom={sheet.copyFrom}
         today={today}
         recentNames={recentNames}
       />

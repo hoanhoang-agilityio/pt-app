@@ -28,6 +28,7 @@
     "chipSet": "Set {n}"
   },
   "edit": "Sửa ghi chú: {title}",
+  "copy": "Sao chép note",
   "delete": "Xóa ghi chú",
   "deleteTitle": "Xóa ghi chú này?",
   "deleteDescription": "Ghi chú và các bài tập trong đó sẽ bị xóa, không khôi phục được.",
@@ -91,7 +92,10 @@
     "exercisePick": "Chọn bài tập {n}",
     "exerciseHint": "Chạm để chọn từ thư viện hoặc nhập tên",
     "exerciseLinked": "Có trong thư viện",
-    "exerciseEmpty": "Chọn hoặc nhập tên bài tập"
+    "exerciseEmpty": "Chọn hoặc nhập tên bài tập",
+    "copiedFrom": "Sao chép từ “{title}” · {date}",
+    "discardCopy": "Bỏ",
+    "pickFromOldNote": "Lấy từ note cũ"
   },
   "notesToggle": "{count} ghi chú",
   "setNoteLabel": "{name} · set {n}",
@@ -99,5 +103,20 @@
   "collapse": "Thu gọn ghi chú: {title}",
   "expand": "Mở rộng ghi chú: {title}",
   "summary": "{exercises} bài · {sets} set",
-  "editExercise": "Sửa bài {name}, {count} set"
+  "editExercise": "Sửa bài {name}, {count} set",
+  "picker": {
+    "title": "Lấy bài từ note cũ",
+    "searchLabel": "Tìm note hoặc bài tập",
+    "searchPlaceholder": "Tìm note hoặc bài tập",
+    "exerciseCount": "{count} bài",
+    "chosenCount": "đã chọn {count}",
+    "selectNote": "Chọn cả note",
+    "alreadyInNote": "Đã có trong note",
+    "add": "Thêm {count} bài",
+    "limit": "Tối đa {max} bài tập mỗi ghi chú",
+    "empty": "Chưa có note nào để lấy bài.",
+    "noResult": "Không tìm thấy note hoặc bài tập phù hợp.",
+    "loadFailed": "Không tải được danh sách note.",
+    "retry": "Thử lại"
+  }
 }

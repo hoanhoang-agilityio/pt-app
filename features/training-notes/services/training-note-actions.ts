@@ -12,7 +12,10 @@ import {
   adminTrainingNoteSets,
 } from "@/db/schema";
 import { findExerciseMuscles } from "@/features/exercise-library/services/exercise-queries";
+import { SEARCH_QUERY_MAX } from "@/features/training-notes/constants/limits";
 import { TRAINING_NOTE_MESSAGES } from "@/features/training-notes/constants/messages";
+import { listTrainingNotes } from "@/features/training-notes/services/training-note-queries";
+import type { TrainingNote } from "@/features/training-notes/types/training-note";
 import {
   type TrainingNoteInput,
   trainingNoteSchema,
@@ -25,6 +28,8 @@ const noteIdSchema = z.number().int().positive();
 
 type SaveTrainingNoteResult =
   { status: "success"; id: number } | ActionErrorResult;
+
+const copySourceInputSchema = z.object({ q: z.string().max(SEARCH_QUERY_MAX) });
 
 const notFound = (): ActionErrorResult => ({
   status: "error",
@@ -191,5 +196,34 @@ export const deleteTrainingNoteAction = withResultErrorHandling(
     }
     revalidatePath(ROUTES.ADMIN_NOTES);
     return { status: "success" as const };
+  },
+);
+
+// Read-only: the caller's own notes for the "take exercises from an old note"
+// picker, searched by title, free text or exercise name. Always the whole
+// history, whatever range the notes page is filtered to.
+export const listCopySourceNotesAction = withResultErrorHandling(
+  "listCopySourceNotes",
+  async (input: {
+    q: string;
+  }): Promise<
+    { status: "success"; notes: TrainingNote[] } | ActionErrorResult
+  > => {
+    const admin = await requireAdmin();
+
+    const parsed = copySourceInputSchema.safeParse(input);
+
+    if (!parsed.success) {
+      return {
+        status: "error",
+        message: TRAINING_NOTE_MESSAGES.QUERY_INVALID,
+      };
+    }
+    const notes = await listTrainingNotes(admin.id, {
+      q: parsed.data.q,
+      range: "all",
+    });
+
+    return { status: "success", notes };
   },
 );

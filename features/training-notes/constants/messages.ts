@@ -1,5 +1,6 @@
 import {
   EXERCISE_NAME_MAX,
+  EXERCISE_NOTE_MAX,
   NOTE_MAX_ITEMS,
   NOTE_TEXT_MAX,
   NOTE_TITLE_MAX,
@@ -21,6 +22,7 @@ export const TRAINING_NOTE_MESSAGES = {
   REPS_RANGE: "Rep là số từ 1 đến 99",
   TOO_MANY_SETS: `Tối đa ${SETS_PER_ITEM_MAX} set mỗi bài tập`,
   SET_NOTE_TOO_LONG: `Ghi chú set tối đa ${SET_NOTE_MAX} ký tự`,
+  EXERCISE_NOTE_TOO_LONG: `Ghi chú bài tập tối đa ${EXERCISE_NOTE_MAX} ký tự`,
   DURATION_RANGE: "Số giây từ 1 đến 3600",
   WEIGHT_RANGE: "Kg từ 0 đến 500",
   QUERY_INVALID: "Từ khóa tìm kiếm không hợp lệ",

@@ -123,6 +123,7 @@ export const saveTrainingNoteAction = withResultErrorHandling(
                 item.exerciseRef && liveRefs.has(item.exerciseRef)
                   ? item.exerciseRef
                   : null,
+              note: item.note,
             })),
           )
           .returning({

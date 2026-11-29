@@ -8,6 +8,7 @@ import {
   DURATION_MAX_SEC,
   DURATION_MIN_SEC,
   EXERCISE_NAME_MAX,
+  EXERCISE_NOTE_MAX,
   NOTE_MAX_ITEMS,
   NOTE_TEXT_MAX,
   NOTE_TITLE_MAX,
@@ -79,6 +80,7 @@ const itemSchema = z.object({
 
       return parsed ? formatExerciseRef(parsed.kind, parsed.id) : null;
     }),
+  note: optionalText(EXERCISE_NOTE_MAX, MESSAGES.EXERCISE_NOTE_TOO_LONG),
   sets: z.array(setSchema).max(SETS_PER_ITEM_MAX, MESSAGES.TOO_MANY_SETS),
 });
 
@@ -104,14 +106,18 @@ export const trainingNoteSchema = z
   })
   .transform((input, context) => {
     // The form always keeps one empty row: rows with nothing in them are
-    // dropped, but a row with sets and no name is a mistake to report. A named
+    // dropped, but a row with sets or a note and no name is a mistake to report. A named
     // exercise without sets is allowed (just the name).
     const items: ParsedItem[] = [];
 
     input.items.forEach((item, itemIndex) => {
       const filled = item.sets.filter((set) => !isBlankSet(set));
 
-      if (item.exerciseName === "" && filled.length === 0) {
+      if (
+        item.exerciseName === "" &&
+        filled.length === 0 &&
+        item.note === null
+      ) {
         return;
       }
       if (item.exerciseName === "") {
@@ -125,6 +131,7 @@ export const trainingNoteSchema = z
       items.push({
         exerciseName: item.exerciseName,
         exerciseRef: item.exerciseRef,
+        note: item.note,
         sets: filled,
       });
     });

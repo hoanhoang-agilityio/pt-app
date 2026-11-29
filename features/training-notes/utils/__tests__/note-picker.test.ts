@@ -15,6 +15,7 @@ const item = (id: number, exerciseName: string): TrainingNoteItem => ({
   exerciseName,
   exerciseRef: null,
   muscles: null,
+  note: null,
   sets: [],
 });
 
@@ -80,5 +81,42 @@ describe("filterCopySourceNotes", () => {
 
     expect(filterCopySourceNotes([untitled], "row")[0].items).toHaveLength(1);
     expect(filterCopySourceNotes([untitled], "null")).toEqual([]);
+  });
+});
+
+describe("filterCopySourceNotes by exercise note", () => {
+  const noted = (id: number, name: string, text: string | null) => ({
+    ...item(id, name),
+    note: text,
+  });
+  const arms = note(5, "Arms", [
+    noted(50, "Curl", "Giữ khuỷu tay sát người"),
+    noted(51, "Dip", null),
+  ]);
+
+  it("matches the note text, case-insensitively", () => {
+    const result = filterCopySourceNotes([legs, arms], "KHUỶU");
+
+    expect(
+      result.map((entry) => [
+        entry.note.id,
+        entry.items.map((i) => i.exerciseName),
+        entry.isAutoOpen,
+      ]),
+    ).toEqual([[5, ["Curl"], true]]);
+  });
+
+  it("matches the name and the note of different exercises together", () => {
+    const mixed = note(6, "Mixed", [
+      noted(60, "Row", null),
+      noted(61, "Press", "row slowly"),
+    ]);
+    const [entry] = filterCopySourceNotes([mixed], "row");
+
+    expect(entry.items.map((i) => i.exerciseName)).toEqual(["Row", "Press"]);
+  });
+
+  it("does not match an exercise without a note", () => {
+    expect(filterCopySourceNotes([arms], "dip khuỷu")).toEqual([]);
   });
 });

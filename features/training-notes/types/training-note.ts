@@ -21,6 +21,8 @@ export interface TrainingNoteItem {
   exerciseRef: string | null;
   // Muscles of that exercise, for the card's diagram; null without a link.
   muscles: ExerciseMuscles | null;
+  // Free text about the whole exercise; null when none (and for legacy rows).
+  note: string | null;
   sets: TrainingNoteSet[];
 }
 

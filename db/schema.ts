@@ -1273,6 +1273,9 @@ export const adminTrainingNoteItems = sqliteTable(
     // Timed exercises (plank): seconds instead of reps.
     durationSec: integer("duration_sec"),
     weightKg: real("weight_kg"),
+    // Free text about the whole exercise, up to 300 characters (Zod). Null for
+    // rows from before the column existed.
+    note: text("note"),
   },
   (table) => [index("admin_training_note_items_note_idx").on(table.noteId)],
 );

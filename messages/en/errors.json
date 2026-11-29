@@ -320,6 +320,7 @@
     "REPS_RANGE": "Reps must be a number from 1 to 99",
     "TOO_MANY_SETS": "At most 20 sets per exercise",
     "SET_NOTE_TOO_LONG": "A set note can have at most 120 characters",
+    "EXERCISE_NOTE_TOO_LONG": "An exercise note can have at most 300 characters",
     "DURATION_RANGE": "Seconds must be from 1 to 3600",
     "WEIGHT_RANGE": "Kg must be from 0 to 500",
     "QUERY_INVALID": "Invalid search keyword",

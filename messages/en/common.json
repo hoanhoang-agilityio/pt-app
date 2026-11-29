@@ -9,6 +9,8 @@
     "skinTone": "Skin tone"
   },
   "clear": "Clear",
+  "seeMore": "See more",
+  "seeLess": "See less",
   "close": "Close",
   "confirm": { "cancel": "Cancel" },
   "errorFallback": {

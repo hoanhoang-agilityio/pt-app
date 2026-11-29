@@ -9,6 +9,8 @@
     "skinTone": "肤色"
   },
   "clear": "清除",
+  "seeMore": "展开",
+  "seeLess": "收起",
   "close": "关闭",
   "confirm": { "cancel": "取消" },
   "errorFallback": {

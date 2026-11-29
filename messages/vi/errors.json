@@ -320,6 +320,7 @@
     "REPS_RANGE": "Rep là số từ 1 đến 99",
     "TOO_MANY_SETS": "Tối đa 20 set mỗi bài tập",
     "SET_NOTE_TOO_LONG": "Ghi chú set tối đa 120 ký tự",
+    "EXERCISE_NOTE_TOO_LONG": "Ghi chú bài tập tối đa 300 ký tự",
     "DURATION_RANGE": "Số giây từ 1 đến 3600",
     "WEIGHT_RANGE": "Kg từ 0 đến 500",
     "QUERY_INVALID": "Từ khóa tìm kiếm không hợp lệ",

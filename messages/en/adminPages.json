@@ -12,7 +12,29 @@
       "social": "Community",
       "messages": "Messages",
       "notes": "Training notes",
-      "exercises": "Exercises"
+      "exercises": "Exercises",
+      "addMember": "Add user"
+    },
+    "customize": {
+      "button": "Customize",
+      "title": "Customize actions",
+      "cancel": "Cancel",
+      "done": "Done",
+      "hiddenTray": "Hidden ({count})",
+      "hide": "Hide {name}",
+      "show": "Show {name} again",
+      "dragHandle": "Drag to reorder {name}",
+      "reset": "Restore defaults",
+      "resetConfirm": "Reset the actions to the default layout?",
+      "resetYes": "Restore",
+      "resetNo": "No",
+      "minVisible": "Keep at least 1 action visible",
+      "saved": "Layout saved",
+      "saveError": "Could not save the layout. Try again later.",
+      "dragStart": "Picked up {name}, position {position} of {total}.",
+      "dragOver": "{name}: position {position} of {total}.",
+      "dragEnd": "Dropped {name} at position {position} of {total}.",
+      "dragCancel": "Cancelled moving {name}."
     },
     "usersCard": {
       "label": "Trainees",

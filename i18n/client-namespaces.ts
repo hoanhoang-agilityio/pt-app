@@ -4,6 +4,7 @@
 // i18n/__tests__/client-namespaces.test.ts scans the source and fails when a
 // component uses a namespace that is missing here.
 export const CLIENT_NAMESPACES = [
+  "adminPages",
   "auth",
   "avatar",
   "chat",

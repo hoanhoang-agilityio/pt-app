@@ -24,7 +24,7 @@ export const useTileLayout = (
   // The tiles of the role in default order: what "reset" goes back to.
   defaultOrder: HomeTileKey[],
 ) => {
-  const t = useTranslations("adminPages.home.customize");
+  const t = useTranslations("dashboard.homeTiles.customize");
   const [saved, setSaved] = useState(initialLayout);
   const [draft, setDraft] = useState<HomeTileLayout | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -37,6 +37,8 @@ export const useTileLayout = (
 
   const cancel = () => setDraft(null);
 
+  // On a failure the screen goes back to the saved layout but stays in edit
+  // mode with the draft, so the user can tap Done again.
   const persist = (next: HomeTileLayout, previous: HomeTileLayout) => {
     setSaved(next);
     setDraft(null);
@@ -45,6 +47,7 @@ export const useTileLayout = (
 
       if (result.status === "error") {
         setSaved(previous);
+        setDraft(next);
         toast.error(t("saveError"));
         return;
       }
@@ -104,6 +107,7 @@ export const useTileLayout = (
 
   const reset = () => {
     const previous = saved;
+    const editing = draft;
     const next = { order: [...defaultOrder], hidden: [] };
 
     setSaved(next);
@@ -113,6 +117,7 @@ export const useTileLayout = (
 
       if (result.status === "error") {
         setSaved(previous);
+        setDraft(editing);
         toast.error(t("saveError"));
         return;
       }

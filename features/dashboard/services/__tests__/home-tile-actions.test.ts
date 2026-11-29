@@ -61,7 +61,15 @@ beforeEach(async () => {
 describe("saveHomeTileLayoutAction", () => {
   it("stores the layout as JSON for the signed-in admin only", async () => {
     const layout = {
-      order: ["messages", "notes", "foods"],
+      order: [
+        "messages",
+        "notes",
+        "foods",
+        "pts",
+        "reports",
+        "exercises",
+        "social",
+      ],
       hidden: ["foods"],
     };
     const result = await saveHomeTileLayoutAction(layout);
@@ -85,6 +93,27 @@ describe("saveHomeTileLayoutAction", () => {
     state.role = "pt";
     const result = await saveHomeTileLayoutAction({
       order: ["notes", "reports"],
+      hidden: [],
+    });
+
+    expect(result.status).toBe("error");
+    expect(await storedOf(alice)).toBeNull();
+  });
+
+  it("rejects a partial order", async () => {
+    const result = await saveHomeTileLayoutAction({
+      order: ["notes", "exercises"],
+      hidden: [],
+    });
+
+    expect(result.status).toBe("error");
+    expect(await storedOf(alice)).toBeNull();
+  });
+
+  it("rejects an order with an extra not-allowed key", async () => {
+    state.role = "pt";
+    const result = await saveHomeTileLayoutAction({
+      order: ["addMember", "notes", "exercises", "social", "messages", "foods"],
       hidden: [],
     });
 
@@ -134,10 +163,11 @@ describe("loadHomeTileLayout", () => {
   });
 
   it("applies a saved layout and appends tiles added since", async () => {
-    await saveHomeTileLayoutAction({
-      order: ["messages", "notes"],
-      hidden: ["notes"],
-    });
+    // A layout saved before newer tiles existed.
+    await db
+      .update(admins)
+      .set({ homeTiles: '{"order":["messages","notes"],"hidden":["notes"]}' })
+      .where(eq(admins.id, alice));
     const layout = await loadHomeTileLayout({ id: alice, role: "super_admin" });
 
     expect(layout.order).toEqual([

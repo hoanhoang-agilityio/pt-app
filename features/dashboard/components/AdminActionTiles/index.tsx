@@ -67,8 +67,9 @@ export const AdminActionTiles = ({
   openReports,
   unreadMessages,
 }: AdminActionTilesProps) => {
-  const t = useTranslations("adminPages.home");
-  const tc = useTranslations("adminPages.home.customize");
+  const t = useTranslations("dashboard.homeTiles");
+  const tc = useTranslations("dashboard.homeTiles.customize");
+  const tMember = useTranslations("members.addMember");
   const [isConfirmingReset, setIsConfirmingReset] = useState(false);
   const {
     layout,
@@ -94,13 +95,18 @@ export const AdminActionTiles = ({
 
   type Tile = (typeof tiles)[number];
 
-  const labelOf = (tile: Tile) => t(tile.labelKey);
+  const labelOf = (tile: Tile) =>
+    tile.labelKey ? t(tile.labelKey) : tMember("trigger");
 
-  const badgeOf = (tile: Tile, position: "top-2 right-2") => {
+  // In edit mode the top-right corner holds the hide button, so the badge
+  // moves to the bottom-right and never takes taps.
+  const badgeOf = (tile: Tile) => {
+    const position = isEditing ? "right-2 bottom-2" : "top-2 right-2";
+
     if (tile.key === "reports" && openReports > 0) {
       return (
         <span
-          className={`absolute ${position} flex min-w-5 items-center justify-center rounded-full bg-danger px-1 text-xs leading-5 font-bold text-white`}
+          className={`pointer-events-none absolute ${position} flex min-w-5 items-center justify-center rounded-full bg-danger px-1 text-xs leading-5 font-bold text-white`}
         >
           {openReports > 99 ? "99+" : openReports}
         </span>
@@ -110,7 +116,7 @@ export const AdminActionTiles = ({
       return (
         <AdminUnreadBadge
           initialCount={unreadMessages}
-          className={`absolute ${position}`}
+          className={`pointer-events-none absolute ${position}`}
         />
       );
     }
@@ -142,7 +148,7 @@ export const AdminActionTiles = ({
           prefetch={false}
         >
           {content}
-          {badgeOf(tile, "top-2 right-2")}
+          {badgeOf(tile)}
         </Link>
       );
     }
@@ -174,7 +180,7 @@ export const AdminActionTiles = ({
           <EyeOff className="size-4" aria-hidden />
         </button>
         {content}
-        {badgeOf(tile, "top-2 right-2")}
+        {badgeOf(tile)}
       </div>
     );
   };

@@ -4,37 +4,8 @@
     "title": "Overview",
     "eyebrow": "Admin · {username}",
     "workspace": "Workspace of {username}",
-    "actions": "Actions",
     "tiles": {
-      "foods": "Food library",
-      "pts": "PTs & trainees",
-      "reports": "Reports",
-      "social": "Community",
-      "messages": "Messages",
-      "notes": "Training notes",
-      "exercises": "Exercises",
-      "addMember": "Add user"
-    },
-    "customize": {
-      "button": "Customize",
-      "title": "Customize actions",
-      "cancel": "Cancel",
-      "done": "Done",
-      "hiddenTray": "Hidden ({count})",
-      "hide": "Hide {name}",
-      "show": "Show {name} again",
-      "dragHandle": "Drag to reorder {name}",
-      "reset": "Restore defaults",
-      "resetConfirm": "Reset the actions to the default layout?",
-      "resetYes": "Restore",
-      "resetNo": "No",
-      "minVisible": "Keep at least 1 action visible",
-      "saved": "Layout saved",
-      "saveError": "Could not save the layout. Try again later.",
-      "dragStart": "Picked up {name}, position {position} of {total}.",
-      "dragOver": "{name}: position {position} of {total}.",
-      "dragEnd": "Dropped {name} at position {position} of {total}.",
-      "dragCancel": "Cancelled moving {name}."
+      "messages": "Messages"
     },
     "usersCard": {
       "label": "Trainees",

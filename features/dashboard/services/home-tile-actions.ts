@@ -27,7 +27,12 @@ export const saveHomeTileLayoutAction = withResultErrorHandling(
     }
     const allowed = getAllowedTileKeys(homeTileRoleOf(admin));
 
-    if (!parsed.data.order.every((key) => allowed.includes(key))) {
+    const { order } = parsed.data;
+
+    if (
+      order.length !== allowed.length ||
+      !allowed.every((key) => order.includes(key))
+    ) {
       return {
         status: "error",
         message: "Bố cục thao tác không hợp lệ",

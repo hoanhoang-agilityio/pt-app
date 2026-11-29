@@ -4,37 +4,8 @@
     "title": "Tổng quan",
     "eyebrow": "Admin · {username}",
     "workspace": "Workspace của {username}",
-    "actions": "Thao tác",
     "tiles": {
-      "foods": "Thư viện món",
-      "pts": "PT & học viên",
-      "reports": "Báo cáo",
-      "social": "Mạng xã hội",
-      "messages": "Tin nhắn",
-      "notes": "Ghi chú tập",
-      "exercises": "Bài tập",
-      "addMember": "Thêm user"
-    },
-    "customize": {
-      "button": "Tùy chỉnh",
-      "title": "Tùy chỉnh thao tác",
-      "cancel": "Hủy",
-      "done": "Xong",
-      "hiddenTray": "Đã ẩn ({count})",
-      "hide": "Ẩn {name}",
-      "show": "Hiện lại {name}",
-      "dragHandle": "Kéo để sắp xếp {name}",
-      "reset": "Khôi phục mặc định",
-      "resetConfirm": "Đưa các thao tác về mặc định?",
-      "resetYes": "Khôi phục",
-      "resetNo": "Không",
-      "minVisible": "Cần giữ ít nhất 1 thao tác",
-      "saved": "Đã lưu bố cục",
-      "saveError": "Không lưu được bố cục. Thử lại sau.",
-      "dragStart": "Đã nhấc {name}, vị trí {position} trên {total}.",
-      "dragOver": "{name}: vị trí {position} trên {total}.",
-      "dragEnd": "Đã thả {name} ở vị trí {position} trên {total}.",
-      "dragCancel": "Đã hủy kéo {name}."
+      "messages": "Tin nhắn"
     },
     "usersCard": {
       "label": "Học viên",

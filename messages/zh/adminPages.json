@@ -4,37 +4,8 @@
     "title": "概览",
     "eyebrow": "管理员 · {username}",
     "workspace": "{username} 的工作区",
-    "actions": "操作",
     "tiles": {
-      "foods": "食物库",
-      "pts": "教练与学员",
-      "reports": "举报",
-      "social": "社交",
-      "messages": "私信",
-      "notes": "训练笔记",
-      "exercises": "动作库",
-      "addMember": "添加用户"
-    },
-    "customize": {
-      "button": "自定义",
-      "title": "自定义操作",
-      "cancel": "取消",
-      "done": "完成",
-      "hiddenTray": "已隐藏（{count}）",
-      "hide": "隐藏{name}",
-      "show": "重新显示{name}",
-      "dragHandle": "拖动以调整{name}的顺序",
-      "reset": "恢复默认",
-      "resetConfirm": "将操作恢复为默认布局？",
-      "resetYes": "恢复",
-      "resetNo": "不恢复",
-      "minVisible": "至少保留 1 个操作",
-      "saved": "布局已保存",
-      "saveError": "无法保存布局，请稍后重试。",
-      "dragStart": "已拿起{name}，第 {position} 个，共 {total} 个。",
-      "dragOver": "{name}：第 {position} 个，共 {total} 个。",
-      "dragEnd": "已将{name}放在第 {position} 个，共 {total} 个。",
-      "dragCancel": "已取消移动{name}。"
+      "messages": "私信"
     },
     "usersCard": {
       "label": "学员",

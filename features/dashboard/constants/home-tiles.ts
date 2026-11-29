@@ -19,8 +19,9 @@ export const HOME_TILE_LAYOUT_MAX = 20;
 
 interface HomeTileDefinition {
   key: HomeTileKey;
-  // Key under adminPages.home, e.g. "tiles.foods".
-  labelKey: `tiles.${HomeTileKey}`;
+  // Key under dashboard.homeTiles, e.g. "tiles.foods". addMember has none:
+  // it reuses members.addMember.trigger.
+  labelKey?: `tiles.${Exclude<HomeTileKey, "addMember">}`;
   roles: readonly HomeTileRole[];
   // Link tiles only; addMember opens a sheet instead.
   href?: string;
@@ -30,7 +31,7 @@ interface HomeTileDefinition {
 // (keyed by `key`) so no component crosses the server/client boundary.
 export const ADMIN_HOME_TILES: readonly HomeTileDefinition[] = [
   // A super admin adds accounts on the "PT & học viên" page.
-  { key: "addMember", labelKey: "tiles.addMember", roles: ["pt"] },
+  { key: "addMember", roles: ["pt"] },
   {
     key: "foods",
     labelKey: "tiles.foods",

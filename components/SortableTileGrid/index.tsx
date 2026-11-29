@@ -6,7 +6,7 @@ import {
   DndContext,
   type DragEndEvent,
   KeyboardSensor,
-  PointerSensor,
+  MouseSensor,
   TouchSensor,
   type UniqueIdentifier,
   useSensor,
@@ -84,11 +84,12 @@ const SortableCell = ({ id, children }: SortableCellProps) => {
     <div
       ref={setNodeRef}
       // Grabbing anywhere on the tile drags it (a touch needs the 150 ms
-      // hold, so a swipe still scrolls); the handle adds the keyboard path.
+      // hold, so a swipe still scrolls: touch-action stays pan-y until the
+      // drag starts); the handle adds the keyboard path.
       {...listeners}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={clsx(
-        "relative flex [&>*]:flex-1",
+        "relative flex touch-pan-y [&>*]:flex-1",
         isDragging && "z-10 opacity-90 shadow-lg",
       )}
     >
@@ -115,7 +116,7 @@ export const SortableTileGrid = <T,>({
   const dndId = useId();
   const keys = items.map(getKey);
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(MouseSensor, { activationConstraint: { distance: 4 } }),
     useSensor(TouchSensor, {
       activationConstraint: { delay: 150, tolerance: 5 },
     }),

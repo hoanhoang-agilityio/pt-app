@@ -136,7 +136,7 @@ export const useNoteForm = (
 
   // Adds exercises copied from old notes; a lone blank starter row is replaced.
   const addCopiedItems = (items: TrainingNoteItem[]) => {
-    const next = appendCopiedItems(draft, items);
+    const next = appendCopiedItems(draft, items, nextKey.current);
 
     if (next === draft) {
       return;

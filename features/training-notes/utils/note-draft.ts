@@ -274,9 +274,11 @@ export const getFreeItemSlots = (draft: NoteDraft) =>
 // set notes. A single blank starter row is replaced instead of kept above them.
 // Only the first added exercise starts expanded. At most NOTE_MAX_ITEMS fit;
 // the rest is dropped. Returns `draft` itself when nothing is added.
+// `startKey`: the form's key counter, so keys of removed rows are not reused.
 export const appendCopiedItems = (
   draft: NoteDraft,
   items: TrainingNoteItem[],
+  startKey = 0,
 ): NoteDraft => {
   const kept = keepsStarter(draft) ? draft.items : [];
   const accepted = items.slice(0, getFreeItemSlots(draft));
@@ -284,7 +286,7 @@ export const appendCopiedItems = (
   if (accepted.length === 0) {
     return draft;
   }
-  const next = { key: getNextKey(draft) };
+  const next = { key: Math.max(startKey, getNextKey(draft)) };
   const added = accepted.map((item, index) =>
     withoutSetNotes(toDraftItem(item, index === 0, next)),
   );

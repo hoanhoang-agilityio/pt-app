@@ -87,9 +87,15 @@ const PickerBody = ({
   const locale = parseLocale(useLocale());
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<TrainingNoteItem[]>([]);
-  // Notes the admin opened or closed by hand; the rest follow the search.
-  const [toggled, setToggled] = useState<Record<number, boolean>>({});
+  // Notes the admin opened or closed by hand, for the search the list shows;
+  // the rest follow the search. A new result set starts from scratch.
+  const [toggledState, setToggledState] = useState<{
+    q: string;
+    open: Record<number, boolean>;
+  }>({ q: "", open: {} });
   const search = useCopySourceNotes(query);
+  const toggled =
+    toggledState.q === search.settledQuery ? toggledState.open : {};
   const listId = useId();
   const existing = new Set(existingNames.map(toItemNameKey));
   const entries = filterCopySourceNotes(
@@ -156,7 +162,10 @@ const PickerBody = ({
           aria-expanded={isOpen}
           aria-controls={bodyId}
           onClick={() =>
-            setToggled((current) => ({ ...current, [note.id]: !isOpen }))
+            setToggledState({
+              q: search.settledQuery,
+              open: { ...toggled, [note.id]: !isOpen },
+            })
           }
           className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:outline-none focus-visible:ring-inset"
         >
@@ -237,7 +246,6 @@ const PickerBody = ({
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
-            setToggled({});
           }}
           placeholder={t("picker.searchPlaceholder")}
           aria-label={t("picker.searchLabel")}

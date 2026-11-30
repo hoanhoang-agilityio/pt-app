@@ -218,13 +218,14 @@ export const GroupThread = ({
   });
   const chat = useChatMessages({ adapter, initial, isViewing: isVisible });
   const { messages, hasMore, chatEnabled, sync } = chat;
-  // A dissolved group or a trainee without write rights keeps pins readable
-  // but not changeable (chatEnabled is "can I write here").
+  // A dissolved group or a locked chat keeps pins readable but not
+  // changeable. Managers-only mode does not matter: the server lets staff
+  // pin there (ignoreManagersOnly), so the gate leaves it out.
   const pinned = usePinnedMessages({
     scope: "group",
     threadId: groupId,
     role,
-    canPin: canPin && chatEnabled,
+    canPin: canPin && !groupState.dissolved && canWriteBase,
     serverPins: chat.pins,
     viewerKey,
     viewerName,

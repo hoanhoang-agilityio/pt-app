@@ -124,5 +124,100 @@
     "noResult": "Không tìm thấy note hoặc bài tập phù hợp.",
     "loadFailed": "Không tải được danh sách note.",
     "retry": "Thử lại"
+  },
+  "stats": {
+    "metaTitle": "Thống kê tập",
+    "eyebrow": "Ghi chú tập",
+    "title": "Thống kê tập",
+    "searchLabel": "Tìm bài tập",
+    "searchPlaceholder": "Tìm bài tập",
+    "rangeLabel": "Khoảng thời gian",
+    "ranges": {
+      "4w": "4 tuần",
+      "3m": "3 tháng",
+      "all": "Tất cả"
+    },
+    "rangeNames": {
+      "4w": "4 tuần",
+      "3m": "3 tháng",
+      "all": "toàn bộ thời gian"
+    },
+    "filterGroups": {
+      "muscle": "Nhóm cơ",
+      "source": "Nguồn",
+      "kind": "Kiểu"
+    },
+    "sources": {
+      "builtin": "Thư viện",
+      "custom": "Của tôi",
+      "free": "Tự gõ"
+    },
+    "kinds": {
+      "weighted": "Có tạ",
+      "bodyweight": "Không tạ",
+      "timed": "Tính giây"
+    },
+    "recentPr": {
+      "title": "Kỷ lục mới gần đây"
+    },
+    "pr": {
+      "badge": "PR",
+      "aria": "Kỷ lục mới",
+      "kg": "+{delta, number} kg",
+      "reps": "+{delta, number} rep",
+      "sec": "+{delta, number} giây"
+    },
+    "units": {
+      "kg": "{value, number} kg",
+      "reps": "{value, number} rep",
+      "sec": "{value, number} giây"
+    },
+    "metric": {
+      "label": "Chỉ số biểu đồ",
+      "kg": "Kg nặng nhất",
+      "e1rm": "Ước tính 1RM",
+      "reps": "Rep nhiều nhất",
+      "sec": "Giây giữ lâu nhất"
+    },
+    "e1rm": {
+      "estimate": "ước tính",
+      "note": "Epley: kg × (1 + rep / 30), chỉ tính set từ 1 đến 12 rep"
+    },
+    "trend": {
+      "new": "Mới",
+      "flat": "Giữ mức",
+      "up": "Tăng {delta}",
+      "down": "Giảm {delta}"
+    },
+    "best": "Tốt nhất",
+    "sessions": "{count} buổi",
+    "records": {
+      "heaviest": "Nặng nhất",
+      "mostReps": "Nhiều rep nhất",
+      "e1rm": "Ước tính 1RM",
+      "longestHold": "Giữ lâu nhất",
+      "sessions": "Số buổi"
+    },
+    "history": {
+      "title": "Lịch sử buổi tập"
+    },
+    "chart": {
+      "label": "Biểu đồ {metric} của {name}",
+      "point": "{date}: {value}",
+      "first": "Buổi đầu",
+      "last": "Buổi gần nhất"
+    },
+    "empty": {
+      "oneSession": "Cần ít nhất 2 buổi để thấy tiến bộ",
+      "oneInRange": "Chỉ có 1 buổi trong khoảng này",
+      "oneInRangeHint": "Chọn khoảng dài hơn để thấy xu hướng.",
+      "noRange": "Chưa có buổi nào trong khoảng này",
+      "noNotes": "Chưa có ghi chú tập",
+      "cta": "Ghi chú buổi tập đầu tiên",
+      "noMatch": "Không có bài nào khớp “{query}”",
+      "noFilterMatch": "Không có bài nào khớp bộ lọc"
+    },
+    "viewProgress": "Xem tiến bộ {name}",
+    "resultCount": "{count} bài tập"
   }
 }

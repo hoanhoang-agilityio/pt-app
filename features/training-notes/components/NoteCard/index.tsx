@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ChartLine,
   ChevronDown,
   ChevronRight,
   ChevronUp,
@@ -9,6 +10,7 @@ import {
   MessageCircle,
   Trash2,
 } from "lucide-react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -17,12 +19,17 @@ import { NoteSnippet } from "@/components/common/NoteSnippet";
 import { MuscleDiagram } from "@/features/exercise-library/components/MuscleDiagram";
 import type { TrainingNote } from "@/features/training-notes/types/training-note";
 import {
+  getExerciseKey,
+  hasMeasurableSet,
+} from "@/features/training-notes/utils/exercise-progress";
+import {
   formatSetChip,
   getSetNotes,
   type ItemFormatter,
   summarizeNote,
 } from "@/features/training-notes/utils/note-format";
 import { cn } from "@/utils/cn";
+import { getExerciseProgressPath } from "@/utils/routes";
 
 interface NoteCardProps {
   note: TrainingNote;
@@ -110,54 +117,70 @@ export const NoteCard = ({ note, onEdit, onCopy, onDelete }: NoteCardProps) => {
           <div className="@container grid gap-2 pr-2 pb-2 pl-3">
             {note.items.map((item, index) => (
               <div key={item.id} className="rounded-2xl bg-bg">
-                <button
-                  type="button"
-                  onClick={() => onEdit(index)}
-                  aria-label={t("editExercise", {
-                    name: item.exerciseName,
-                    count: item.sets.length,
-                  })}
-                  className="flex min-h-14 w-full items-center gap-2 rounded-2xl p-3 text-left transition hover:bg-[color-mix(in_srgb,var(--fg)_8%,var(--bg))] focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:outline-none"
-                >
-                  {item.muscles && (
-                    <MuscleDiagram
-                      primary={item.muscles.primary}
-                      secondary={item.muscles.secondary}
-                      className="w-12"
-                    />
-                  )}
-                  <span className="grid min-w-0 flex-1 gap-2 @min-[420px]:grid-cols-[minmax(8.75rem,1fr)_auto] @min-[420px]:items-center @min-[420px]:gap-3">
-                    <span className="min-w-0 text-sm font-semibold text-accent [overflow-wrap:anywhere]">
-                      {item.exerciseName}
-                    </span>
-                    {item.sets.length > 0 && (
-                      <span className="flex flex-wrap justify-start gap-1 @min-[420px]:justify-end">
-                        {item.sets.map((set) => {
-                          const label = formatSetChip(set, format);
-
-                          return label === null ? null : (
-                            <span
-                              key={set.position}
-                              className="inline-flex h-6 items-center rounded-full border border-line px-2 text-xs font-medium whitespace-nowrap text-fg tabular-nums"
-                            >
-                              {label}
-                              {set.note !== null && (
-                                <span
-                                  aria-hidden
-                                  className="ml-1 size-1.5 rounded-full bg-accent"
-                                />
-                              )}
-                            </span>
-                          );
-                        })}
-                      </span>
+                <div className="flex items-center">
+                  <button
+                    type="button"
+                    onClick={() => onEdit(index)}
+                    aria-label={t("editExercise", {
+                      name: item.exerciseName,
+                      count: item.sets.length,
+                    })}
+                    className="flex min-h-14 min-w-0 flex-1 items-center gap-2 rounded-2xl p-3 text-left transition hover:bg-[color-mix(in_srgb,var(--fg)_8%,var(--bg))] focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:outline-none"
+                  >
+                    {item.muscles && (
+                      <MuscleDiagram
+                        primary={item.muscles.primary}
+                        secondary={item.muscles.secondary}
+                        className="w-12"
+                      />
                     )}
-                  </span>
-                  <ChevronRight
-                    className="size-5 shrink-0 text-muted"
-                    aria-hidden
-                  />
-                </button>
+                    <span className="grid min-w-0 flex-1 gap-2 @min-[420px]:grid-cols-[minmax(8.75rem,1fr)_auto] @min-[420px]:items-center @min-[420px]:gap-3">
+                      <span className="min-w-0 text-sm font-semibold text-accent [overflow-wrap:anywhere]">
+                        {item.exerciseName}
+                      </span>
+                      {item.sets.length > 0 && (
+                        <span className="flex flex-wrap justify-start gap-1 @min-[420px]:justify-end">
+                          {item.sets.map((set) => {
+                            const label = formatSetChip(set, format);
+
+                            return label === null ? null : (
+                              <span
+                                key={set.position}
+                                className="inline-flex h-6 items-center rounded-full border border-line px-2 text-xs font-medium whitespace-nowrap text-fg tabular-nums"
+                              >
+                                {label}
+                                {set.note !== null && (
+                                  <span
+                                    aria-hidden
+                                    className="ml-1 size-1.5 rounded-full bg-accent"
+                                  />
+                                )}
+                              </span>
+                            );
+                          })}
+                        </span>
+                      )}
+                    </span>
+                    <ChevronRight
+                      className="size-5 shrink-0 text-muted"
+                      aria-hidden
+                    />
+                  </button>
+                  {hasMeasurableSet(item.sets) && (
+                    <Link
+                      href={getExerciseProgressPath(
+                        getExerciseKey(item.exerciseRef, item.exerciseName),
+                      )}
+                      prefetch={false}
+                      aria-label={t("stats.viewProgress", {
+                        name: item.exerciseName,
+                      })}
+                      className="mr-1 flex size-11 shrink-0 items-center justify-center rounded-full text-accent transition active:bg-line/60 focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:outline-none"
+                    >
+                      <ChartLine className="size-5" aria-hidden />
+                    </Link>
+                  )}
+                </div>
                 {item.note !== null && (
                   <NoteSnippet
                     text={item.note}

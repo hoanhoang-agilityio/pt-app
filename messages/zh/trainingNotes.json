@@ -124,5 +124,100 @@
     "noResult": "没有匹配的笔记或动作。",
     "loadFailed": "无法加载笔记列表。",
     "retry": "重试"
+  },
+  "stats": {
+    "metaTitle": "训练统计",
+    "eyebrow": "训练笔记",
+    "title": "训练统计",
+    "searchLabel": "搜索动作",
+    "searchPlaceholder": "搜索动作",
+    "rangeLabel": "时间范围",
+    "ranges": {
+      "4w": "4周",
+      "3m": "3个月",
+      "all": "全部"
+    },
+    "rangeNames": {
+      "4w": "4周",
+      "3m": "3个月",
+      "all": "全部时间"
+    },
+    "filterGroups": {
+      "muscle": "肌群",
+      "source": "来源",
+      "kind": "类型"
+    },
+    "sources": {
+      "builtin": "动作库",
+      "custom": "我的",
+      "free": "手动输入"
+    },
+    "kinds": {
+      "weighted": "负重",
+      "bodyweight": "自重",
+      "timed": "计时"
+    },
+    "recentPr": {
+      "title": "最近纪录"
+    },
+    "pr": {
+      "badge": "PR",
+      "aria": "新纪录",
+      "kg": "+{delta, number} 公斤",
+      "reps": "+{delta, number} 次",
+      "sec": "+{delta, number} 秒"
+    },
+    "units": {
+      "kg": "{value, number} 公斤",
+      "reps": "{value, number} 次",
+      "sec": "{value, number} 秒"
+    },
+    "metric": {
+      "label": "图表指标",
+      "kg": "最大重量",
+      "e1rm": "预估1RM",
+      "reps": "最多次数",
+      "sec": "最长保持"
+    },
+    "e1rm": {
+      "estimate": "预估",
+      "note": "Epley：重量 × (1 + 次数 / 30)，仅限1至12次的组"
+    },
+    "trend": {
+      "new": "新",
+      "flat": "持平",
+      "up": "提升 {delta}",
+      "down": "下降 {delta}"
+    },
+    "best": "最佳",
+    "sessions": "{count} 次训练",
+    "records": {
+      "heaviest": "最重",
+      "mostReps": "最多次数",
+      "e1rm": "预估1RM",
+      "longestHold": "最长保持",
+      "sessions": "训练次数"
+    },
+    "history": {
+      "title": "训练记录"
+    },
+    "chart": {
+      "label": "{name} 的{metric}图表",
+      "point": "{date}：{value}",
+      "first": "第一次训练",
+      "last": "最近一次训练"
+    },
+    "empty": {
+      "oneSession": "至少需要2次训练才能看到进步",
+      "oneInRange": "此时间段只有1次训练",
+      "oneInRangeHint": "选择更长的时间段查看趋势。",
+      "noRange": "此时间段没有训练",
+      "noNotes": "还没有训练笔记",
+      "cta": "记录第一次训练",
+      "noMatch": "没有匹配“{query}”的动作",
+      "noFilterMatch": "没有符合筛选条件的动作"
+    },
+    "viewProgress": "查看{name}的进步",
+    "resultCount": "{count} 个动作"
   }
 }

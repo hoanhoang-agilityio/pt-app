@@ -124,5 +124,100 @@
     "noResult": "No matching notes or exercises.",
     "loadFailed": "Could not load your notes.",
     "retry": "Try again"
+  },
+  "stats": {
+    "metaTitle": "Training stats",
+    "eyebrow": "Training notes",
+    "title": "Training stats",
+    "searchLabel": "Search exercises",
+    "searchPlaceholder": "Search exercises",
+    "rangeLabel": "Time range",
+    "ranges": {
+      "4w": "4 weeks",
+      "3m": "3 months",
+      "all": "All"
+    },
+    "rangeNames": {
+      "4w": "4 weeks",
+      "3m": "3 months",
+      "all": "all time"
+    },
+    "filterGroups": {
+      "muscle": "Muscle group",
+      "source": "Source",
+      "kind": "Type"
+    },
+    "sources": {
+      "builtin": "Library",
+      "custom": "Mine",
+      "free": "Typed"
+    },
+    "kinds": {
+      "weighted": "Weighted",
+      "bodyweight": "Bodyweight",
+      "timed": "Timed"
+    },
+    "recentPr": {
+      "title": "Recent records"
+    },
+    "pr": {
+      "badge": "PR",
+      "aria": "New record",
+      "kg": "+{delta, number} kg",
+      "reps": "+{delta, number} reps",
+      "sec": "+{delta, number} s"
+    },
+    "units": {
+      "kg": "{value, number} kg",
+      "reps": "{value, number} reps",
+      "sec": "{value, number} s"
+    },
+    "metric": {
+      "label": "Chart metric",
+      "kg": "Heaviest",
+      "e1rm": "Est. 1RM",
+      "reps": "Most reps",
+      "sec": "Longest hold"
+    },
+    "e1rm": {
+      "estimate": "estimated",
+      "note": "Epley: kg × (1 + reps / 30), sets of 1 to 12 reps only"
+    },
+    "trend": {
+      "new": "New",
+      "flat": "Steady",
+      "up": "Up {delta}",
+      "down": "Down {delta}"
+    },
+    "best": "Best",
+    "sessions": "{count, plural, one {# session} other {# sessions}}",
+    "records": {
+      "heaviest": "Heaviest",
+      "mostReps": "Most reps",
+      "e1rm": "Est. 1RM",
+      "longestHold": "Longest hold",
+      "sessions": "Sessions"
+    },
+    "history": {
+      "title": "Session history"
+    },
+    "chart": {
+      "label": "{metric} chart for {name}",
+      "point": "{date}: {value}",
+      "first": "First session",
+      "last": "Latest session"
+    },
+    "empty": {
+      "oneSession": "At least 2 sessions are needed to see progress",
+      "oneInRange": "Only 1 session in this range",
+      "oneInRangeHint": "Pick a longer range to see the trend.",
+      "noRange": "No sessions in this range",
+      "noNotes": "No training notes yet",
+      "cta": "Log your first session",
+      "noMatch": "No exercise matches “{query}”",
+      "noFilterMatch": "No exercise matches the filters"
+    },
+    "viewProgress": "View progress of {name}",
+    "resultCount": "{count, plural, one {# exercise} other {# exercises}}"
   }
 }

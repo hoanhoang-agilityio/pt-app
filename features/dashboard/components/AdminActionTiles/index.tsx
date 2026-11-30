@@ -2,6 +2,7 @@
 
 import clsx from "clsx";
 import {
+  ChartLine,
   Dumbbell,
   Eye,
   EyeOff,
@@ -44,6 +45,7 @@ const TILE_ICONS: Record<HomeTileKey, LucideIcon> = {
   pts: UserCog,
   reports: Flag,
   notes: NotebookPen,
+  trainingStats: ChartLine,
   exercises: Dumbbell,
   social: Newspaper,
   messages: MessageCircle,

@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import type { HomeTileKey } from "@/features/dashboard/constants/home-tiles";
+import {
+  ADMIN_HOME_TILES,
+  getAllowedTileKeys,
+  type HomeTileKey,
+} from "@/features/dashboard/constants/home-tiles";
 import {
   HomeTileLayoutSchema,
   resolveTileLayout,
@@ -57,6 +61,32 @@ describe("resolveTileLayout", () => {
 
     expect(result.order).toEqual(["messages", "notes", "exercises", "social"]);
     expect(result.hidden).toEqual(["notes"]);
+  });
+
+  it("shows the training stats tile, visible and last, for a layout saved before it existed", () => {
+    const allowed = getAllowedTileKeys("pt");
+    const saved = {
+      order: ["messages", "social", "exercises", "notes", "addMember"],
+      hidden: ["social"],
+    };
+    const result = resolveTileLayout(allowed, saved);
+
+    expect(allowed).toContain("trainingStats");
+    expect(result.order).toEqual([...saved.order, "trainingStats"]);
+    expect(result.hidden).toEqual(["social"]);
+  });
+
+  it("gives both roles the training stats tile with its route", () => {
+    const tile = ADMIN_HOME_TILES.find(
+      (entry) => entry.key === "trainingStats",
+    );
+
+    expect(tile).toMatchObject({
+      roles: ["super", "pt"],
+      href: "/admin/notes/stats",
+      labelKey: "tiles.trainingStats",
+    });
+    expect(getAllowedTileKeys("super")).toContain("trainingStats");
   });
 
   it("ignores hidden keys that are not in the order", () => {

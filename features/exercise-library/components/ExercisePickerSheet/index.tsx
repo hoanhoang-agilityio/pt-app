@@ -3,14 +3,15 @@
 import { History, Search, SearchX, TextCursorInput } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { ActiveFilterChips } from "@/components/common/ActiveFilterChips";
 import { BottomSheet } from "@/components/common/BottomSheet";
+import { FilterButton } from "@/components/common/FilterButton";
 import { Input } from "@/components/common/Input";
 import { Skeleton } from "@/components/common/Skeleton";
 import { BUTTON_SECONDARY, SECTION_TITLE } from "@/constants/styles";
-import { ActiveFilterChips } from "@/features/exercise-library/components/ActiveFilterChips";
-import { ExerciseFilterButton } from "@/features/exercise-library/components/ExerciseFilterButton";
 import { ExerciseRowItem } from "@/features/exercise-library/components/ExerciseRowItem";
 import { EXERCISE_NAME_MAX } from "@/features/exercise-library/constants/limits";
+import { useExerciseFilterGroups } from "@/features/exercise-library/hooks/use-exercise-filter-groups";
 import { useExerciseSearch } from "@/features/exercise-library/hooks/use-exercise-search";
 import type {
   ExerciseMuscles,
@@ -44,6 +45,7 @@ const PickerBody = ({
   recentNames,
 }: Pick<ExercisePickerSheetProps, "onPick" | "recentNames">) => {
   const t = useTranslations("exerciseLibrary");
+  const filterGroups = useExerciseFilterGroups();
   const search = useExerciseSearch({ source: "all" });
   const typed = search.query.trim();
   const isBrowsing = typed === "" && !search.hasFilters;
@@ -96,15 +98,17 @@ const PickerBody = ({
             autoComplete="off"
             wrapperClassName="min-w-0 flex-1"
           />
-          <ExerciseFilterButton
+          <FilterButton
             placement="sheet"
-            filters={search.filters}
+            groups={filterGroups}
+            selected={search.filters}
             onToggle={search.toggleFilter}
             onClear={search.clearFilters}
           />
         </div>
         <ActiveFilterChips
-          filters={search.filters}
+          groups={filterGroups}
+          selected={search.filters}
           onRemove={search.toggleFilter}
           onClear={search.clearFilters}
         />

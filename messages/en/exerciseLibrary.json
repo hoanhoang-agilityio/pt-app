@@ -8,22 +8,12 @@
   "searchLabel": "Search exercises",
   "searchPlaceholder": "Search by exercise name",
   "filter": {
-    "button": "Filter",
-    "buttonCount": "Filter, {count} selected",
-    "title": "Filters",
-    "searchLabel": "Search filters",
-    "searchPlaceholder": "Search filters",
     "groups": {
       "muscles": "Muscle group",
       "equipment": "Equipment",
       "levels": "Level",
       "categories": "Exercise type"
-    },
-    "clearAll": "Clear all",
-    "done": "Done",
-    "noMatch": "No matching filters",
-    "active": "Active filters",
-    "remove": "Remove filter {name}"
+    }
   },
   "add": "Add exercise",
   "custom": "Mine",

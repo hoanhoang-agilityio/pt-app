@@ -12,7 +12,9 @@
   "seeMore": "Xem thêm",
   "seeLess": "Thu gọn",
   "close": "Đóng",
-  "confirm": { "cancel": "Hủy" },
+  "confirm": {
+    "cancel": "Hủy"
+  },
   "errorFallback": {
     "title": "Đã có lỗi xảy ra",
     "serverError": "Server gặp sự cố khi tải trang này. Thử lại sau ít phút; nếu vẫn lỗi, gửi mã bên dưới cho PT.",
@@ -39,14 +41,19 @@
     "dayIsToday": "hôm nay",
     "dayIsSelected": "đang xem"
   },
-  "month": { "previous": "Tháng trước", "next": "Tháng sau" },
+  "month": {
+    "previous": "Tháng trước",
+    "next": "Tháng sau"
+  },
   "photoViewer": {
     "previous": "Ảnh trước",
     "next": "Ảnh sau",
     "download": "Tải xuống",
     "showInChat": "Xem trong tin nhắn"
   },
-  "avatarLightbox": { "label": "Ảnh của {name}" },
+  "avatarLightbox": {
+    "label": "Ảnh của {name}"
+  },
   "verified": "Đã xác minh",
   "loading": "Đang tải…",
   "alias": {
@@ -64,5 +71,17 @@
     "toTop": "Lên đầu trang",
     "toLatest": "Xem tin nhắn mới nhất",
     "newCount": "{count} tin nhắn mới"
+  },
+  "filter": {
+    "button": "Lọc",
+    "buttonCount": "Lọc, đã chọn {count} bộ lọc",
+    "title": "Bộ lọc",
+    "searchLabel": "Tìm bộ lọc",
+    "searchPlaceholder": "Tìm bộ lọc",
+    "clearAll": "Xóa tất cả",
+    "done": "Xong",
+    "noMatch": "Không có bộ lọc phù hợp",
+    "active": "Bộ lọc đang dùng",
+    "remove": "Bỏ lọc {name}"
   }
 }

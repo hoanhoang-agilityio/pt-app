@@ -169,7 +169,10 @@ export const NoteCard = ({ note, onEdit, onCopy, onDelete }: NoteCardProps) => {
                   {hasMeasurableSet(item.sets) && (
                     <Link
                       href={getExerciseProgressPath(
-                        getExerciseKey(item.exerciseRef, item.exerciseName),
+                        getExerciseKey(
+                          item.savedRef ?? item.exerciseRef,
+                          item.exerciseName,
+                        ),
                       )}
                       prefetch={false}
                       aria-label={t("stats.viewProgress", {

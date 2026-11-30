@@ -175,12 +175,11 @@
     "metric": {
       "label": "Chỉ số biểu đồ",
       "kg": "Kg nặng nhất",
-      "e1rm": "Ước tính 1RM",
+      "e1rm": "1RM ước tính",
       "reps": "Rep nhiều nhất",
       "sec": "Giây giữ lâu nhất"
     },
     "e1rm": {
-      "estimate": "ước tính",
       "note": "Epley: kg × (1 + rep / 30), chỉ tính set từ 1 đến 12 rep"
     },
     "trend": {
@@ -194,7 +193,7 @@
     "records": {
       "heaviest": "Nặng nhất",
       "mostReps": "Nhiều rep nhất",
-      "e1rm": "Ước tính 1RM",
+      "e1rm": "1RM ước tính",
       "longestHold": "Giữ lâu nhất",
       "sessions": "Số buổi"
     },

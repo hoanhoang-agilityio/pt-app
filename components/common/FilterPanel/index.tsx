@@ -5,12 +5,14 @@ import { Check, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import type {
+  FilterGroupConfig,
+  FilterSelection,
+} from "@/components/common/FilterPanel/types";
 import { Input } from "@/components/common/Input";
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from "@/constants/styles";
 import { countSelected, isSelected } from "@/utils/filter-selection";
 import { toNameKey } from "@/utils/name";
-
-import type { FilterGroupConfig, FilterSelection } from "./types";
 
 export interface FilterPanelProps<G extends string> {
   groups: readonly FilterGroupConfig<G>[];

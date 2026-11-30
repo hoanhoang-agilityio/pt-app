@@ -182,6 +182,15 @@ describe("NoteCard progress link", () => {
     expect(html).toContain('aria-label="Xem tiến bộ Bench Press"');
   });
 
+  it("keeps the saved ref in the link when the library exercise was deleted", () => {
+    const html = render({
+      ...baseNote,
+      items: [{ ...item(1, "Kéo xà", null, [set(0, 8)]), savedRef: "c:5" }],
+    });
+
+    expect(html).toContain('href="/admin/notes/stats/c%3A5"');
+  });
+
   it("has no link for an exercise without a measurable set", () => {
     const html = render({
       ...baseNote,

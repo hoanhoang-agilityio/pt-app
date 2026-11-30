@@ -26,7 +26,7 @@ import {
   filterProgress,
   type ProgressFilterGroup,
 } from "@/features/training-notes/utils/progress-filters";
-import { countSelected, toggleSelected } from "@/utils/filter-selection";
+import { pruneSelection, toggleSelected } from "@/utils/filter-selection";
 import { getExerciseProgressPath } from "@/utils/routes";
 
 interface ProgressListViewProps {
@@ -52,9 +52,9 @@ export const ProgressListView = ({
     FilterSelection<ProgressFilterGroup>
   >({});
   const groups = useProgressFilterGroups(items);
-  // A choice is dropped from the count when its group has left the list.
-  const isFiltering = countSelected(groups, selected) > 0;
-  const visible = filterProgress(items, query, isFiltering ? selected : {});
+  // Choices of a group or option that has left the list no longer filter.
+  const active = pruneSelection(groups, selected);
+  const visible = filterProgress(items, query, active);
   const recent = items
     .filter((item) => item.recentPr !== null)
     .sort((a, b) =>
@@ -142,7 +142,7 @@ export const ProgressListView = ({
               {groups.length > 0 && (
                 <FilterButton
                   groups={groups}
-                  selected={selected}
+                  selected={active}
                   onToggle={(group, value) =>
                     setSelected((current) =>
                       toggleSelected(groups, current, group, value),
@@ -155,7 +155,7 @@ export const ProgressListView = ({
             </div>
             <ActiveFilterChips
               groups={groups}
-              selected={selected}
+              selected={active}
               onRemove={(group, value) =>
                 setSelected((current) =>
                   toggleSelected(groups, current, group, value),

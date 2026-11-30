@@ -10,12 +10,7 @@ import {
   scaleX,
   scaleY,
 } from "@/features/training-notes/utils/progress-chart";
-
-export interface ProgressChartPoint {
-  date: string;
-  value: number;
-  isPr: boolean;
-}
+import type { ProgressChartPoint } from "@/features/training-notes/utils/progress-points";
 
 interface ProgressChartProps {
   // Oldest first; spaced evenly, not by days between them.
@@ -24,7 +19,7 @@ interface ProgressChartProps {
   formatValue: (value: number) => string;
   formatDate: (date: string) => string;
   // Text of the record badge shown for a record point.
-  getPrGain?: (date: string) => string | undefined;
+  getGain?: (point: ProgressChartPoint) => string | undefined;
 }
 
 const WIDTH = 320;
@@ -41,7 +36,7 @@ export const ProgressChart = ({
   ariaLabel,
   formatValue,
   formatDate,
-  getPrGain,
+  getGain,
 }: ProgressChartProps) => {
   const format = useFormatter();
   const [picked, setPicked] = useState<number | null>(null);
@@ -83,7 +78,7 @@ export const ProgressChart = ({
           {formatValue(current.value)}
         </span>
         <span>{formatDate(current.date)}</span>
-        {current.isPr && <PrBadge gain={getPrGain?.(current.date)} />}
+        {current.isPr && <PrBadge gain={getGain?.(current)} />}
       </p>
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}

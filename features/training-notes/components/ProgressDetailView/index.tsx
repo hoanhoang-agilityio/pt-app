@@ -25,32 +25,15 @@ import { useProgressFormat } from "@/features/training-notes/hooks/use-progress-
 import { useRefreshOnFocus } from "@/features/training-notes/hooks/use-refresh-on-focus";
 import type {
   ExerciseProgress,
-  ProgressMetric,
   ProgressRange,
-  ProgressSession,
 } from "@/features/training-notes/types/exercise-progress";
-import { getPrimaryMetric } from "@/features/training-notes/utils/exercise-progress";
+import {
+  buildChartPoints,
+  CHART_METRICS,
+  type ChartMetric,
+} from "@/features/training-notes/utils/progress-points";
 import { cn } from "@/utils/cn";
 import { getExerciseProgressPath } from "@/utils/routes";
-
-// The chart metrics an exercise offers, the default first: heaviest kg, then
-// the estimated 1RM and reps for weighted ones.
-type ChartMetric = ProgressMetric | "e1rm";
-
-const METRICS = {
-  weighted: ["kg", "e1rm", "reps"],
-  bodyweight: ["reps"],
-  timed: ["sec"],
-} as const satisfies Record<ExerciseProgress["kind"], readonly ChartMetric[]>;
-
-const getValue = (session: ProgressSession, metric: ChartMetric) =>
-  metric === "kg"
-    ? session.kg
-    : metric === "e1rm"
-      ? session.e1rm
-      : metric === "reps"
-        ? session.reps
-        : session.seconds;
 
 interface ProgressDetailViewProps {
   progress: ExerciseProgress;
@@ -63,29 +46,13 @@ export const ProgressDetailView = ({
 }: ProgressDetailViewProps) => {
   const t = useTranslations("trainingNotes.stats");
   const { formatValue, formatGain, formatDate } = useProgressFormat();
-  const metrics: readonly ChartMetric[] = METRICS[progress.kind];
+  const metrics = CHART_METRICS[progress.kind];
   const [picked, setPicked] = useState<ChartMetric>(metrics[0]);
   const metric = metrics.includes(picked) ? picked : metrics[0];
   const { sessions, records } = progress;
-  const points = sessions.flatMap((session) => {
-    const value = getValue(session, metric);
-
-    // A session without this value (no estimate for a 15-rep set) is skipped.
-    return value === null
-      ? []
-      : [
-          {
-            date: session.date,
-            value,
-            isPr:
-              session.pr !== null && metric === getPrimaryMetric(progress.kind),
-          },
-        ];
-  });
+  const points = buildChartPoints(sessions, metric, progress.kind);
   const format = (kind: ChartMetric, value: number) =>
-    kind === "e1rm"
-      ? `${formatValue("kg", value)} (${t("e1rm.estimate")})`
-      : formatValue(kind, value);
+    formatValue(kind === "e1rm" ? "kg" : kind, value);
   const history = [...sessions].reverse();
 
   useRefreshOnFocus();
@@ -131,6 +98,8 @@ export const ProgressDetailView = ({
           )}
           {points.length >= 2 ? (
             <ProgressChart
+              // A new metric, range or exercise starts on its latest point.
+              key={`${progress.key}|${range}|${metric}`}
               points={points}
               ariaLabel={t("chart.label", {
                 metric: t(`metric.${metric}`),
@@ -138,13 +107,9 @@ export const ProgressDetailView = ({
               })}
               formatValue={(value) => format(metric, value)}
               formatDate={formatDate}
-              getPrGain={(date) => {
-                const session = sessions.find((entry) => entry.date === date);
-
-                return session?.pr
-                  ? formatGain(session.pr, session.prDelta)
-                  : undefined;
-              }}
+              getGain={(point) =>
+                point.pr ? formatGain(point.pr, point.prDelta) : undefined
+              }
             />
           ) : (
             <div className="space-y-1 py-4 text-center">

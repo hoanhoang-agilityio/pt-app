@@ -175,12 +175,11 @@
     "metric": {
       "label": "图表指标",
       "kg": "最大重量",
-      "e1rm": "预估1RM",
+      "e1rm": "预估 1RM",
       "reps": "最多次数",
       "sec": "最长保持"
     },
     "e1rm": {
-      "estimate": "预估",
       "note": "Epley：重量 × (1 + 次数 / 30)，仅限1至12次的组"
     },
     "trend": {
@@ -194,7 +193,7 @@
     "records": {
       "heaviest": "最重",
       "mostReps": "最多次数",
-      "e1rm": "预估1RM",
+      "e1rm": "预估 1RM",
       "longestHold": "最长保持",
       "sessions": "训练次数"
     },

@@ -46,8 +46,36 @@ describe("catalog", () => {
     expect(findCatalogExercise("3_4_Sit-Up")).toMatchObject({
       name: "3/4 Sit-Up",
       primary: ["abdominals"],
-      nameKey: "3/4 sit-up",
     });
     expect(findCatalogExercise("nope")).toBeUndefined();
+  });
+});
+
+describe("catalog translations", () => {
+  it("has a vi and zh name for every id, no extra ids and no parentheses", async () => {
+    const { default: translations } =
+      await import("@/features/exercise-library/constants/catalog-translations.json");
+    const table = translations as unknown as Record<
+      string,
+      { vi?: string; zh?: string }
+    >;
+    const ids = CATALOG.map((entry) => entry.id);
+
+    expect(Object.keys(table).filter((id) => !ids.includes(id))).toEqual([]);
+    expect(
+      ids.filter((id) => !table[id]?.vi?.trim() || !table[id]?.zh?.trim()),
+    ).toEqual([]);
+    expect(
+      ids.filter((id) => /[()]/.test(`${table[id]?.vi}${table[id]?.zh}`)),
+    ).toEqual([]);
+  });
+
+  it("exposes names per language and deduped keys", () => {
+    const entry = findCatalogExercise("3_4_Sit-Up");
+
+    expect(entry?.names.en).toBe("3/4 Sit-Up");
+    expect(entry?.names.vi.length).toBeGreaterThan(0);
+    expect(entry?.nameKeys).toContain("3/4 sit-up");
+    expect(new Set(entry?.nameKeys).size).toBe(entry?.nameKeys.length);
   });
 });

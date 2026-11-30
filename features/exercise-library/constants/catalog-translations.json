@@ -1,0 +1,3506 @@
+{
+  "3_4_Sit-Up": {
+    "vi": "Gập bụng ngồi dậy 3/4",
+    "zh": "四分之三仰卧起坐"
+  },
+  "90_90_Hamstring": {
+    "vi": "Giãn cơ đùi sau 90/90",
+    "zh": "90/90腿后侧拉伸"
+  },
+  "Ab_Crunch_Machine": {
+    "vi": "Gập bụng máy",
+    "zh": "器械卷腹"
+  },
+  "Ab_Roller": {
+    "vi": "Lăn bánh xe bụng",
+    "zh": "腹肌轮"
+  },
+  "Adductor": {
+    "vi": "Lăn giãn cơ đùi trong",
+    "zh": "大腿内侧泡沫轴放松"
+  },
+  "Adductor_Groin": {
+    "vi": "Giãn cơ đùi trong và bẹn",
+    "zh": "大腿内侧及腹股沟拉伸"
+  },
+  "Advanced_Kettlebell_Windmill": {
+    "vi": "Windmill tạ ấm nâng cao",
+    "zh": "壶铃风车式进阶"
+  },
+  "Air_Bike": {
+    "vi": "Đạp xe gập bụng trên không",
+    "zh": "空中单车卷腹"
+  },
+  "All_Fours_Quad_Stretch": {
+    "vi": "Giãn cơ đùi trước tư thế bò",
+    "zh": "四点支撑股四头肌拉伸"
+  },
+  "Alternate_Hammer_Curl": {
+    "vi": "Cuốn búa tạ đơn luân phiên",
+    "zh": "交替锤式弯举"
+  },
+  "Alternate_Heel_Touchers": {
+    "vi": "Chạm gót luân phiên",
+    "zh": "交替触脚跟"
+  },
+  "Alternate_Incline_Dumbbell_Curl": {
+    "vi": "Cuốn tay trước tạ đơn ghế dốc lên luân phiên",
+    "zh": "上斜凳哑铃交替弯举"
+  },
+  "Alternate_Leg_Diagonal_Bound": {
+    "vi": "Bật nhảy chéo chân luân phiên",
+    "zh": "交替腿斜向跳跃"
+  },
+  "Alternating_Cable_Shoulder_Press": {
+    "vi": "Đẩy vai cáp luân phiên",
+    "zh": "绳索交替肩推"
+  },
+  "Alternating_Deltoid_Raise": {
+    "vi": "Nâng vai tạ đơn luân phiên",
+    "zh": "哑铃交替三角肌平举"
+  },
+  "Alternating_Floor_Press": {
+    "vi": "Đẩy ngực nằm sàn tạ ấm luân phiên",
+    "zh": "壶铃交替地板推举"
+  },
+  "Alternating_Hang_Clean": {
+    "vi": "Hang clean tạ ấm luân phiên",
+    "zh": "壶铃交替悬垂高翻"
+  },
+  "Alternating_Kettlebell_Press": {
+    "vi": "Đẩy tạ ấm luân phiên",
+    "zh": "壶铃交替推举"
+  },
+  "Alternating_Kettlebell_Row": {
+    "vi": "Kéo tạ ấm luân phiên",
+    "zh": "壶铃交替划船"
+  },
+  "Alternating_Renegade_Row": {
+    "vi": "Kéo renegade tạ ấm luân phiên",
+    "zh": "壶铃交替俯撑划船"
+  },
+  "Ankle_Circles": {
+    "vi": "Xoay cổ chân",
+    "zh": "脚踝绕环"
+  },
+  "Ankle_On_The_Knee": {
+    "vi": "Giãn cơ mông gác cổ chân lên gối",
+    "zh": "脚踝搭膝拉伸"
+  },
+  "Anterior_Tibialis-SMR": {
+    "vi": "Lăn giãn cơ cẳng chân trước",
+    "zh": "胫骨前肌泡沫轴放松"
+  },
+  "Anti-Gravity_Press": {
+    "vi": "Đẩy chống trọng lực tạ đòn",
+    "zh": "杠铃反重力推举"
+  },
+  "Arm_Circles": {
+    "vi": "Xoay vòng tay",
+    "zh": "手臂绕环"
+  },
+  "Arnold_Dumbbell_Press": {
+    "vi": "Đẩy vai Arnold tạ đơn",
+    "zh": "哑铃阿诺德推举"
+  },
+  "Around_The_Worlds": {
+    "vi": "Vòng quanh thế giới tạ đơn",
+    "zh": "哑铃环绕世界"
+  },
+  "Atlas_Stone_Trainer": {
+    "vi": "Tập bê đá Atlas",
+    "zh": "阿特拉斯石球训练"
+  },
+  "Atlas_Stones": {
+    "vi": "Bê đá Atlas",
+    "zh": "阿特拉斯石球"
+  },
+  "Axle_Deadlift": {
+    "vi": "Deadlift thanh trục",
+    "zh": "粗杠铃硬拉"
+  },
+  "Back_Flyes_-_With_Bands": {
+    "vi": "Bay vai sau dây kháng lực",
+    "zh": "弹力带反向飞鸟"
+  },
+  "Backward_Drag": {
+    "vi": "Kéo tạ lùi",
+    "zh": "倒退拖拉"
+  },
+  "Backward_Medicine_Ball_Throw": {
+    "vi": "Ném bóng tạ ra sau",
+    "zh": "向后抛药球"
+  },
+  "Balance_Board": {
+    "vi": "Tập thăng bằng trên bảng",
+    "zh": "平衡板"
+  },
+  "Ball_Leg_Curl": {
+    "vi": "Cuốn đùi sau bóng tập",
+    "zh": "健身球腿弯举"
+  },
+  "Band_Assisted_Pull-Up": {
+    "vi": "Kéo xà có dây kháng lực hỗ trợ",
+    "zh": "弹力带辅助引体向上"
+  },
+  "Band_Good_Morning": {
+    "vi": "Good morning dây kháng lực",
+    "zh": "弹力带早安式"
+  },
+  "Band_Good_Morning_Pull_Through": {
+    "vi": "Good morning kéo xuyên dây kháng lực",
+    "zh": "弹力带早安式穿拉"
+  },
+  "Band_Hip_Adductions": {
+    "vi": "Khép hông dây kháng lực",
+    "zh": "弹力带髋内收"
+  },
+  "Band_Pull_Apart": {
+    "vi": "Kéo giãn dây kháng lực",
+    "zh": "弹力带拉开"
+  },
+  "Band_Skull_Crusher": {
+    "vi": "Duỗi tay sau nằm dây kháng lực",
+    "zh": "弹力带仰卧臂屈伸"
+  },
+  "Barbell_Ab_Rollout": {
+    "vi": "Lăn bụng tạ đòn",
+    "zh": "杠铃腹肌滚轮"
+  },
+  "Barbell_Ab_Rollout_-_On_Knees": {
+    "vi": "Lăn bụng tạ đòn quỳ gối",
+    "zh": "杠铃跪姿腹肌滚轮"
+  },
+  "Barbell_Bench_Press_-_Medium_Grip": {
+    "vi": "Đẩy ngực ngang tạ đòn, tay vừa",
+    "zh": "杠铃平板卧推中握"
+  },
+  "Barbell_Curl": {
+    "vi": "Cuốn tay trước tạ đòn",
+    "zh": "杠铃弯举"
+  },
+  "Barbell_Curls_Lying_Against_An_Incline": {
+    "vi": "Cuốn tay trước tạ đòn nằm sấp ghế dốc lên",
+    "zh": "杠铃俯卧上斜凳弯举"
+  },
+  "Barbell_Deadlift": {
+    "vi": "Deadlift tạ đòn",
+    "zh": "杠铃硬拉"
+  },
+  "Barbell_Full_Squat": {
+    "vi": "Gánh tạ đòn sâu",
+    "zh": "杠铃全程深蹲"
+  },
+  "Barbell_Glute_Bridge": {
+    "vi": "Cầu mông tạ đòn",
+    "zh": "杠铃臀桥"
+  },
+  "Barbell_Guillotine_Bench_Press": {
+    "vi": "Đẩy ngực guillotine tạ đòn",
+    "zh": "杠铃断头台卧推"
+  },
+  "Barbell_Hack_Squat": {
+    "vi": "Hack squat tạ đòn",
+    "zh": "杠铃哈克深蹲"
+  },
+  "Barbell_Hip_Thrust": {
+    "vi": "Hip thrust tạ đòn",
+    "zh": "杠铃臀推"
+  },
+  "Barbell_Incline_Bench_Press_-_Medium_Grip": {
+    "vi": "Đẩy ngực dốc lên tạ đòn, tay vừa",
+    "zh": "杠铃上斜卧推中握"
+  },
+  "Barbell_Incline_Shoulder_Raise": {
+    "vi": "Nâng vai dốc lên tạ đòn",
+    "zh": "杠铃上斜肩部抬举"
+  },
+  "Barbell_Lunge": {
+    "vi": "Chùng chân tạ đòn",
+    "zh": "杠铃弓步"
+  },
+  "Barbell_Rear_Delt_Row": {
+    "vi": "Kéo vai sau tạ đòn",
+    "zh": "杠铃后三角肌划船"
+  },
+  "Barbell_Rollout_from_Bench": {
+    "vi": "Lăn tạ đòn từ ghế",
+    "zh": "杠铃凳上滚动"
+  },
+  "Barbell_Seated_Calf_Raise": {
+    "vi": "Nâng bắp chân ngồi tạ đòn",
+    "zh": "杠铃坐姿提踵"
+  },
+  "Barbell_Shoulder_Press": {
+    "vi": "Đẩy vai tạ đòn",
+    "zh": "杠铃肩推"
+  },
+  "Barbell_Shrug": {
+    "vi": "Nhún vai tạ đòn",
+    "zh": "杠铃耸肩"
+  },
+  "Barbell_Shrug_Behind_The_Back": {
+    "vi": "Nhún vai tạ đòn sau lưng",
+    "zh": "杠铃背后耸肩"
+  },
+  "Barbell_Side_Bend": {
+    "vi": "Nghiêng người tạ đòn",
+    "zh": "杠铃侧弯"
+  },
+  "Barbell_Side_Split_Squat": {
+    "vi": "Squat tách chân ngang tạ đòn",
+    "zh": "杠铃侧向分腿蹲"
+  },
+  "Barbell_Squat": {
+    "vi": "Gánh tạ đòn",
+    "zh": "杠铃深蹲"
+  },
+  "Barbell_Squat_To_A_Bench": {
+    "vi": "Gánh tạ đòn xuống ghế",
+    "zh": "杠铃凳上深蹲"
+  },
+  "Barbell_Step_Ups": {
+    "vi": "Bước lên bục tạ đòn",
+    "zh": "杠铃踏台阶"
+  },
+  "Barbell_Walking_Lunge": {
+    "vi": "Chùng chân đi bộ tạ đòn",
+    "zh": "杠铃行走弓步"
+  },
+  "Battling_Ropes": {
+    "vi": "Quật dây thừng",
+    "zh": "战绳"
+  },
+  "Bear_Crawl_Sled_Drags": {
+    "vi": "Bò gấu kéo xe trượt",
+    "zh": "熊爬拖雪橇"
+  },
+  "Behind_Head_Chest_Stretch": {
+    "vi": "Giãn cơ ngực tay sau đầu",
+    "zh": "头后胸部拉伸"
+  },
+  "Bench_Dips": {
+    "vi": "Nhúng ghế",
+    "zh": "凳上臂屈伸"
+  },
+  "Bench_Jump": {
+    "vi": "Bật nhảy qua ghế",
+    "zh": "跳凳"
+  },
+  "Bench_Press_-_Powerlifting": {
+    "vi": "Đẩy ngực ngang powerlifting",
+    "zh": "力量举卧推"
+  },
+  "Bench_Press_-_With_Bands": {
+    "vi": "Đẩy ngực ngang dây kháng lực",
+    "zh": "弹力带卧推"
+  },
+  "Bench_Press_with_Chains": {
+    "vi": "Đẩy ngực ngang xích",
+    "zh": "挂链卧推"
+  },
+  "Bench_Sprint": {
+    "vi": "Chạy nước rút ghế",
+    "zh": "凳上冲刺"
+  },
+  "Bent-Arm_Barbell_Pullover": {
+    "vi": "Pullover tạ đòn tay co",
+    "zh": "杠铃屈臂直臂上拉"
+  },
+  "Bent-Arm_Dumbbell_Pullover": {
+    "vi": "Pullover tạ đơn tay co",
+    "zh": "哑铃屈臂仰卧上拉"
+  },
+  "Bent-Knee_Hip_Raise": {
+    "vi": "Nâng hông gập gối",
+    "zh": "屈膝抬髋"
+  },
+  "Bent_Over_Barbell_Row": {
+    "vi": "Kéo gập người tạ đòn",
+    "zh": "杠铃俯身划船"
+  },
+  "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench": {
+    "vi": "Bay vai sau tạ đơn gập người tì đầu lên ghế",
+    "zh": "哑铃俯身头抵凳后束飞鸟"
+  },
+  "Bent_Over_Low-Pulley_Side_Lateral": {
+    "vi": "Nâng tạ ngang vai gập người cáp thấp",
+    "zh": "低位绳索俯身侧平举"
+  },
+  "Bent_Over_One-Arm_Long_Bar_Row": {
+    "vi": "Kéo gập người một tay thanh dài",
+    "zh": "单臂长杠俯身划船"
+  },
+  "Bent_Over_Two-Arm_Long_Bar_Row": {
+    "vi": "Kéo gập người hai tay thanh dài",
+    "zh": "双臂长杠俯身划船"
+  },
+  "Bent_Over_Two-Dumbbell_Row": {
+    "vi": "Kéo gập người hai tạ đơn",
+    "zh": "双哑铃俯身划船"
+  },
+  "Bent_Over_Two-Dumbbell_Row_With_Palms_In": {
+    "vi": "Kéo gập người hai tạ đơn lòng bàn tay hướng vào",
+    "zh": "双哑铃俯身划船对握"
+  },
+  "Bent_Press": {
+    "vi": "Bent press tạ ấm",
+    "zh": "壶铃弯身推举"
+  },
+  "Bicycling": {
+    "vi": "Đạp xe",
+    "zh": "骑自行车"
+  },
+  "Bicycling_Stationary": {
+    "vi": "Đạp xe tại chỗ",
+    "zh": "固定自行车"
+  },
+  "Board_Press": {
+    "vi": "Đẩy ngực ván",
+    "zh": "垫板卧推"
+  },
+  "Body-Up": {
+    "vi": "Đẩy người lên",
+    "zh": "身体撑起"
+  },
+  "Body_Tricep_Press": {
+    "vi": "Đẩy tay sau trọng lượng cơ thể",
+    "zh": "自重臂屈伸"
+  },
+  "Bodyweight_Flyes": {
+    "vi": "Ép ngực trọng lượng cơ thể",
+    "zh": "自重飞鸟"
+  },
+  "Bodyweight_Mid_Row": {
+    "vi": "Kéo giữa lưng trọng lượng cơ thể",
+    "zh": "自重中段划船"
+  },
+  "Bodyweight_Squat": {
+    "vi": "Squat tay không",
+    "zh": "徒手深蹲"
+  },
+  "Bodyweight_Walking_Lunge": {
+    "vi": "Chùng chân đi bộ tay không",
+    "zh": "徒手行走弓步"
+  },
+  "Bosu_Ball_Cable_Crunch_With_Side_Bends": {
+    "vi": "Gập bụng cáp nghiêng người trên bóng Bosu",
+    "zh": "波速球绳索卷腹侧弯"
+  },
+  "Bottoms-Up_Clean_From_The_Hang_Position": {
+    "vi": "Clean úp ngược từ tư thế treo",
+    "zh": "悬垂倒握高翻"
+  },
+  "Bottoms_Up": {
+    "vi": "Nâng chân úp ngược",
+    "zh": "倒转抬腿"
+  },
+  "Box_Jump_Multiple_Response": {
+    "vi": "Bật nhảy lên hộp liên tiếp",
+    "zh": "连续跳箱"
+  },
+  "Box_Skip": {
+    "vi": "Bật nhảy bước hộp",
+    "zh": "跳箱交替跨步"
+  },
+  "Box_Squat": {
+    "vi": "Gánh tạ đòn xuống hộp",
+    "zh": "杠铃箱式深蹲"
+  },
+  "Box_Squat_with_Bands": {
+    "vi": "Gánh tạ đòn xuống hộp dây kháng lực",
+    "zh": "弹力带箱式深蹲"
+  },
+  "Box_Squat_with_Chains": {
+    "vi": "Gánh tạ đòn xuống hộp xích",
+    "zh": "挂链箱式深蹲"
+  },
+  "Brachialis-SMR": {
+    "vi": "Lăn giãn cơ cánh tay trong",
+    "zh": "肱肌泡沫轴放松"
+  },
+  "Bradford_Rocky_Presses": {
+    "vi": "Đẩy vai Bradford tạ đòn",
+    "zh": "布拉德福德推举"
+  },
+  "Butt-Ups": {
+    "vi": "Nâng mông",
+    "zh": "撅臀抬起"
+  },
+  "Butt_Lift_Bridge": {
+    "vi": "Cầu nâng mông",
+    "zh": "臀桥抬臀"
+  },
+  "Butterfly": {
+    "vi": "Ép ngực máy",
+    "zh": "蝴蝶机夹胸"
+  },
+  "Cable_Chest_Press": {
+    "vi": "Đẩy ngực cáp",
+    "zh": "绳索推胸"
+  },
+  "Cable_Crossover": {
+    "vi": "Ép ngực cáp chéo",
+    "zh": "绳索夹胸"
+  },
+  "Cable_Crunch": {
+    "vi": "Gập bụng cáp",
+    "zh": "绳索卷腹"
+  },
+  "Cable_Deadlifts": {
+    "vi": "Deadlift cáp",
+    "zh": "绳索硬拉"
+  },
+  "Cable_Hammer_Curls_-_Rope_Attachment": {
+    "vi": "Cuốn búa cáp dây thừng",
+    "zh": "绳索锤式弯举"
+  },
+  "Cable_Hip_Adduction": {
+    "vi": "Khép hông cáp",
+    "zh": "绳索髋内收"
+  },
+  "Cable_Incline_Pushdown": {
+    "vi": "Đẩy tay sau cáp ghế dốc lên",
+    "zh": "绳索上斜下压"
+  },
+  "Cable_Incline_Triceps_Extension": {
+    "vi": "Duỗi tay sau cáp ghế dốc lên",
+    "zh": "绳索上斜臂屈伸"
+  },
+  "Cable_Internal_Rotation": {
+    "vi": "Xoay trong vai cáp",
+    "zh": "绳索肩内旋"
+  },
+  "Cable_Iron_Cross": {
+    "vi": "Cáp chữ thập sắt",
+    "zh": "绳索十字交叉"
+  },
+  "Cable_Judo_Flip": {
+    "vi": "Cáp lật judo",
+    "zh": "绳索柔道翻转"
+  },
+  "Cable_Lying_Triceps_Extension": {
+    "vi": "Duỗi tay sau nằm cáp",
+    "zh": "绳索仰卧臂屈伸"
+  },
+  "Cable_One_Arm_Tricep_Extension": {
+    "vi": "Duỗi tay sau cáp một tay",
+    "zh": "绳索单臂臂屈伸"
+  },
+  "Cable_Preacher_Curl": {
+    "vi": "Cuốn tay trước cáp ghế Scott",
+    "zh": "绳索牧师凳弯举"
+  },
+  "Cable_Rear_Delt_Fly": {
+    "vi": "Bay vai sau cáp",
+    "zh": "绳索后束飞鸟"
+  },
+  "Cable_Reverse_Crunch": {
+    "vi": "Gập bụng ngược cáp",
+    "zh": "绳索反向卷腹"
+  },
+  "Cable_Rope_Overhead_Triceps_Extension": {
+    "vi": "Duỗi tay sau cáp dây thừng qua đầu",
+    "zh": "绳索过头臂屈伸"
+  },
+  "Cable_Rope_Rear-Delt_Rows": {
+    "vi": "Kéo vai sau cáp dây thừng",
+    "zh": "绳索后束划船"
+  },
+  "Cable_Russian_Twists": {
+    "vi": "Xoay người kiểu Nga cáp",
+    "zh": "绳索俄罗斯转体"
+  },
+  "Cable_Seated_Crunch": {
+    "vi": "Gập bụng cáp ngồi",
+    "zh": "绳索坐姿卷腹"
+  },
+  "Cable_Seated_Lateral_Raise": {
+    "vi": "Nâng tạ ngang vai cáp ngồi",
+    "zh": "绳索坐姿侧平举"
+  },
+  "Cable_Shoulder_Press": {
+    "vi": "Đẩy vai cáp",
+    "zh": "绳索肩推"
+  },
+  "Cable_Shrugs": {
+    "vi": "Nhún vai cáp",
+    "zh": "绳索耸肩"
+  },
+  "Cable_Wrist_Curl": {
+    "vi": "Cuốn cổ tay cáp",
+    "zh": "绳索腕弯举"
+  },
+  "Calf-Machine_Shoulder_Shrug": {
+    "vi": "Nhún vai máy bắp chân",
+    "zh": "小腿机耸肩"
+  },
+  "Calf_Press": {
+    "vi": "Đạp bắp chân máy",
+    "zh": "器械小腿推举"
+  },
+  "Calf_Press_On_The_Leg_Press_Machine": {
+    "vi": "Đạp bắp chân trên máy đạp đùi",
+    "zh": "腿举机提踵"
+  },
+  "Calf_Raise_On_A_Dumbbell": {
+    "vi": "Nâng bắp chân trên tạ đơn",
+    "zh": "哑铃上提踵"
+  },
+  "Calf_Raises_-_With_Bands": {
+    "vi": "Nâng bắp chân dây kháng lực",
+    "zh": "弹力带提踵"
+  },
+  "Calf_Stretch_Elbows_Against_Wall": {
+    "vi": "Giãn cơ bắp chân khuỷu tay chống tường",
+    "zh": "肘撑墙小腿拉伸"
+  },
+  "Calf_Stretch_Hands_Against_Wall": {
+    "vi": "Giãn cơ bắp chân tay chống tường",
+    "zh": "手撑墙小腿拉伸"
+  },
+  "Calves-SMR": {
+    "vi": "Lăn giãn cơ bắp chân",
+    "zh": "小腿泡沫轴放松"
+  },
+  "Car_Deadlift": {
+    "vi": "Deadlift xe hơi",
+    "zh": "汽车硬拉"
+  },
+  "Car_Drivers": {
+    "vi": "Xoay vô lăng tạ đòn",
+    "zh": "杠铃开车转向"
+  },
+  "Carioca_Quick_Step": {
+    "vi": "Bước nhanh Carioca",
+    "zh": "卡里奥卡快步"
+  },
+  "Cat_Stretch": {
+    "vi": "Giãn cơ tư thế con mèo",
+    "zh": "猫式伸展"
+  },
+  "Catch_and_Overhead_Throw": {
+    "vi": "Bắt và ném bóng tạ qua đầu",
+    "zh": "接球过头抛"
+  },
+  "Chain_Handle_Extension": {
+    "vi": "Duỗi tay sau tay cầm xích",
+    "zh": "链条手柄臂屈伸"
+  },
+  "Chain_Press": {
+    "vi": "Đẩy ngực xích",
+    "zh": "链条推举"
+  },
+  "Chair_Leg_Extended_Stretch": {
+    "vi": "Giãn cơ chân duỗi trên ghế",
+    "zh": "椅子伸腿拉伸"
+  },
+  "Chair_Lower_Back_Stretch": {
+    "vi": "Giãn cơ lưng dưới trên ghế",
+    "zh": "椅子下背部拉伸"
+  },
+  "Chair_Squat": {
+    "vi": "Squat ghế",
+    "zh": "椅子深蹲"
+  },
+  "Chair_Upper_Body_Stretch": {
+    "vi": "Giãn cơ thân trên trên ghế",
+    "zh": "椅子上半身拉伸"
+  },
+  "Chest_And_Front_Of_Shoulder_Stretch": {
+    "vi": "Giãn cơ ngực và vai trước",
+    "zh": "胸部及肩前侧拉伸"
+  },
+  "Chest_Push_from_3_point_stance": {
+    "vi": "Đẩy bóng tạ từ tư thế ba điểm",
+    "zh": "三点式站姿推胸抛球"
+  },
+  "Chest_Push_multiple_response": {
+    "vi": "Đẩy bóng tạ ngực liên tiếp",
+    "zh": "连续推胸抛球"
+  },
+  "Chest_Push_single_response": {
+    "vi": "Đẩy bóng tạ ngực một lần",
+    "zh": "单次推胸抛球"
+  },
+  "Chest_Push_with_Run_Release": {
+    "vi": "Đẩy bóng tạ ngực kèm chạy",
+    "zh": "推胸抛球加跑"
+  },
+  "Chest_Stretch_on_Stability_Ball": {
+    "vi": "Giãn cơ ngực trên bóng tập",
+    "zh": "健身球胸部拉伸"
+  },
+  "Childs_Pose": {
+    "vi": "Tư thế em bé",
+    "zh": "婴儿式"
+  },
+  "Chin-Up": {
+    "vi": "Kéo xà tay ngửa",
+    "zh": "反手引体向上"
+  },
+  "Chin_To_Chest_Stretch": {
+    "vi": "Giãn cơ cổ cúi cằm chạm ngực",
+    "zh": "下巴贴胸拉伸"
+  },
+  "Circus_Bell": {
+    "vi": "Nâng tạ chuông xiếc",
+    "zh": "马戏团杠铃"
+  },
+  "Clean": {
+    "vi": "Clean",
+    "zh": "高翻"
+  },
+  "Clean_Deadlift": {
+    "vi": "Deadlift clean",
+    "zh": "高翻硬拉"
+  },
+  "Clean_Pull": {
+    "vi": "Kéo clean",
+    "zh": "高翻拉"
+  },
+  "Clean_Shrug": {
+    "vi": "Nhún vai clean",
+    "zh": "高翻耸肩"
+  },
+  "Clean_and_Jerk": {
+    "vi": "Clean and jerk",
+    "zh": "挺举"
+  },
+  "Clean_and_Press": {
+    "vi": "Clean và đẩy vai",
+    "zh": "高翻推举"
+  },
+  "Clean_from_Blocks": {
+    "vi": "Clean từ bục",
+    "zh": "架上高翻"
+  },
+  "Clock_Push-Up": {
+    "vi": "Hít đất kiểu đồng hồ",
+    "zh": "钟表式俯卧撑"
+  },
+  "Close-Grip_Barbell_Bench_Press": {
+    "vi": "Đẩy ngực ngang tạ đòn tay hẹp",
+    "zh": "杠铃窄握卧推"
+  },
+  "Close-Grip_Dumbbell_Press": {
+    "vi": "Đẩy ngực tạ đơn tay hẹp",
+    "zh": "哑铃窄握推举"
+  },
+  "Close-Grip_EZ-Bar_Curl_with_Band": {
+    "vi": "Cuốn tay trước thanh EZ tay hẹp dây kháng lực",
+    "zh": "EZ杆窄握弹力带弯举"
+  },
+  "Close-Grip_EZ-Bar_Press": {
+    "vi": "Đẩy ngực thanh EZ tay hẹp",
+    "zh": "EZ杆窄握推举"
+  },
+  "Close-Grip_EZ_Bar_Curl": {
+    "vi": "Cuốn tay trước thanh EZ tay hẹp",
+    "zh": "EZ杆窄握弯举"
+  },
+  "Close-Grip_Front_Lat_Pulldown": {
+    "vi": "Kéo xô cáp trước tay hẹp",
+    "zh": "窄握高位下拉"
+  },
+  "Close-Grip_Push-Up_off_of_a_Dumbbell": {
+    "vi": "Hít đất tay hẹp trên tạ đơn",
+    "zh": "哑铃窄距俯卧撑"
+  },
+  "Close-Grip_Standing_Barbell_Curl": {
+    "vi": "Cuốn tay trước tạ đòn đứng tay hẹp",
+    "zh": "杠铃站姿窄握弯举"
+  },
+  "Cocoons": {
+    "vi": "Gập bụng kén",
+    "zh": "茧式卷腹"
+  },
+  "Conans_Wheel": {
+    "vi": "Xoay bánh xe Conan",
+    "zh": "柯南转轮"
+  },
+  "Concentration_Curls": {
+    "vi": "Cuốn tập trung tạ đơn",
+    "zh": "哑铃集中弯举"
+  },
+  "Cross-Body_Crunch": {
+    "vi": "Gập bụng chéo người",
+    "zh": "交叉卷腹"
+  },
+  "Cross_Body_Hammer_Curl": {
+    "vi": "Cuốn búa chéo người tạ đơn",
+    "zh": "哑铃交叉锤式弯举"
+  },
+  "Cross_Over_-_With_Bands": {
+    "vi": "Ép ngực chéo dây kháng lực",
+    "zh": "弹力带夹胸"
+  },
+  "Crossover_Reverse_Lunge": {
+    "vi": "Chùng chân lùi chéo",
+    "zh": "交叉后撤弓步"
+  },
+  "Crucifix": {
+    "vi": "Giữ tạ dang tay chữ thập",
+    "zh": "十字架式持重"
+  },
+  "Crunch_-_Hands_Overhead": {
+    "vi": "Gập bụng tay duỗi qua đầu",
+    "zh": "双手过头卷腹"
+  },
+  "Crunch_-_Legs_On_Exercise_Ball": {
+    "vi": "Gập bụng gác chân lên bóng tập",
+    "zh": "健身球抬腿卷腹"
+  },
+  "Crunches": {
+    "vi": "Gập bụng",
+    "zh": "卷腹"
+  },
+  "Cuban_Press": {
+    "vi": "Đẩy vai kiểu Cuba tạ đơn",
+    "zh": "哑铃古巴推举"
+  },
+  "Dancers_Stretch": {
+    "vi": "Giãn cơ vũ công",
+    "zh": "舞者拉伸"
+  },
+  "Dead_Bug": {
+    "vi": "Con bọ chết",
+    "zh": "死虫式"
+  },
+  "Deadlift_with_Bands": {
+    "vi": "Deadlift dây kháng lực",
+    "zh": "弹力带硬拉"
+  },
+  "Deadlift_with_Chains": {
+    "vi": "Deadlift xích",
+    "zh": "挂链硬拉"
+  },
+  "Decline_Barbell_Bench_Press": {
+    "vi": "Đẩy ngực dốc xuống tạ đòn",
+    "zh": "杠铃下斜卧推"
+  },
+  "Decline_Close-Grip_Bench_To_Skull_Crusher": {
+    "vi": "Đẩy ngực dốc xuống tay hẹp sang duỗi tay sau",
+    "zh": "下斜窄握卧推接仰卧臂屈伸"
+  },
+  "Decline_Crunch": {
+    "vi": "Gập bụng dốc xuống",
+    "zh": "下斜卷腹"
+  },
+  "Decline_Dumbbell_Bench_Press": {
+    "vi": "Đẩy ngực dốc xuống tạ đơn",
+    "zh": "哑铃下斜卧推"
+  },
+  "Decline_Dumbbell_Flyes": {
+    "vi": "Ép ngực dốc xuống tạ đơn",
+    "zh": "哑铃下斜飞鸟"
+  },
+  "Decline_Dumbbell_Triceps_Extension": {
+    "vi": "Duỗi tay sau dốc xuống tạ đơn",
+    "zh": "哑铃下斜臂屈伸"
+  },
+  "Decline_EZ_Bar_Triceps_Extension": {
+    "vi": "Duỗi tay sau dốc xuống thanh EZ",
+    "zh": "EZ杆下斜臂屈伸"
+  },
+  "Decline_Oblique_Crunch": {
+    "vi": "Gập bụng chéo dốc xuống",
+    "zh": "下斜斜向卷腹"
+  },
+  "Decline_Push-Up": {
+    "vi": "Hít đất dốc xuống",
+    "zh": "下斜俯卧撑"
+  },
+  "Decline_Reverse_Crunch": {
+    "vi": "Gập bụng ngược dốc xuống",
+    "zh": "下斜反向卷腹"
+  },
+  "Decline_Smith_Press": {
+    "vi": "Đẩy ngực dốc xuống máy Smith",
+    "zh": "史密斯机下斜推举"
+  },
+  "Deficit_Deadlift": {
+    "vi": "Deadlift đứng bục thấp",
+    "zh": "垫高硬拉"
+  },
+  "Depth_Jump_Leap": {
+    "vi": "Nhảy xuống rồi bật xa",
+    "zh": "跳深接跨跳"
+  },
+  "Dip_Machine": {
+    "vi": "Nhúng xà kép máy",
+    "zh": "器械臂屈伸"
+  },
+  "Dips_-_Chest_Version": {
+    "vi": "Nhúng xà kép ngực",
+    "zh": "双杠臂屈伸胸部版"
+  },
+  "Dips_-_Triceps_Version": {
+    "vi": "Nhúng xà kép tay sau",
+    "zh": "双杠臂屈伸三头肌版"
+  },
+  "Donkey_Calf_Raises": {
+    "vi": "Nâng bắp chân kiểu lừa",
+    "zh": "驴式提踵"
+  },
+  "Double_Kettlebell_Alternating_Hang_Clean": {
+    "vi": "Hang clean hai tạ ấm luân phiên",
+    "zh": "双壶铃交替悬垂高翻"
+  },
+  "Double_Kettlebell_Jerk": {
+    "vi": "Jerk hai tạ ấm",
+    "zh": "双壶铃挺举"
+  },
+  "Double_Kettlebell_Push_Press": {
+    "vi": "Push press hai tạ ấm",
+    "zh": "双壶铃推举借力"
+  },
+  "Double_Kettlebell_Snatch": {
+    "vi": "Snatch hai tạ ấm",
+    "zh": "双壶铃抓举"
+  },
+  "Double_Kettlebell_Windmill": {
+    "vi": "Windmill hai tạ ấm",
+    "zh": "双壶铃风车式"
+  },
+  "Double_Leg_Butt_Kick": {
+    "vi": "Bật đá gót chạm mông hai chân",
+    "zh": "双腿踢臀跳"
+  },
+  "Downward_Facing_Balance": {
+    "vi": "Thăng bằng úp mặt xuống trên bóng tập",
+    "zh": "俯身平衡健身球"
+  },
+  "Drag_Curl": {
+    "vi": "Cuốn kéo tạ đòn sát người",
+    "zh": "杠铃拖曳弯举"
+  },
+  "Drop_Push": {
+    "vi": "Hít đất bật tay",
+    "zh": "爆发俯卧撑"
+  },
+  "Dumbbell_Alternate_Bicep_Curl": {
+    "vi": "Cuốn tay trước tạ đơn luân phiên",
+    "zh": "哑铃交替弯举"
+  },
+  "Dumbbell_Bench_Press": {
+    "vi": "Đẩy ngực ngang tạ đơn",
+    "zh": "哑铃卧推"
+  },
+  "Dumbbell_Bench_Press_with_Neutral_Grip": {
+    "vi": "Đẩy ngực ngang tạ đơn, tay trung tính",
+    "zh": "哑铃对握卧推"
+  },
+  "Dumbbell_Bicep_Curl": {
+    "vi": "Cuốn tay trước tạ đơn",
+    "zh": "哑铃弯举"
+  },
+  "Dumbbell_Clean": {
+    "vi": "Clean tạ đơn",
+    "zh": "哑铃高翻"
+  },
+  "Dumbbell_Floor_Press": {
+    "vi": "Đẩy ngực nằm sàn tạ đơn",
+    "zh": "哑铃地板卧推"
+  },
+  "Dumbbell_Flyes": {
+    "vi": "Ép ngực tạ đơn",
+    "zh": "哑铃飞鸟"
+  },
+  "Dumbbell_Incline_Row": {
+    "vi": "Kéo tạ đơn nằm sấp ghế dốc lên",
+    "zh": "哑铃上斜凳俯卧划船"
+  },
+  "Dumbbell_Incline_Shoulder_Raise": {
+    "vi": "Nâng vai tạ đơn ghế dốc lên",
+    "zh": "哑铃上斜凳肩部上举"
+  },
+  "Dumbbell_Lunges": {
+    "vi": "Chùng chân tạ đơn",
+    "zh": "哑铃弓步"
+  },
+  "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise": {
+    "vi": "Bay vai sau nằm tạ đơn một tay",
+    "zh": "哑铃侧卧单臂后束飞鸟"
+  },
+  "Dumbbell_Lying_Pronation": {
+    "vi": "Xoay cẳng tay úp nằm tạ đơn",
+    "zh": "哑铃侧卧前臂旋前"
+  },
+  "Dumbbell_Lying_Rear_Lateral_Raise": {
+    "vi": "Bay vai sau nằm tạ đơn",
+    "zh": "哑铃俯卧后束飞鸟"
+  },
+  "Dumbbell_Lying_Supination": {
+    "vi": "Xoay cẳng tay ngửa nằm tạ đơn",
+    "zh": "哑铃侧卧前臂旋后"
+  },
+  "Dumbbell_One-Arm_Shoulder_Press": {
+    "vi": "Đẩy vai tạ đơn một tay",
+    "zh": "哑铃单臂肩推"
+  },
+  "Dumbbell_One-Arm_Triceps_Extension": {
+    "vi": "Duỗi tay sau tạ đơn một tay",
+    "zh": "哑铃单臂臂屈伸"
+  },
+  "Dumbbell_One-Arm_Upright_Row": {
+    "vi": "Kéo thẳng đứng tạ đơn một tay",
+    "zh": "哑铃单臂直立划船"
+  },
+  "Dumbbell_Prone_Incline_Curl": {
+    "vi": "Cuốn tay trước tạ đơn nằm sấp ghế dốc lên",
+    "zh": "哑铃俯卧上斜凳弯举"
+  },
+  "Dumbbell_Raise": {
+    "vi": "Nâng tạ đơn",
+    "zh": "哑铃平举"
+  },
+  "Dumbbell_Rear_Lunge": {
+    "vi": "Chùng chân sau tạ đơn",
+    "zh": "哑铃后弓步"
+  },
+  "Dumbbell_Scaption": {
+    "vi": "Nâng tạ đơn mặt phẳng xương bả vai",
+    "zh": "哑铃肩胛平面上举"
+  },
+  "Dumbbell_Seated_Box_Jump": {
+    "vi": "Bật nhảy hộp ngồi tạ đơn",
+    "zh": "哑铃坐姿跳箱"
+  },
+  "Dumbbell_Seated_One-Leg_Calf_Raise": {
+    "vi": "Nâng bắp chân ngồi một chân tạ đơn",
+    "zh": "哑铃坐姿单腿提踵"
+  },
+  "Dumbbell_Shoulder_Press": {
+    "vi": "Đẩy vai tạ đơn",
+    "zh": "哑铃肩推"
+  },
+  "Dumbbell_Shrug": {
+    "vi": "Nhún vai tạ đơn",
+    "zh": "哑铃耸肩"
+  },
+  "Dumbbell_Side_Bend": {
+    "vi": "Nghiêng người tạ đơn",
+    "zh": "哑铃侧弯"
+  },
+  "Dumbbell_Squat": {
+    "vi": "Squat tạ đơn",
+    "zh": "哑铃深蹲"
+  },
+  "Dumbbell_Squat_To_A_Bench": {
+    "vi": "Squat tạ đơn chạm ghế",
+    "zh": "哑铃深蹲坐凳"
+  },
+  "Dumbbell_Step_Ups": {
+    "vi": "Bước lên bục tạ đơn",
+    "zh": "哑铃踏阶"
+  },
+  "Dumbbell_Tricep_Extension_-Pronated_Grip": {
+    "vi": "Duỗi tay sau tạ đơn, tay úp",
+    "zh": "哑铃正握臂屈伸"
+  },
+  "Dynamic_Back_Stretch": {
+    "vi": "Giãn cơ lưng động",
+    "zh": "动态背部拉伸"
+  },
+  "Dynamic_Chest_Stretch": {
+    "vi": "Giãn cơ ngực động",
+    "zh": "动态胸部拉伸"
+  },
+  "EZ-Bar_Curl": {
+    "vi": "Cuốn tay trước thanh EZ",
+    "zh": "EZ杆弯举"
+  },
+  "EZ-Bar_Skullcrusher": {
+    "vi": "Duỗi tay sau nằm thanh EZ",
+    "zh": "EZ杆仰卧臂屈伸"
+  },
+  "Elbow_Circles": {
+    "vi": "Xoay khuỷu tay",
+    "zh": "肘部绕环"
+  },
+  "Elbow_to_Knee": {
+    "vi": "Chạm khuỷu tay vào đầu gối",
+    "zh": "肘碰膝"
+  },
+  "Elbows_Back": {
+    "vi": "Kéo khuỷu tay ra sau",
+    "zh": "肘部后拉"
+  },
+  "Elevated_Back_Lunge": {
+    "vi": "Chùng chân sau bục nâng tạ đòn",
+    "zh": "杠铃垫高后弓步"
+  },
+  "Elevated_Cable_Rows": {
+    "vi": "Kéo cáp ngồi bục nâng",
+    "zh": "垫高绳索划船"
+  },
+  "Elliptical_Trainer": {
+    "vi": "Máy elip",
+    "zh": "椭圆机"
+  },
+  "Exercise_Ball_Crunch": {
+    "vi": "Gập bụng bóng tập",
+    "zh": "健身球卷腹"
+  },
+  "Exercise_Ball_Pull-In": {
+    "vi": "Co chân bóng tập",
+    "zh": "健身球收腿"
+  },
+  "Extended_Range_One-Arm_Kettlebell_Floor_Press": {
+    "vi": "Đẩy ngực nằm sàn tạ ấm một tay biên độ rộng",
+    "zh": "壶铃单臂大幅度地板卧推"
+  },
+  "External_Rotation": {
+    "vi": "Xoay ngoài vai tạ đơn",
+    "zh": "哑铃肩外旋"
+  },
+  "External_Rotation_with_Band": {
+    "vi": "Xoay ngoài vai dây kháng lực",
+    "zh": "弹力带肩外旋"
+  },
+  "External_Rotation_with_Cable": {
+    "vi": "Xoay ngoài vai cáp",
+    "zh": "绳索肩外旋"
+  },
+  "Face_Pull": {
+    "vi": "Face pull",
+    "zh": "面拉"
+  },
+  "Farmers_Walk": {
+    "vi": "Đi bộ xách tạ",
+    "zh": "农夫行走"
+  },
+  "Fast_Skipping": {
+    "vi": "Chạy nâng cao gối nhanh",
+    "zh": "快速跳步"
+  },
+  "Finger_Curls": {
+    "vi": "Cuốn ngón tay tạ đòn",
+    "zh": "杠铃手指弯举"
+  },
+  "Flat_Bench_Cable_Flyes": {
+    "vi": "Ép ngực cáp ghế ngang",
+    "zh": "平板凳绳索飞鸟"
+  },
+  "Flat_Bench_Leg_Pull-In": {
+    "vi": "Co chân ghế ngang",
+    "zh": "平板凳收腿"
+  },
+  "Flat_Bench_Lying_Leg_Raise": {
+    "vi": "Nâng chân nằm ghế ngang",
+    "zh": "平板凳仰卧举腿"
+  },
+  "Flexor_Incline_Dumbbell_Curls": {
+    "vi": "Cuốn cơ gập cẳng tay tạ đơn ghế dốc lên",
+    "zh": "上斜凳哑铃屈肌弯举"
+  },
+  "Floor_Glute-Ham_Raise": {
+    "vi": "Nâng đùi sau và mông trên sàn",
+    "zh": "地面臀腿抬升"
+  },
+  "Floor_Press": {
+    "vi": "Đẩy ngực nằm sàn tạ đòn",
+    "zh": "杠铃地板卧推"
+  },
+  "Floor_Press_with_Chains": {
+    "vi": "Đẩy ngực nằm sàn tạ đòn có xích",
+    "zh": "杠铃地板卧推加链条"
+  },
+  "Flutter_Kicks": {
+    "vi": "Đạp chân luân phiên nằm",
+    "zh": "仰卧交替踢腿"
+  },
+  "Foot-SMR": {
+    "vi": "Lăn giãn cơ bàn chân",
+    "zh": "足底筋膜放松"
+  },
+  "Forward_Drag_with_Press": {
+    "vi": "Kéo lê tạ về trước kết hợp đẩy",
+    "zh": "前拖拽推举"
+  },
+  "Frankenstein_Squat": {
+    "vi": "Squat tạ đòn tay duỗi trước",
+    "zh": "杠铃前平举深蹲"
+  },
+  "Freehand_Jump_Squat": {
+    "vi": "Squat bật nhảy tay không",
+    "zh": "徒手跳跃深蹲"
+  },
+  "Frog_Hops": {
+    "vi": "Nhảy ếch",
+    "zh": "蛙跳"
+  },
+  "Frog_Sit-Ups": {
+    "vi": "Gập bụng chân ếch",
+    "zh": "蛙式仰卧起坐"
+  },
+  "Front_Barbell_Squat": {
+    "vi": "Squat trước tạ đòn",
+    "zh": "杠铃前蹲"
+  },
+  "Front_Barbell_Squat_To_A_Bench": {
+    "vi": "Squat trước tạ đòn chạm ghế",
+    "zh": "杠铃前蹲坐凳"
+  },
+  "Front_Box_Jump": {
+    "vi": "Bật nhảy hộp phía trước",
+    "zh": "前向跳箱"
+  },
+  "Front_Cable_Raise": {
+    "vi": "Nâng cáp trước",
+    "zh": "绳索前平举"
+  },
+  "Front_Cone_Hops_or_hurdle_hops": {
+    "vi": "Nhảy qua nón hoặc rào phía trước",
+    "zh": "前向跳锥桶或跳栏"
+  },
+  "Front_Dumbbell_Raise": {
+    "vi": "Nâng tạ đơn trước",
+    "zh": "哑铃前平举"
+  },
+  "Front_Incline_Dumbbell_Raise": {
+    "vi": "Nâng tạ đơn trước ghế dốc lên",
+    "zh": "上斜凳哑铃前平举"
+  },
+  "Front_Leg_Raises": {
+    "vi": "Nâng chân trước",
+    "zh": "前举腿"
+  },
+  "Front_Plate_Raise": {
+    "vi": "Nâng tạ đĩa trước",
+    "zh": "杠铃片前平举"
+  },
+  "Front_Raise_And_Pullover": {
+    "vi": "Nâng tạ đòn trước và kéo tạ qua đầu",
+    "zh": "杠铃前平举加仰卧上拉"
+  },
+  "Front_Squat_Clean_Grip": {
+    "vi": "Squat trước tạ đòn, kiểu cầm clean",
+    "zh": "杠铃前蹲高翻握法"
+  },
+  "Front_Squats_With_Two_Kettlebells": {
+    "vi": "Squat trước hai tạ ấm",
+    "zh": "双壶铃前蹲"
+  },
+  "Front_Two-Dumbbell_Raise": {
+    "vi": "Nâng hai tạ đơn trước",
+    "zh": "双哑铃前平举"
+  },
+  "Full_Range-Of-Motion_Lat_Pulldown": {
+    "vi": "Kéo xô cáp biên độ tối đa",
+    "zh": "全幅度高位下拉"
+  },
+  "Gironda_Sternum_Chins": {
+    "vi": "Kéo xà chạm xương ức",
+    "zh": "引体向上拉至胸骨"
+  },
+  "Glute_Ham_Raise": {
+    "vi": "Nâng đùi sau và mông máy",
+    "zh": "器械臀腿抬升"
+  },
+  "Glute_Kickback": {
+    "vi": "Đá mông sau",
+    "zh": "臀部后踢腿"
+  },
+  "Goblet_Squat": {
+    "vi": "Squat ôm tạ ấm",
+    "zh": "壶铃高脚杯深蹲"
+  },
+  "Good_Morning": {
+    "vi": "Good morning tạ đòn",
+    "zh": "杠铃早安式"
+  },
+  "Good_Morning_off_Pins": {
+    "vi": "Good morning tạ đòn từ chốt",
+    "zh": "杠铃早安式从安全杆起"
+  },
+  "Gorilla_Chin_Crunch": {
+    "vi": "Kéo cằm gập bụng kiểu khỉ đột",
+    "zh": "大猩猩下巴卷腹"
+  },
+  "Groin_and_Back_Stretch": {
+    "vi": "Giãn cơ đùi trong và lưng",
+    "zh": "腹股沟和背部拉伸"
+  },
+  "Groiners": {
+    "vi": "Co chân từ tư thế hít đất",
+    "zh": "俯撑收腿"
+  },
+  "Hack_Squat": {
+    "vi": "Squat hack máy",
+    "zh": "哈克深蹲"
+  },
+  "Hammer_Curls": {
+    "vi": "Cuốn búa tạ đơn",
+    "zh": "锤式弯举"
+  },
+  "Hammer_Grip_Incline_DB_Bench_Press": {
+    "vi": "Đẩy ngực dốc lên tạ đơn, tay búa",
+    "zh": "上斜哑铃对握卧推"
+  },
+  "Hamstring-SMR": {
+    "vi": "Lăn giãn cơ đùi sau",
+    "zh": "大腿后侧泡沫轴放松"
+  },
+  "Hamstring_Stretch": {
+    "vi": "Giãn cơ đùi sau",
+    "zh": "大腿后侧拉伸"
+  },
+  "Handstand_Push-Ups": {
+    "vi": "Hít đất trồng cây chuối",
+    "zh": "倒立俯卧撑"
+  },
+  "Hang_Clean": {
+    "vi": "Clean treo tạ đòn",
+    "zh": "杠铃悬垂高翻"
+  },
+  "Hang_Clean_-_Below_the_Knees": {
+    "vi": "Clean treo dưới gối tạ đòn",
+    "zh": "杠铃膝下悬垂高翻"
+  },
+  "Hang_Snatch": {
+    "vi": "Snatch treo tạ đòn",
+    "zh": "杠铃悬垂抓举"
+  },
+  "Hang_Snatch_-_Below_Knees": {
+    "vi": "Snatch treo dưới gối tạ đòn",
+    "zh": "杠铃膝下悬垂抓举"
+  },
+  "Hanging_Bar_Good_Morning": {
+    "vi": "Good morning tạ đòn treo",
+    "zh": "杠铃悬挂早安式"
+  },
+  "Hanging_Leg_Raise": {
+    "vi": "Treo xà nâng chân",
+    "zh": "悬垂举腿"
+  },
+  "Hanging_Pike": {
+    "vi": "Treo xà gập người",
+    "zh": "悬垂屈体上举"
+  },
+  "Heaving_Snatch_Balance": {
+    "vi": "Snatch đỡ tạ squat sâu tạ đòn",
+    "zh": "杠铃抓举平衡深蹲"
+  },
+  "Heavy_Bag_Thrust": {
+    "vi": "Đấm đẩy bao cát nặng",
+    "zh": "重沙袋推击"
+  },
+  "High_Cable_Curls": {
+    "vi": "Cuốn tay trước cáp cao",
+    "zh": "高位绳索弯举"
+  },
+  "Hip_Circles_prone": {
+    "vi": "Xoay hông nằm sấp",
+    "zh": "俯卧髋部绕环"
+  },
+  "Hip_Extension_with_Bands": {
+    "vi": "Duỗi hông dây kháng lực",
+    "zh": "弹力带髋后伸"
+  },
+  "Hip_Flexion_with_Band": {
+    "vi": "Gập hông dây kháng lực",
+    "zh": "弹力带屈髋"
+  },
+  "Hip_Lift_with_Band": {
+    "vi": "Nâng hông dây kháng lực",
+    "zh": "弹力带抬髋"
+  },
+  "Hug_A_Ball": {
+    "vi": "Ôm bóng tập giãn cơ",
+    "zh": "抱球拉伸"
+  },
+  "Hug_Knees_To_Chest": {
+    "vi": "Ôm gối vào ngực",
+    "zh": "抱膝贴胸"
+  },
+  "Hurdle_Hops": {
+    "vi": "Nhảy qua rào",
+    "zh": "跳栏"
+  },
+  "Hyperextensions_Back_Extensions": {
+    "vi": "Duỗi lưng ghế La Mã",
+    "zh": "罗马椅背部伸展"
+  },
+  "Hyperextensions_With_No_Hyperextension_Bench": {
+    "vi": "Duỗi lưng không cần ghế La Mã",
+    "zh": "无罗马椅背部伸展"
+  },
+  "IT_Band_and_Glute_Stretch": {
+    "vi": "Giãn cơ dải chậu chày và mông",
+    "zh": "髂胫束和臀部拉伸"
+  },
+  "Iliotibial_Tract-SMR": {
+    "vi": "Lăn giãn cơ dải chậu chày",
+    "zh": "髂胫束泡沫轴放松"
+  },
+  "Inchworm": {
+    "vi": "Bò sâu",
+    "zh": "尺蠖爬行"
+  },
+  "Incline_Barbell_Triceps_Extension": {
+    "vi": "Duỗi tay sau tạ đòn ghế dốc lên",
+    "zh": "杠铃上斜臂屈伸"
+  },
+  "Incline_Bench_Pull": {
+    "vi": "Kéo tạ đòn nằm sấp ghế dốc lên",
+    "zh": "杠铃上斜凳俯卧划船"
+  },
+  "Incline_Cable_Chest_Press": {
+    "vi": "Đẩy ngực dốc lên cáp",
+    "zh": "绳索上斜推胸"
+  },
+  "Incline_Cable_Flye": {
+    "vi": "Ép ngực dốc lên cáp",
+    "zh": "上斜绳索飞鸟"
+  },
+  "Incline_Dumbbell_Bench_With_Palms_Facing_In": {
+    "vi": "Đẩy ngực dốc lên tạ đơn, lòng bàn tay hướng vào",
+    "zh": "上斜哑铃掌心相对卧推"
+  },
+  "Incline_Dumbbell_Curl": {
+    "vi": "Cuốn tay trước tạ đơn ghế dốc lên",
+    "zh": "上斜哑铃弯举"
+  },
+  "Incline_Dumbbell_Flyes": {
+    "vi": "Ép ngực dốc lên tạ đơn",
+    "zh": "上斜哑铃飞鸟"
+  },
+  "Incline_Dumbbell_Flyes_-_With_A_Twist": {
+    "vi": "Ép ngực dốc lên tạ đơn, xoay cổ tay",
+    "zh": "上斜哑铃飞鸟加旋转"
+  },
+  "Incline_Dumbbell_Press": {
+    "vi": "Đẩy ngực dốc lên tạ đơn",
+    "zh": "上斜哑铃推举"
+  },
+  "Incline_Hammer_Curls": {
+    "vi": "Cuốn búa tạ đơn ghế dốc lên",
+    "zh": "上斜锤式弯举"
+  },
+  "Incline_Inner_Biceps_Curl": {
+    "vi": "Cuốn tay trước phần trong tạ đơn ghế dốc lên",
+    "zh": "上斜哑铃肱二头肌内侧弯举"
+  },
+  "Incline_Push-Up": {
+    "vi": "Hít đất dốc lên",
+    "zh": "上斜俯卧撑"
+  },
+  "Incline_Push-Up_Close-Grip": {
+    "vi": "Hít đất dốc lên tay hẹp",
+    "zh": "上斜窄距俯卧撑"
+  },
+  "Incline_Push-Up_Depth_Jump": {
+    "vi": "Hít đất dốc lên bật nhảy từ trên cao",
+    "zh": "上斜俯卧撑深度跳"
+  },
+  "Incline_Push-Up_Medium": {
+    "vi": "Hít đất dốc lên tay vừa",
+    "zh": "上斜中距俯卧撑"
+  },
+  "Incline_Push-Up_Reverse_Grip": {
+    "vi": "Hít đất dốc lên tay ngược",
+    "zh": "上斜反握俯卧撑"
+  },
+  "Incline_Push-Up_Wide": {
+    "vi": "Hít đất dốc lên tay rộng",
+    "zh": "上斜宽距俯卧撑"
+  },
+  "Intermediate_Groin_Stretch": {
+    "vi": "Giãn cơ đùi trong trung cấp",
+    "zh": "中级腹股沟拉伸"
+  },
+  "Intermediate_Hip_Flexor_and_Quad_Stretch": {
+    "vi": "Giãn cơ gập hông và đùi trước trung cấp",
+    "zh": "中级髋屈肌和股四头肌拉伸"
+  },
+  "Internal_Rotation_with_Band": {
+    "vi": "Xoay trong vai dây kháng lực",
+    "zh": "弹力带肩内旋"
+  },
+  "Inverted_Row": {
+    "vi": "Kéo xà thấp ngửa người",
+    "zh": "反向划船"
+  },
+  "Inverted_Row_with_Straps": {
+    "vi": "Kéo xà thấp ngửa người dây treo",
+    "zh": "悬挂带反向划船"
+  },
+  "Iron_Cross": {
+    "vi": "Chữ thập sắt tạ đơn",
+    "zh": "哑铃铁十字"
+  },
+  "Iron_Crosses_stretch": {
+    "vi": "Giãn cơ chữ thập sắt",
+    "zh": "铁十字拉伸"
+  },
+  "Isometric_Chest_Squeezes": {
+    "vi": "Ép ngực tĩnh",
+    "zh": "等长夹胸"
+  },
+  "Isometric_Neck_Exercise_-_Front_And_Back": {
+    "vi": "Tập cổ tĩnh trước và sau",
+    "zh": "等长颈部训练前后"
+  },
+  "Isometric_Neck_Exercise_-_Sides": {
+    "vi": "Tập cổ tĩnh hai bên",
+    "zh": "等长颈部训练侧向"
+  },
+  "Isometric_Wipers": {
+    "vi": "Quét chân tĩnh",
+    "zh": "等长雨刷式"
+  },
+  "JM_Press": {
+    "vi": "Đẩy tay sau lai ngực tạ đòn",
+    "zh": "杠铃臂屈伸推举"
+  },
+  "Jackknife_Sit-Up": {
+    "vi": "Gập bụng gập người",
+    "zh": "屈体仰卧起坐"
+  },
+  "Janda_Sit-Up": {
+    "vi": "Gập bụng Janda",
+    "zh": "扬达仰卧起坐"
+  },
+  "Jefferson_Squats": {
+    "vi": "Squat Jefferson",
+    "zh": "杰斐逊深蹲"
+  },
+  "Jerk_Balance": {
+    "vi": "Jerk đỡ tạ tạ đòn",
+    "zh": "杠铃挺举平衡"
+  },
+  "Jerk_Dip_Squat": {
+    "vi": "Squat nhún Jerk tạ đòn",
+    "zh": "杠铃挺举下沉深蹲"
+  },
+  "Jogging_Treadmill": {
+    "vi": "Chạy bộ máy",
+    "zh": "跑步机慢跑"
+  },
+  "Keg_Load": {
+    "vi": "Bốc thùng lên bục",
+    "zh": "抱桶装载"
+  },
+  "Kettlebell_Arnold_Press": {
+    "vi": "Đẩy vai Arnold tạ ấm",
+    "zh": "壶铃阿诺德推举"
+  },
+  "Kettlebell_Dead_Clean": {
+    "vi": "Clean từ sàn tạ ấm",
+    "zh": "壶铃死停高翻"
+  },
+  "Kettlebell_Figure_8": {
+    "vi": "Luồn tạ ấm số 8",
+    "zh": "壶铃八字绕腿"
+  },
+  "Kettlebell_Halo": {
+    "vi": "Xoay tạ ấm quanh đầu",
+    "zh": "壶铃绕头"
+  },
+  "Kettlebell_Halo_With_Overhead_Extension": {
+    "vi": "Xoay tạ ấm quanh đầu duỗi tay qua đầu",
+    "zh": "壶铃绕头加过顶臂屈伸"
+  },
+  "Kettlebell_Hang_Clean": {
+    "vi": "Clean treo tạ ấm",
+    "zh": "壶铃悬垂高翻"
+  },
+  "Kettlebell_One-Legged_Deadlift": {
+    "vi": "Deadlift một chân tạ ấm",
+    "zh": "壶铃单腿硬拉"
+  },
+  "Kettlebell_Overhead_Triceps_Extension": {
+    "vi": "Duỗi tay sau qua đầu tạ ấm",
+    "zh": "壶铃过顶臂屈伸"
+  },
+  "Kettlebell_Pass_Between_The_Legs": {
+    "vi": "Chuyền tạ ấm qua giữa hai chân",
+    "zh": "壶铃胯下传递"
+  },
+  "Kettlebell_Pirate_Ships": {
+    "vi": "Xoay tạ ấm kiểu tàu cướp biển",
+    "zh": "壶铃海盗船"
+  },
+  "Kettlebell_Pistol_Squat": {
+    "vi": "Squat một chân tạ ấm",
+    "zh": "壶铃单腿深蹲"
+  },
+  "Kettlebell_Seated_Press": {
+    "vi": "Đẩy vai ngồi tạ ấm",
+    "zh": "壶铃坐姿推举"
+  },
+  "Kettlebell_Seesaw_Press": {
+    "vi": "Đẩy vai bập bênh tạ ấm",
+    "zh": "壶铃跷跷板推举"
+  },
+  "Kettlebell_Sumo_High_Pull": {
+    "vi": "Kéo cao sumo tạ ấm",
+    "zh": "壶铃相扑高拉"
+  },
+  "Kettlebell_Thruster": {
+    "vi": "Squat đẩy vai tạ ấm",
+    "zh": "壶铃推举深蹲"
+  },
+  "Kettlebell_Turkish_Get-Up_Lunge_style": {
+    "vi": "Đứng dậy kiểu Thổ Nhĩ Kỳ tạ ấm, kiểu chùng chân",
+    "zh": "壶铃土耳其起立弓步式"
+  },
+  "Kettlebell_Turkish_Get-Up_Squat_style": {
+    "vi": "Đứng dậy kiểu Thổ Nhĩ Kỳ tạ ấm, kiểu squat",
+    "zh": "壶铃土耳其起立深蹲式"
+  },
+  "Kettlebell_Windmill": {
+    "vi": "Cối xay gió tạ ấm",
+    "zh": "壶铃风车"
+  },
+  "Kipping_Muscle_Up": {
+    "vi": "Kéo xà nhúng xà lắc người",
+    "zh": "摆动式双力臂"
+  },
+  "Knee_Across_The_Body": {
+    "vi": "Kéo gối qua người",
+    "zh": "膝盖跨体拉伸"
+  },
+  "Knee_Circles": {
+    "vi": "Xoay đầu gối",
+    "zh": "膝关节绕环"
+  },
+  "Knee_Hip_Raise_On_Parallel_Bars": {
+    "vi": "Nâng gối hông xà kép",
+    "zh": "双杠屈膝举腿"
+  },
+  "Knee_Tuck_Jump": {
+    "vi": "Bật nhảy co gối",
+    "zh": "屈膝跳"
+  },
+  "Kneeling_Arm_Drill": {
+    "vi": "Bài tập tay quỳ",
+    "zh": "跪姿摆臂练习"
+  },
+  "Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists": {
+    "vi": "Gập bụng cáp quỳ xoay người luân phiên",
+    "zh": "跪姿绳索卷腹交替转体"
+  },
+  "Kneeling_Cable_Triceps_Extension": {
+    "vi": "Duỗi tay sau cáp quỳ",
+    "zh": "跪姿绳索臂屈伸"
+  },
+  "Kneeling_Forearm_Stretch": {
+    "vi": "Giãn cơ cẳng tay quỳ",
+    "zh": "跪姿前臂拉伸"
+  },
+  "Kneeling_High_Pulley_Row": {
+    "vi": "Kéo cáp cao quỳ",
+    "zh": "跪姿高位滑轮划船"
+  },
+  "Kneeling_Hip_Flexor": {
+    "vi": "Giãn cơ gập hông quỳ",
+    "zh": "跪姿髋屈肌拉伸"
+  },
+  "Kneeling_Jump_Squat": {
+    "vi": "Squat bật nhảy quỳ tạ đòn",
+    "zh": "杠铃跪姿跳跃深蹲"
+  },
+  "Kneeling_Single-Arm_High_Pulley_Row": {
+    "vi": "Kéo cáp cao quỳ một tay",
+    "zh": "跪姿单臂高位滑轮划船"
+  },
+  "Kneeling_Squat": {
+    "vi": "Squat quỳ tạ đòn",
+    "zh": "杠铃跪姿深蹲"
+  },
+  "Landmine_180s": {
+    "vi": "Xoay tạ đòn một đầu 180 độ",
+    "zh": "地雷杆180度转体"
+  },
+  "Landmine_Linear_Jammer": {
+    "vi": "Đẩy tạ đòn một đầu thẳng",
+    "zh": "地雷杆直线推举"
+  },
+  "Lateral_Bound": {
+    "vi": "Bật nhảy ngang",
+    "zh": "侧向跨跳"
+  },
+  "Lateral_Box_Jump": {
+    "vi": "Bật nhảy hộp sang bên",
+    "zh": "侧向跳箱"
+  },
+  "Lateral_Cone_Hops": {
+    "vi": "Nhảy qua nón sang bên",
+    "zh": "侧向跳锥桶"
+  },
+  "Lateral_Raise_-_With_Bands": {
+    "vi": "Nâng tạ ngang vai dây kháng lực",
+    "zh": "弹力带侧平举"
+  },
+  "Latissimus_Dorsi-SMR": {
+    "vi": "Lăn giãn cơ xô",
+    "zh": "背阔肌泡沫轴放松"
+  },
+  "Leg-Over_Floor_Press": {
+    "vi": "Đẩy ngực nằm sàn tạ ấm, bắt chéo chân",
+    "zh": "壶铃跨腿地板卧推"
+  },
+  "Leg-Up_Hamstring_Stretch": {
+    "vi": "Giãn cơ đùi sau nâng chân",
+    "zh": "抬腿大腿后侧拉伸"
+  },
+  "Leg_Extensions": {
+    "vi": "Duỗi đùi trước máy",
+    "zh": "器械腿屈伸"
+  },
+  "Leg_Lift": {
+    "vi": "Nâng chân",
+    "zh": "举腿"
+  },
+  "Leg_Press": {
+    "vi": "Đạp đùi máy",
+    "zh": "腿举"
+  },
+  "Leg_Pull-In": {
+    "vi": "Co chân",
+    "zh": "收腿"
+  },
+  "Leverage_Chest_Press": {
+    "vi": "Đẩy ngực máy",
+    "zh": "器械推胸"
+  },
+  "Leverage_Deadlift": {
+    "vi": "Deadlift máy",
+    "zh": "器械硬拉"
+  },
+  "Leverage_Decline_Chest_Press": {
+    "vi": "Đẩy ngực dốc xuống máy",
+    "zh": "器械下斜推胸"
+  },
+  "Leverage_High_Row": {
+    "vi": "Kéo cao máy",
+    "zh": "器械高位划船"
+  },
+  "Leverage_Incline_Chest_Press": {
+    "vi": "Đẩy ngực dốc lên máy",
+    "zh": "器械上斜推胸"
+  },
+  "Leverage_Iso_Row": {
+    "vi": "Kéo máy từng bên",
+    "zh": "器械独立划船"
+  },
+  "Leverage_Shoulder_Press": {
+    "vi": "Đẩy vai máy",
+    "zh": "器械肩推"
+  },
+  "Leverage_Shrug": {
+    "vi": "Nhún vai máy",
+    "zh": "器械耸肩"
+  },
+  "Linear_3-Part_Start_Technique": {
+    "vi": "Kỹ thuật xuất phát 3 giai đoạn",
+    "zh": "直线三段式起跑技术"
+  },
+  "Linear_Acceleration_Wall_Drill": {
+    "vi": "Bài tập tăng tốc áp tường",
+    "zh": "靠墙加速练习"
+  },
+  "Linear_Depth_Jump": {
+    "vi": "Bật nhảy từ trên cao xuống",
+    "zh": "直线深度跳"
+  },
+  "Log_Lift": {
+    "vi": "Nâng khúc gỗ",
+    "zh": "原木举"
+  },
+  "London_Bridges": {
+    "vi": "Cầu London",
+    "zh": "伦敦桥"
+  },
+  "Looking_At_Ceiling": {
+    "vi": "Ngửa cổ nhìn trần",
+    "zh": "仰头看天花板"
+  },
+  "Low_Cable_Crossover": {
+    "vi": "Ép ngực cáp thấp",
+    "zh": "低位绳索夹胸"
+  },
+  "Low_Cable_Triceps_Extension": {
+    "vi": "Duỗi tay sau cáp thấp",
+    "zh": "低位绳索臂屈伸"
+  },
+  "Low_Pulley_Row_To_Neck": {
+    "vi": "Kéo cáp thấp lên cổ",
+    "zh": "低位滑轮划船至颈部"
+  },
+  "Lower_Back-SMR": {
+    "vi": "Lăn giãn cơ lưng dưới",
+    "zh": "下背部泡沫轴放松"
+  },
+  "Lower_Back_Curl": {
+    "vi": "Cuốn lưng dưới",
+    "zh": "下背部卷曲"
+  },
+  "Lunge_Pass_Through": {
+    "vi": "Chùng chân chuyền tạ ấm",
+    "zh": "弓步壶铃传递"
+  },
+  "Lunge_Sprint": {
+    "vi": "Chùng chân chạy nước rút",
+    "zh": "弓步冲刺"
+  },
+  "Lying_Bent_Leg_Groin": {
+    "vi": "Giãn cơ đùi trong nằm co gối",
+    "zh": "仰卧屈腿腹股沟拉伸"
+  },
+  "Lying_Cable_Curl": {
+    "vi": "Cuốn tay trước cáp nằm",
+    "zh": "仰卧绳索弯举"
+  },
+  "Lying_Cambered_Barbell_Row": {
+    "vi": "Kéo tạ đòn cong nằm sấp",
+    "zh": "俯卧弧形杠铃划船"
+  },
+  "Lying_Close-Grip_Bar_Curl_On_High_Pulley": {
+    "vi": "Cuốn tay trước thanh cáp cao nằm, tay hẹp",
+    "zh": "仰卧高位滑轮窄握弯举"
+  },
+  "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head": {
+    "vi": "Duỗi tay sau tạ đòn nằm ra sau đầu, tay hẹp",
+    "zh": "仰卧窄握杠铃颈后臂屈伸"
+  },
+  "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin": {
+    "vi": "Đẩy tay sau thanh EZ nằm về cằm, tay hẹp",
+    "zh": "仰卧窄握EZ杆臂屈伸至下巴"
+  },
+  "Lying_Crossover": {
+    "vi": "Giãn cơ bắt chéo nằm",
+    "zh": "仰卧交叉拉伸"
+  },
+  "Lying_Dumbbell_Tricep_Extension": {
+    "vi": "Duỗi tay sau tạ đơn nằm",
+    "zh": "仰卧哑铃臂屈伸"
+  },
+  "Lying_Face_Down_Plate_Neck_Resistance": {
+    "vi": "Kháng lực cổ tạ bánh nằm sấp",
+    "zh": "俯卧杠铃片颈部抗阻"
+  },
+  "Lying_Face_Up_Plate_Neck_Resistance": {
+    "vi": "Kháng lực cổ tạ bánh nằm ngửa",
+    "zh": "仰卧杠铃片颈部抗阻"
+  },
+  "Lying_Glute": {
+    "vi": "Giãn cơ mông nằm",
+    "zh": "仰卧臀部拉伸"
+  },
+  "Lying_Hamstring": {
+    "vi": "Giãn cơ đùi sau nằm",
+    "zh": "仰卧大腿后侧拉伸"
+  },
+  "Lying_High_Bench_Barbell_Curl": {
+    "vi": "Cuốn tay trước tạ đòn nằm ghế cao",
+    "zh": "高凳仰卧杠铃弯举"
+  },
+  "Lying_Leg_Curls": {
+    "vi": "Cuốn đùi sau nằm máy",
+    "zh": "俯卧腿弯举"
+  },
+  "Lying_Machine_Squat": {
+    "vi": "Squat máy nằm",
+    "zh": "仰卧器械深蹲"
+  },
+  "Lying_One-Arm_Lateral_Raise": {
+    "vi": "Nâng tạ ngang vai nằm một tay",
+    "zh": "侧卧单臂侧平举"
+  },
+  "Lying_Prone_Quadriceps": {
+    "vi": "Giãn cơ đùi trước nằm sấp",
+    "zh": "俯卧大腿前侧拉伸"
+  },
+  "Lying_Rear_Delt_Raise": {
+    "vi": "Nâng vai sau nằm",
+    "zh": "俯卧后束平举"
+  },
+  "Lying_Supine_Dumbbell_Curl": {
+    "vi": "Cuốn tay trước tạ đơn nằm ngửa",
+    "zh": "仰卧哑铃弯举"
+  },
+  "Lying_T-Bar_Row": {
+    "vi": "Kéo thanh chữ T nằm máy",
+    "zh": "俯卧丁字杠划船"
+  },
+  "Lying_Triceps_Press": {
+    "vi": "Đẩy tay sau thanh EZ nằm",
+    "zh": "仰卧EZ杆臂屈伸"
+  },
+  "Machine_Bench_Press": {
+    "vi": "Đẩy ngực máy",
+    "zh": "器械卧推"
+  },
+  "Machine_Bicep_Curl": {
+    "vi": "Cuốn tay trước máy",
+    "zh": "器械弯举"
+  },
+  "Machine_Preacher_Curls": {
+    "vi": "Cuốn tay trước máy tì tay",
+    "zh": "器械托臂弯举"
+  },
+  "Machine_Shoulder_Military_Press": {
+    "vi": "Đẩy vai máy",
+    "zh": "器械肩推"
+  },
+  "Machine_Triceps_Extension": {
+    "vi": "Duỗi tay sau máy",
+    "zh": "器械臂屈伸"
+  },
+  "Medicine_Ball_Chest_Pass": {
+    "vi": "Chuyền bóng tạ trước ngực",
+    "zh": "药球胸前传球"
+  },
+  "Medicine_Ball_Full_Twist": {
+    "vi": "Xoay người toàn phần bóng tạ",
+    "zh": "药球全幅转体"
+  },
+  "Medicine_Ball_Scoop_Throw": {
+    "vi": "Ném bóng tạ từ dưới lên",
+    "zh": "药球铲式抛球"
+  },
+  "Middle_Back_Shrug": {
+    "vi": "Nhún vai lưng giữa tạ đơn",
+    "zh": "哑铃中背耸肩"
+  },
+  "Middle_Back_Stretch": {
+    "vi": "Giãn cơ lưng giữa",
+    "zh": "中背部拉伸"
+  },
+  "Mixed_Grip_Chin": {
+    "vi": "Kéo xà tay ngửa, tay hỗn hợp",
+    "zh": "正反握引体向上"
+  },
+  "Monster_Walk": {
+    "vi": "Đi ngang dây kháng lực",
+    "zh": "弹力带怪兽步"
+  },
+  "Mountain_Climbers": {
+    "vi": "Leo núi tại chỗ",
+    "zh": "登山者"
+  },
+  "Moving_Claw_Series": {
+    "vi": "Chuỗi bài vồ móng vuốt di chuyển",
+    "zh": "移动爪式系列"
+  },
+  "Muscle_Snatch": {
+    "vi": "Muscle snatch",
+    "zh": "肌肉抓举"
+  },
+  "Muscle_Up": {
+    "vi": "Muscle up",
+    "zh": "双力臂"
+  },
+  "Narrow_Stance_Hack_Squats": {
+    "vi": "Hack squat máy, chân hẹp",
+    "zh": "窄站距器械哈克深蹲"
+  },
+  "Narrow_Stance_Leg_Press": {
+    "vi": "Đạp đùi máy, chân hẹp",
+    "zh": "窄站距腿举"
+  },
+  "Narrow_Stance_Squats": {
+    "vi": "Gánh tạ đòn, chân hẹp",
+    "zh": "窄站距杠铃深蹲"
+  },
+  "Natural_Glute_Ham_Raise": {
+    "vi": "Nâng thân mông đùi sau tự nhiên",
+    "zh": "自然臀腿抬升"
+  },
+  "Neck-SMR": {
+    "vi": "Lăn giãn cơ cổ",
+    "zh": "颈部泡沫轴放松"
+  },
+  "Neck_Press": {
+    "vi": "Đẩy ngực tạ đòn về cổ",
+    "zh": "杠铃颈前卧推"
+  },
+  "Oblique_Crunches": {
+    "vi": "Gập bụng chéo",
+    "zh": "斜向卷腹"
+  },
+  "Oblique_Crunches_-_On_The_Floor": {
+    "vi": "Gập bụng chéo trên sàn",
+    "zh": "地面斜向卷腹"
+  },
+  "Olympic_Squat": {
+    "vi": "Gánh tạ đòn kiểu Olympic",
+    "zh": "奥林匹克深蹲"
+  },
+  "On-Your-Back_Quad_Stretch": {
+    "vi": "Giãn cơ đùi trước nằm ngửa",
+    "zh": "仰卧大腿前侧拉伸"
+  },
+  "On_Your_Side_Quad_Stretch": {
+    "vi": "Giãn cơ đùi trước nằm nghiêng",
+    "zh": "侧卧大腿前侧拉伸"
+  },
+  "One-Arm_Dumbbell_Row": {
+    "vi": "Kéo tạ đơn một tay",
+    "zh": "单臂哑铃划船"
+  },
+  "One-Arm_Flat_Bench_Dumbbell_Flye": {
+    "vi": "Ép ngực ngang tạ đơn một tay",
+    "zh": "单臂平板哑铃飞鸟"
+  },
+  "One-Arm_High-Pulley_Cable_Side_Bends": {
+    "vi": "Nghiêng người cáp cao một tay",
+    "zh": "单臂高位绳索侧弯"
+  },
+  "One-Arm_Incline_Lateral_Raise": {
+    "vi": "Nâng tạ ngang vai ghế dốc lên một tay",
+    "zh": "单臂上斜侧平举"
+  },
+  "One-Arm_Kettlebell_Clean": {
+    "vi": "Clean tạ ấm một tay",
+    "zh": "单臂壶铃高翻"
+  },
+  "One-Arm_Kettlebell_Clean_and_Jerk": {
+    "vi": "Clean and jerk tạ ấm một tay",
+    "zh": "单臂壶铃高翻挺举"
+  },
+  "One-Arm_Kettlebell_Floor_Press": {
+    "vi": "Đẩy ngực nằm sàn tạ ấm một tay",
+    "zh": "单臂壶铃地板卧推"
+  },
+  "One-Arm_Kettlebell_Jerk": {
+    "vi": "Jerk tạ ấm một tay",
+    "zh": "单臂壶铃上挺"
+  },
+  "One-Arm_Kettlebell_Military_Press_To_The_Side": {
+    "vi": "Đẩy vai tạ ấm một tay sang bên",
+    "zh": "单臂壶铃侧向推举"
+  },
+  "One-Arm_Kettlebell_Para_Press": {
+    "vi": "Đẩy tạ ấm một tay kiểu Para",
+    "zh": "单臂壶铃帕拉推举"
+  },
+  "One-Arm_Kettlebell_Push_Press": {
+    "vi": "Push press tạ ấm một tay",
+    "zh": "单臂壶铃借力推举"
+  },
+  "One-Arm_Kettlebell_Row": {
+    "vi": "Kéo tạ ấm một tay",
+    "zh": "单臂壶铃划船"
+  },
+  "One-Arm_Kettlebell_Snatch": {
+    "vi": "Snatch tạ ấm một tay",
+    "zh": "单臂壶铃抓举"
+  },
+  "One-Arm_Kettlebell_Split_Jerk": {
+    "vi": "Split jerk tạ ấm một tay",
+    "zh": "单臂壶铃分腿挺举"
+  },
+  "One-Arm_Kettlebell_Split_Snatch": {
+    "vi": "Split snatch tạ ấm một tay",
+    "zh": "单臂壶铃分腿抓举"
+  },
+  "One-Arm_Kettlebell_Swings": {
+    "vi": "Vung tạ ấm một tay",
+    "zh": "单臂壶铃摆动"
+  },
+  "One-Arm_Long_Bar_Row": {
+    "vi": "Kéo thanh tạ dài một tay",
+    "zh": "单臂长杠划船"
+  },
+  "One-Arm_Medicine_Ball_Slam": {
+    "vi": "Đập bóng tạ một tay",
+    "zh": "单臂药球砸地"
+  },
+  "One-Arm_Open_Palm_Kettlebell_Clean": {
+    "vi": "Clean tạ ấm một tay, lòng bàn tay mở",
+    "zh": "单臂壶铃开掌高翻"
+  },
+  "One-Arm_Overhead_Kettlebell_Squats": {
+    "vi": "Squat tạ ấm một tay trên đầu",
+    "zh": "单臂壶铃过顶深蹲"
+  },
+  "One-Arm_Side_Deadlift": {
+    "vi": "Deadlift tạ đòn một tay bên hông",
+    "zh": "单臂侧位硬拉"
+  },
+  "One-Arm_Side_Laterals": {
+    "vi": "Nâng tạ ngang vai một tay",
+    "zh": "单臂侧平举"
+  },
+  "One-Legged_Cable_Kickback": {
+    "vi": "Đạp sau cáp một chân",
+    "zh": "单腿绳索后踢"
+  },
+  "One_Arm_Against_Wall": {
+    "vi": "Giãn cơ một tay tựa tường",
+    "zh": "单臂靠墙拉伸"
+  },
+  "One_Arm_Chin-Up": {
+    "vi": "Kéo xà tay ngửa một tay",
+    "zh": "单臂反手引体向上"
+  },
+  "One_Arm_Dumbbell_Bench_Press": {
+    "vi": "Đẩy ngực tạ đơn một tay",
+    "zh": "单臂哑铃卧推"
+  },
+  "One_Arm_Dumbbell_Preacher_Curl": {
+    "vi": "Cuốn tay trước ghế tì tay tạ đơn một tay",
+    "zh": "单臂哑铃托臂弯举"
+  },
+  "One_Arm_Floor_Press": {
+    "vi": "Đẩy ngực nằm sàn tạ đòn một tay",
+    "zh": "单臂杠铃地板卧推"
+  },
+  "One_Arm_Lat_Pulldown": {
+    "vi": "Kéo xô cáp một tay",
+    "zh": "单臂高位下拉"
+  },
+  "One_Arm_Pronated_Dumbbell_Triceps_Extension": {
+    "vi": "Duỗi tay sau tạ đơn một tay, úp tay",
+    "zh": "单臂哑铃正握臂屈伸"
+  },
+  "One_Arm_Supinated_Dumbbell_Triceps_Extension": {
+    "vi": "Duỗi tay sau tạ đơn một tay, ngửa tay",
+    "zh": "单臂哑铃反握臂屈伸"
+  },
+  "One_Half_Locust": {
+    "vi": "Giãn cơ châu chấu một nửa",
+    "zh": "半蝗虫式拉伸"
+  },
+  "One_Handed_Hang": {
+    "vi": "Treo xà một tay",
+    "zh": "单手悬垂"
+  },
+  "One_Knee_To_Chest": {
+    "vi": "Giãn cơ co một gối lên ngực",
+    "zh": "单膝抱胸拉伸"
+  },
+  "One_Leg_Barbell_Squat": {
+    "vi": "Squat tạ đòn một chân",
+    "zh": "单腿杠铃深蹲"
+  },
+  "Open_Palm_Kettlebell_Clean": {
+    "vi": "Clean tạ ấm, lòng bàn tay mở",
+    "zh": "壶铃开掌高翻"
+  },
+  "Otis-Up": {
+    "vi": "Gập bụng ngồi dậy kiểu Otis",
+    "zh": "奥蒂斯仰卧起坐"
+  },
+  "Overhead_Cable_Curl": {
+    "vi": "Cuốn tay trước cáp trên đầu",
+    "zh": "过顶绳索弯举"
+  },
+  "Overhead_Lat": {
+    "vi": "Giãn cơ xô trên đầu",
+    "zh": "过顶背阔肌拉伸"
+  },
+  "Overhead_Slam": {
+    "vi": "Đập bóng tạ qua đầu",
+    "zh": "过顶药球砸地"
+  },
+  "Overhead_Squat": {
+    "vi": "Squat tạ đòn trên đầu",
+    "zh": "过顶深蹲"
+  },
+  "Overhead_Stretch": {
+    "vi": "Giãn cơ trên đầu",
+    "zh": "过顶拉伸"
+  },
+  "Overhead_Triceps": {
+    "vi": "Giãn cơ tay sau trên đầu",
+    "zh": "过顶肱三头肌拉伸"
+  },
+  "Pallof_Press": {
+    "vi": "Đẩy cáp Pallof",
+    "zh": "帕洛夫推举"
+  },
+  "Pallof_Press_With_Rotation": {
+    "vi": "Đẩy cáp Pallof xoay người",
+    "zh": "帕洛夫推举转体"
+  },
+  "Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench": {
+    "vi": "Cuốn cổ tay úp tạ đơn trên ghế",
+    "zh": "凳上哑铃正握腕弯举"
+  },
+  "Palms-Down_Wrist_Curl_Over_A_Bench": {
+    "vi": "Cuốn cổ tay úp tạ đòn trên ghế",
+    "zh": "凳上杠铃正握腕弯举"
+  },
+  "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench": {
+    "vi": "Cuốn cổ tay ngửa tạ đòn trên ghế",
+    "zh": "凳上杠铃反握腕弯举"
+  },
+  "Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench": {
+    "vi": "Cuốn cổ tay ngửa tạ đơn trên ghế",
+    "zh": "凳上哑铃反握腕弯举"
+  },
+  "Parallel_Bar_Dip": {
+    "vi": "Nhúng xà kép",
+    "zh": "双杠臂屈伸"
+  },
+  "Pelvic_Tilt_Into_Bridge": {
+    "vi": "Nghiêng chậu vào cầu mông",
+    "zh": "骨盆后倾转臀桥"
+  },
+  "Peroneals-SMR": {
+    "vi": "Lăn giãn cơ mác",
+    "zh": "腓骨肌泡沫轴放松"
+  },
+  "Peroneals_Stretch": {
+    "vi": "Giãn cơ mác",
+    "zh": "腓骨肌拉伸"
+  },
+  "Physioball_Hip_Bridge": {
+    "vi": "Cầu mông bóng tập",
+    "zh": "健身球臀桥"
+  },
+  "Pin_Presses": {
+    "vi": "Đẩy ngực tạ đòn từ chốt",
+    "zh": "杠铃卡位卧推"
+  },
+  "Piriformis-SMR": {
+    "vi": "Lăn giãn cơ hình lê",
+    "zh": "梨状肌泡沫轴放松"
+  },
+  "Plank": {
+    "vi": "Plank",
+    "zh": "平板支撑"
+  },
+  "Plate_Pinch": {
+    "vi": "Kẹp tạ bánh",
+    "zh": "杠铃片捏握"
+  },
+  "Plate_Twist": {
+    "vi": "Xoay người tạ bánh",
+    "zh": "杠铃片转体"
+  },
+  "Platform_Hamstring_Slides": {
+    "vi": "Trượt đùi sau trên bục",
+    "zh": "平台腿后侧滑行"
+  },
+  "Plie_Dumbbell_Squat": {
+    "vi": "Squat chân rộng mũi chân hướng ngoài tạ đơn",
+    "zh": "哑铃相扑深蹲"
+  },
+  "Plyo_Kettlebell_Pushups": {
+    "vi": "Hít đất bật nhảy tạ ấm",
+    "zh": "壶铃爆发式俯卧撑"
+  },
+  "Plyo_Push-up": {
+    "vi": "Hít đất bật nhảy",
+    "zh": "爆发式俯卧撑"
+  },
+  "Posterior_Tibialis_Stretch": {
+    "vi": "Giãn cơ chày sau",
+    "zh": "胫骨后肌拉伸"
+  },
+  "Power_Clean": {
+    "vi": "Power clean",
+    "zh": "高翻"
+  },
+  "Power_Clean_from_Blocks": {
+    "vi": "Power clean từ bục",
+    "zh": "垫高高翻"
+  },
+  "Power_Jerk": {
+    "vi": "Power jerk",
+    "zh": "力量挺举"
+  },
+  "Power_Partials": {
+    "vi": "Đẩy tạ đơn biên độ ngắn",
+    "zh": "哑铃局部幅度训练"
+  },
+  "Power_Snatch": {
+    "vi": "Power snatch",
+    "zh": "力量抓举"
+  },
+  "Power_Snatch_from_Blocks": {
+    "vi": "Power snatch từ bục",
+    "zh": "垫高力量抓举"
+  },
+  "Power_Stairs": {
+    "vi": "Leo cầu thang sức mạnh",
+    "zh": "力量爬梯"
+  },
+  "Preacher_Curl": {
+    "vi": "Cuốn tay trước tạ đòn ghế tì tay",
+    "zh": "杠铃托臂弯举"
+  },
+  "Preacher_Hammer_Dumbbell_Curl": {
+    "vi": "Cuốn búa tạ đơn ghế tì tay",
+    "zh": "哑铃托臂锤式弯举"
+  },
+  "Press_Sit-Up": {
+    "vi": "Gập bụng ngồi dậy kèm đẩy tạ đòn",
+    "zh": "杠铃推举仰卧起坐"
+  },
+  "Prone_Manual_Hamstring": {
+    "vi": "Cuốn đùi sau nằm sấp có người đỡ",
+    "zh": "俯卧徒手腿弯举"
+  },
+  "Prowler_Sprint": {
+    "vi": "Chạy nước rút đẩy xe trượt",
+    "zh": "推雪橇冲刺"
+  },
+  "Pull_Through": {
+    "vi": "Kéo cáp qua giữa hai chân",
+    "zh": "绳索后拉"
+  },
+  "Pullups": {
+    "vi": "Kéo xà đơn",
+    "zh": "引体向上"
+  },
+  "Push-Up_Wide": {
+    "vi": "Hít đất tay rộng",
+    "zh": "宽距俯卧撑"
+  },
+  "Push-Ups_-_Close_Triceps_Position": {
+    "vi": "Hít đất tay hẹp",
+    "zh": "窄距俯卧撑"
+  },
+  "Push-Ups_With_Feet_Elevated": {
+    "vi": "Hít đất chân cao",
+    "zh": "足部垫高俯卧撑"
+  },
+  "Push-Ups_With_Feet_On_An_Exercise_Ball": {
+    "vi": "Hít đất chân trên bóng tập",
+    "zh": "脚踩健身球俯卧撑"
+  },
+  "Push_Press": {
+    "vi": "Push press",
+    "zh": "借力推举"
+  },
+  "Push_Press_-_Behind_the_Neck": {
+    "vi": "Push press sau gáy",
+    "zh": "颈后借力推举"
+  },
+  "Push_Up_to_Side_Plank": {
+    "vi": "Hít đất xoay sang plank nghiêng",
+    "zh": "俯卧撑转侧平板支撑"
+  },
+  "Pushups": {
+    "vi": "Hít đất",
+    "zh": "俯卧撑"
+  },
+  "Pushups_Close_and_Wide_Hand_Positions": {
+    "vi": "Hít đất tay hẹp và tay rộng",
+    "zh": "窄距与宽距俯卧撑"
+  },
+  "Pyramid": {
+    "vi": "Giãn cơ kim tự tháp bóng tập",
+    "zh": "健身球金字塔式拉伸"
+  },
+  "Quad_Stretch": {
+    "vi": "Giãn cơ đùi trước",
+    "zh": "大腿前侧拉伸"
+  },
+  "Quadriceps-SMR": {
+    "vi": "Lăn giãn cơ đùi trước",
+    "zh": "大腿前侧泡沫轴放松"
+  },
+  "Quick_Leap": {
+    "vi": "Bật nhảy nhanh",
+    "zh": "快速跳跃"
+  },
+  "Rack_Delivery": {
+    "vi": "Đưa tạ đòn về tư thế giá",
+    "zh": "架上递杠"
+  },
+  "Rack_Pull_with_Bands": {
+    "vi": "Kéo tạ đòn từ giá, dây kháng lực",
+    "zh": "弹力带架上拉"
+  },
+  "Rack_Pulls": {
+    "vi": "Kéo tạ đòn từ giá",
+    "zh": "架上硬拉"
+  },
+  "Rear_Leg_Raises": {
+    "vi": "Nâng chân sau",
+    "zh": "后抬腿"
+  },
+  "Recumbent_Bike": {
+    "vi": "Đạp xe ngả lưng",
+    "zh": "卧式健身车"
+  },
+  "Return_Push_from_Stance": {
+    "vi": "Đẩy bóng tạ trả về từ tư thế đứng",
+    "zh": "站姿药球回推"
+  },
+  "Reverse_Band_Bench_Press": {
+    "vi": "Đẩy ngực ngang tạ đòn, dây kháng lực ngược",
+    "zh": "反向弹力带卧推"
+  },
+  "Reverse_Band_Box_Squat": {
+    "vi": "Squat ngồi hộp tạ đòn, dây kháng lực ngược",
+    "zh": "反向弹力带箱式深蹲"
+  },
+  "Reverse_Band_Deadlift": {
+    "vi": "Deadlift dây kháng lực ngược",
+    "zh": "反向弹力带硬拉"
+  },
+  "Reverse_Band_Power_Squat": {
+    "vi": "Squat sức mạnh dây kháng lực ngược",
+    "zh": "反向弹力带力量深蹲"
+  },
+  "Reverse_Band_Sumo_Deadlift": {
+    "vi": "Deadlift sumo dây kháng lực ngược",
+    "zh": "反向弹力带相扑硬拉"
+  },
+  "Reverse_Barbell_Curl": {
+    "vi": "Cuốn tay trước tạ đòn, tay ngược",
+    "zh": "反握杠铃弯举"
+  },
+  "Reverse_Barbell_Preacher_Curls": {
+    "vi": "Cuốn tay trước thanh EZ ghế tì tay, tay ngược",
+    "zh": "反握EZ杆托臂弯举"
+  },
+  "Reverse_Cable_Curl": {
+    "vi": "Cuốn tay trước cáp, tay ngược",
+    "zh": "反握绳索弯举"
+  },
+  "Reverse_Crunch": {
+    "vi": "Gập bụng ngược",
+    "zh": "反向卷腹"
+  },
+  "Reverse_Flyes": {
+    "vi": "Bay vai sau tạ đơn",
+    "zh": "哑铃反向飞鸟"
+  },
+  "Reverse_Flyes_With_External_Rotation": {
+    "vi": "Bay vai sau tạ đơn xoay ngoài",
+    "zh": "哑铃反向飞鸟外旋"
+  },
+  "Reverse_Grip_Bent-Over_Rows": {
+    "vi": "Kéo gập người tạ đòn, tay ngược",
+    "zh": "反握杠铃俯身划船"
+  },
+  "Reverse_Grip_Triceps_Pushdown": {
+    "vi": "Đẩy tay sau cáp, tay ngược",
+    "zh": "反握绳索下压"
+  },
+  "Reverse_Hyperextension": {
+    "vi": "Duỗi lưng ngược máy",
+    "zh": "器械反向挺身"
+  },
+  "Reverse_Machine_Flyes": {
+    "vi": "Bay vai sau máy",
+    "zh": "器械反向飞鸟"
+  },
+  "Reverse_Plate_Curls": {
+    "vi": "Cuốn tay trước tạ bánh, tay ngược",
+    "zh": "反握杠铃片弯举"
+  },
+  "Reverse_Triceps_Bench_Press": {
+    "vi": "Đẩy ngực tay sau tạ đòn, tay ngược",
+    "zh": "反握窄距卧推"
+  },
+  "Rhomboids-SMR": {
+    "vi": "Lăn giãn cơ trám",
+    "zh": "菱形肌泡沫轴放松"
+  },
+  "Rickshaw_Carry": {
+    "vi": "Đi bộ xách khung tạ",
+    "zh": "人力车框架负重行走"
+  },
+  "Rickshaw_Deadlift": {
+    "vi": "Deadlift khung tạ",
+    "zh": "人力车框架硬拉"
+  },
+  "Ring_Dips": {
+    "vi": "Nhúng vòng treo",
+    "zh": "吊环臂屈伸"
+  },
+  "Rocket_Jump": {
+    "vi": "Bật nhảy tên lửa",
+    "zh": "火箭跳"
+  },
+  "Rocking_Standing_Calf_Raise": {
+    "vi": "Nâng bắp chân đứng đổi trọng tâm tạ đòn",
+    "zh": "杠铃摇摆站姿提踵"
+  },
+  "Rocky_Pull-Ups_Pulldowns": {
+    "vi": "Kéo xà và kéo xô kiểu Rocky",
+    "zh": "洛基式引体向上下拉"
+  },
+  "Romanian_Deadlift": {
+    "vi": "Deadlift kiểu Romania",
+    "zh": "罗马尼亚硬拉"
+  },
+  "Romanian_Deadlift_from_Deficit": {
+    "vi": "Deadlift kiểu Romania đứng trên bục",
+    "zh": "垫高站姿罗马尼亚硬拉"
+  },
+  "Rope_Climb": {
+    "vi": "Leo dây",
+    "zh": "爬绳"
+  },
+  "Rope_Crunch": {
+    "vi": "Gập bụng cáp dây thừng",
+    "zh": "绳索卷腹"
+  },
+  "Rope_Jumping": {
+    "vi": "Nhảy dây",
+    "zh": "跳绳"
+  },
+  "Rope_Straight-Arm_Pulldown": {
+    "vi": "Kéo cáp dây thừng tay thẳng",
+    "zh": "绳索直臂下压"
+  },
+  "Round_The_World_Shoulder_Stretch": {
+    "vi": "Giãn cơ vai vòng quanh thế giới",
+    "zh": "环绕式肩部拉伸"
+  },
+  "Rowing_Stationary": {
+    "vi": "Chèo thuyền máy",
+    "zh": "固定划船机"
+  },
+  "Runners_Stretch": {
+    "vi": "Giãn cơ người chạy bộ",
+    "zh": "跑者拉伸"
+  },
+  "Running_Treadmill": {
+    "vi": "Chạy máy chạy bộ",
+    "zh": "跑步机跑步"
+  },
+  "Russian_Twist": {
+    "vi": "Xoay người kiểu Nga",
+    "zh": "俄罗斯转体"
+  },
+  "Sandbag_Load": {
+    "vi": "Bê bao cát lên",
+    "zh": "沙袋装载"
+  },
+  "Scapular_Pull-Up": {
+    "vi": "Kéo xà bả vai",
+    "zh": "肩胛引体向上"
+  },
+  "Scissor_Kick": {
+    "vi": "Đá kéo",
+    "zh": "剪刀腿"
+  },
+  "Scissors_Jump": {
+    "vi": "Bật nhảy chân kéo",
+    "zh": "剪刀跳"
+  },
+  "Seated_Band_Hamstring_Curl": {
+    "vi": "Cuốn đùi sau ngồi dây kháng lực",
+    "zh": "坐姿弹力带腿弯举"
+  },
+  "Seated_Barbell_Military_Press": {
+    "vi": "Đẩy vai tạ đòn ngồi",
+    "zh": "坐姿杠铃推举"
+  },
+  "Seated_Barbell_Twist": {
+    "vi": "Xoay người tạ đòn ngồi",
+    "zh": "坐姿杠铃转体"
+  },
+  "Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension": {
+    "vi": "Duỗi tay sau tạ đơn một tay ngồi gập người",
+    "zh": "坐姿俯身单臂哑铃臂屈伸"
+  },
+  "Seated_Bent-Over_Rear_Delt_Raise": {
+    "vi": "Nâng vai sau tạ đơn ngồi gập người",
+    "zh": "坐姿俯身后束飞鸟"
+  },
+  "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": {
+    "vi": "Duỗi tay sau tạ đơn hai tay ngồi gập người",
+    "zh": "坐姿俯身双臂哑铃臂屈伸"
+  },
+  "Seated_Biceps": {
+    "vi": "Giãn cơ tay trước ngồi",
+    "zh": "坐姿肱二头肌拉伸"
+  },
+  "Seated_Cable_Rows": {
+    "vi": "Kéo cáp ngồi",
+    "zh": "坐姿绳索划船"
+  },
+  "Seated_Cable_Shoulder_Press": {
+    "vi": "Đẩy vai cáp ngồi",
+    "zh": "坐姿绳索肩推"
+  },
+  "Seated_Calf_Raise": {
+    "vi": "Nâng bắp chân ngồi máy",
+    "zh": "坐姿提踵"
+  },
+  "Seated_Calf_Stretch": {
+    "vi": "Giãn cơ bắp chân ngồi",
+    "zh": "坐姿小腿拉伸"
+  },
+  "Seated_Close-Grip_Concentration_Barbell_Curl": {
+    "vi": "Cuốn tay trước tập trung tạ đòn ngồi, tay hẹp",
+    "zh": "坐姿窄握杠铃集中弯举"
+  },
+  "Seated_Dumbbell_Curl": {
+    "vi": "Cuốn tay trước tạ đơn ngồi",
+    "zh": "坐姿哑铃弯举"
+  },
+  "Seated_Dumbbell_Inner_Biceps_Curl": {
+    "vi": "Cuốn tay trước trong tạ đơn ngồi",
+    "zh": "坐姿哑铃内侧二头弯举"
+  },
+  "Seated_Dumbbell_Palms-Down_Wrist_Curl": {
+    "vi": "Cuốn cổ tay úp tạ đơn ngồi",
+    "zh": "坐姿哑铃正握腕弯举"
+  },
+  "Seated_Dumbbell_Palms-Up_Wrist_Curl": {
+    "vi": "Cuốn cổ tay ngửa tạ đơn ngồi",
+    "zh": "坐姿哑铃反握腕弯举"
+  },
+  "Seated_Dumbbell_Press": {
+    "vi": "Đẩy vai tạ đơn ngồi",
+    "zh": "坐姿哑铃推举"
+  },
+  "Seated_Flat_Bench_Leg_Pull-In": {
+    "vi": "Co chân ngồi trên ghế ngang",
+    "zh": "坐姿平凳收腿"
+  },
+  "Seated_Floor_Hamstring_Stretch": {
+    "vi": "Giãn cơ đùi sau ngồi sàn",
+    "zh": "坐姿地面大腿后侧拉伸"
+  },
+  "Seated_Front_Deltoid": {
+    "vi": "Giãn cơ vai trước ngồi",
+    "zh": "坐姿三角肌前束拉伸"
+  },
+  "Seated_Glute": {
+    "vi": "Giãn cơ mông ngồi",
+    "zh": "坐姿臀部拉伸"
+  },
+  "Seated_Good_Mornings": {
+    "vi": "Good morning tạ đòn ngồi",
+    "zh": "坐姿早安式"
+  },
+  "Seated_Hamstring": {
+    "vi": "Giãn cơ đùi sau ngồi",
+    "zh": "坐姿大腿后侧拉伸"
+  },
+  "Seated_Hamstring_and_Calf_Stretch": {
+    "vi": "Giãn cơ đùi sau và bắp chân ngồi",
+    "zh": "坐姿大腿后侧与小腿拉伸"
+  },
+  "Seated_Head_Harness_Neck_Resistance": {
+    "vi": "Kháng lực cổ dây đeo đầu ngồi",
+    "zh": "坐姿头带颈部抗阻"
+  },
+  "Seated_Leg_Curl": {
+    "vi": "Cuốn đùi sau ngồi máy",
+    "zh": "坐姿腿弯举"
+  },
+  "Seated_Leg_Tucks": {
+    "vi": "Co gối ngồi",
+    "zh": "坐姿收腿"
+  },
+  "Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl": {
+    "vi": "Cuốn cổ tay úp tạ đơn một tay ngồi",
+    "zh": "坐姿单臂哑铃正握腕弯举"
+  },
+  "Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl": {
+    "vi": "Cuốn cổ tay ngửa tạ đơn một tay ngồi",
+    "zh": "坐姿单臂哑铃反握腕弯举"
+  },
+  "Seated_One-arm_Cable_Pulley_Rows": {
+    "vi": "Kéo cáp một tay ngồi",
+    "zh": "坐姿单臂绳索划船"
+  },
+  "Seated_Overhead_Stretch": {
+    "vi": "Giãn cơ trên đầu ngồi",
+    "zh": "坐姿过顶拉伸"
+  },
+  "Seated_Palm-Up_Barbell_Wrist_Curl": {
+    "vi": "Cuốn cổ tay ngửa tạ đòn ngồi",
+    "zh": "坐姿杠铃反握腕弯举"
+  },
+  "Seated_Palms-Down_Barbell_Wrist_Curl": {
+    "vi": "Cuốn cổ tay úp tạ đòn ngồi",
+    "zh": "坐姿杠铃正握腕弯举"
+  },
+  "Seated_Side_Lateral_Raise": {
+    "vi": "Nâng tạ ngang vai ngồi",
+    "zh": "坐姿侧平举"
+  },
+  "Seated_Triceps_Press": {
+    "vi": "Duỗi tay sau tạ đơn ngồi",
+    "zh": "坐姿哑铃臂屈伸"
+  },
+  "Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl": {
+    "vi": "Cuốn cổ tay ngửa cáp thấp hai tay ngồi",
+    "zh": "坐姿双臂低位滑轮反握腕弯举"
+  },
+  "See-Saw_Press_Alternating_Side_Press": {
+    "vi": "Đẩy vai luân phiên một bên tạ đơn",
+    "zh": "哑铃交替跷跷板推举"
+  },
+  "Shotgun_Row": {
+    "vi": "Kéo cáp một tay kiểu bắn súng",
+    "zh": "绳索霰弹式划船"
+  },
+  "Shoulder_Circles": {
+    "vi": "Xoay vai tròn",
+    "zh": "肩部绕环"
+  },
+  "Shoulder_Press_-_With_Bands": {
+    "vi": "Đẩy vai dây kháng lực",
+    "zh": "弹力带肩上推举"
+  },
+  "Shoulder_Raise": {
+    "vi": "Nâng vai",
+    "zh": "肩部上提"
+  },
+  "Shoulder_Stretch": {
+    "vi": "Giãn cơ vai",
+    "zh": "肩部拉伸"
+  },
+  "Side-Lying_Floor_Stretch": {
+    "vi": "Giãn cơ nằm nghiêng trên sàn",
+    "zh": "侧卧地面拉伸"
+  },
+  "Side_Bridge": {
+    "vi": "Plank nghiêng",
+    "zh": "侧桥"
+  },
+  "Side_Hop-Sprint": {
+    "vi": "Nhảy ngang chạy nước rút",
+    "zh": "侧向跳冲刺"
+  },
+  "Side_Jackknife": {
+    "vi": "Gập người nghiêng kiểu dao xếp",
+    "zh": "侧向仰卧两头起"
+  },
+  "Side_Lateral_Raise": {
+    "vi": "Nâng tạ ngang vai tạ đơn",
+    "zh": "哑铃侧平举"
+  },
+  "Side_Laterals_to_Front_Raise": {
+    "vi": "Nâng tạ ngang vai sang nâng tạ trước tạ đơn",
+    "zh": "哑铃侧平举接前平举"
+  },
+  "Side_Leg_Raises": {
+    "vi": "Nâng chân nghiêng",
+    "zh": "侧抬腿"
+  },
+  "Side_Lying_Groin_Stretch": {
+    "vi": "Giãn cơ háng nằm nghiêng",
+    "zh": "侧卧腹股沟拉伸"
+  },
+  "Side_Neck_Stretch": {
+    "vi": "Giãn cơ cổ bên",
+    "zh": "颈部侧向拉伸"
+  },
+  "Side_Standing_Long_Jump": {
+    "vi": "Bật xa đứng ngang",
+    "zh": "侧向立定跳远"
+  },
+  "Side_To_Side_Chins": {
+    "vi": "Kéo xà qua lại hai bên",
+    "zh": "左右移动引体向上"
+  },
+  "Side_Wrist_Pull": {
+    "vi": "Kéo cổ tay sang bên",
+    "zh": "手腕侧拉"
+  },
+  "Side_to_Side_Box_Shuffle": {
+    "vi": "Bật nhảy qua lại hộp",
+    "zh": "跳箱左右滑步"
+  },
+  "Single-Arm_Cable_Crossover": {
+    "vi": "Ép ngực cáp chéo một tay",
+    "zh": "单臂绳索夹胸"
+  },
+  "Single-Arm_Linear_Jammer": {
+    "vi": "Đẩy tạ đòn thẳng một tay",
+    "zh": "单臂直线杠铃推举"
+  },
+  "Single-Arm_Push-Up": {
+    "vi": "Hít đất một tay",
+    "zh": "单臂俯卧撑"
+  },
+  "Single-Cone_Sprint_Drill": {
+    "vi": "Bài tập chạy nước rút quanh một cọc",
+    "zh": "单锥桶冲刺训练"
+  },
+  "Single-Leg_High_Box_Squat": {
+    "vi": "Squat một chân hộp cao",
+    "zh": "单腿高箱深蹲"
+  },
+  "Single-Leg_Hop_Progression": {
+    "vi": "Bật nhảy một chân nâng dần",
+    "zh": "单腿跳进阶"
+  },
+  "Single-Leg_Lateral_Hop": {
+    "vi": "Bật ngang một chân",
+    "zh": "单腿侧向跳"
+  },
+  "Single-Leg_Leg_Extension": {
+    "vi": "Duỗi đùi trước một chân máy",
+    "zh": "器械单腿腿屈伸"
+  },
+  "Single-Leg_Stride_Jump": {
+    "vi": "Bật sải bước một chân",
+    "zh": "单腿跨步跳"
+  },
+  "Single_Dumbbell_Raise": {
+    "vi": "Nâng tạ đơn một tạ",
+    "zh": "单哑铃上举"
+  },
+  "Single_Leg_Butt_Kick": {
+    "vi": "Gót chạm mông một chân",
+    "zh": "单腿后踢腿跑"
+  },
+  "Single_Leg_Glute_Bridge": {
+    "vi": "Cầu mông một chân",
+    "zh": "单腿臀桥"
+  },
+  "Single_Leg_Push-off": {
+    "vi": "Đạp đẩy người một chân",
+    "zh": "单腿蹬地起跳"
+  },
+  "Sit-Up": {
+    "vi": "Gập bụng ngồi dậy",
+    "zh": "仰卧起坐"
+  },
+  "Sit_Squats": {
+    "vi": "Squat ngồi giãn cơ",
+    "zh": "坐姿深蹲拉伸"
+  },
+  "Skating": {
+    "vi": "Trượt băng",
+    "zh": "滑冰"
+  },
+  "Sled_Drag_-_Harness": {
+    "vi": "Kéo xe trượt dây đai",
+    "zh": "背带雪橇拖拉"
+  },
+  "Sled_Overhead_Backward_Walk": {
+    "vi": "Đi lùi đẩy xe trượt qua đầu",
+    "zh": "雪橇过头倒走"
+  },
+  "Sled_Overhead_Triceps_Extension": {
+    "vi": "Duỗi tay sau qua đầu xe trượt",
+    "zh": "雪橇过头臂屈伸"
+  },
+  "Sled_Push": {
+    "vi": "Đẩy xe trượt",
+    "zh": "推雪橇"
+  },
+  "Sled_Reverse_Flye": {
+    "vi": "Bay vai sau xe trượt",
+    "zh": "雪橇反向飞鸟"
+  },
+  "Sled_Row": {
+    "vi": "Kéo xe trượt kiểu chèo",
+    "zh": "雪橇划船"
+  },
+  "Sledgehammer_Swings": {
+    "vi": "Vung búa tạ",
+    "zh": "挥大锤"
+  },
+  "Smith_Incline_Shoulder_Raise": {
+    "vi": "Nâng vai dốc lên máy Smith",
+    "zh": "史密斯机上斜肩部上提"
+  },
+  "Smith_Machine_Behind_the_Back_Shrug": {
+    "vi": "Nhún vai sau lưng máy Smith",
+    "zh": "史密斯机身后耸肩"
+  },
+  "Smith_Machine_Bench_Press": {
+    "vi": "Đẩy ngực ngang máy Smith",
+    "zh": "史密斯机卧推"
+  },
+  "Smith_Machine_Bent_Over_Row": {
+    "vi": "Kéo gập người máy Smith",
+    "zh": "史密斯机俯身划船"
+  },
+  "Smith_Machine_Calf_Raise": {
+    "vi": "Nâng bắp chân máy Smith",
+    "zh": "史密斯机提踵"
+  },
+  "Smith_Machine_Close-Grip_Bench_Press": {
+    "vi": "Đẩy ngực ngang máy Smith, tay hẹp",
+    "zh": "史密斯机窄握卧推"
+  },
+  "Smith_Machine_Decline_Press": {
+    "vi": "Đẩy ngực dốc xuống máy Smith",
+    "zh": "史密斯机下斜推举"
+  },
+  "Smith_Machine_Hang_Power_Clean": {
+    "vi": "Power clean treo máy Smith",
+    "zh": "史密斯机悬垂高翻"
+  },
+  "Smith_Machine_Hip_Raise": {
+    "vi": "Nâng hông máy Smith",
+    "zh": "史密斯机抬臀"
+  },
+  "Smith_Machine_Incline_Bench_Press": {
+    "vi": "Đẩy ngực dốc lên máy Smith",
+    "zh": "史密斯机上斜卧推"
+  },
+  "Smith_Machine_Leg_Press": {
+    "vi": "Đạp đùi máy Smith",
+    "zh": "史密斯机腿举"
+  },
+  "Smith_Machine_One-Arm_Upright_Row": {
+    "vi": "Kéo thẳng đứng một tay máy Smith",
+    "zh": "史密斯机单臂直立划船"
+  },
+  "Smith_Machine_Overhead_Shoulder_Press": {
+    "vi": "Đẩy vai máy Smith",
+    "zh": "史密斯机肩上推举"
+  },
+  "Smith_Machine_Pistol_Squat": {
+    "vi": "Squat một chân máy Smith",
+    "zh": "史密斯机单腿深蹲"
+  },
+  "Smith_Machine_Reverse_Calf_Raises": {
+    "vi": "Nâng bắp chân ngược máy Smith",
+    "zh": "史密斯机反向提踵"
+  },
+  "Smith_Machine_Squat": {
+    "vi": "Squat máy Smith",
+    "zh": "史密斯机深蹲"
+  },
+  "Smith_Machine_Stiff-Legged_Deadlift": {
+    "vi": "Deadlift chân thẳng máy Smith",
+    "zh": "史密斯机直腿硬拉"
+  },
+  "Smith_Machine_Upright_Row": {
+    "vi": "Kéo thẳng đứng máy Smith",
+    "zh": "史密斯机直立划船"
+  },
+  "Smith_Single-Leg_Split_Squat": {
+    "vi": "Squat tách chân một chân máy Smith",
+    "zh": "史密斯机单腿分腿蹲"
+  },
+  "Snatch": {
+    "vi": "Snatch",
+    "zh": "抓举"
+  },
+  "Snatch_Balance": {
+    "vi": "Snatch giữ thăng bằng",
+    "zh": "抓举平衡"
+  },
+  "Snatch_Deadlift": {
+    "vi": "Deadlift kiểu Snatch",
+    "zh": "抓举硬拉"
+  },
+  "Snatch_Pull": {
+    "vi": "Kéo kiểu Snatch",
+    "zh": "抓举拉"
+  },
+  "Snatch_Shrug": {
+    "vi": "Nhún vai kiểu Snatch",
+    "zh": "抓举耸肩"
+  },
+  "Snatch_from_Blocks": {
+    "vi": "Snatch từ bục",
+    "zh": "架上抓举"
+  },
+  "Speed_Band_Overhead_Triceps": {
+    "vi": "Duỗi tay sau qua đầu dây kháng lực nhanh",
+    "zh": "弹力带快速过头臂屈伸"
+  },
+  "Speed_Box_Squat": {
+    "vi": "Squat hộp tốc độ",
+    "zh": "速度箱式深蹲"
+  },
+  "Speed_Squats": {
+    "vi": "Squat tốc độ",
+    "zh": "速度深蹲"
+  },
+  "Spell_Caster": {
+    "vi": "Vung tạ đơn kiểu phù thủy",
+    "zh": "哑铃施法式"
+  },
+  "Spider_Crawl": {
+    "vi": "Bò nhện",
+    "zh": "蜘蛛爬行"
+  },
+  "Spider_Curl": {
+    "vi": "Cuốn tay trước nằm sấp thanh EZ",
+    "zh": "EZ杆蜘蛛式弯举"
+  },
+  "Spinal_Stretch": {
+    "vi": "Giãn cơ cột sống",
+    "zh": "脊柱拉伸"
+  },
+  "Split_Clean": {
+    "vi": "Clean tách chân",
+    "zh": "分腿高翻"
+  },
+  "Split_Jerk": {
+    "vi": "Jerk tách chân",
+    "zh": "分腿挺举"
+  },
+  "Split_Jump": {
+    "vi": "Bật tách chân",
+    "zh": "分腿跳"
+  },
+  "Split_Snatch": {
+    "vi": "Snatch tách chân",
+    "zh": "分腿抓举"
+  },
+  "Split_Squat_with_Dumbbells": {
+    "vi": "Squat tách chân tạ đơn",
+    "zh": "哑铃分腿蹲"
+  },
+  "Split_Squats": {
+    "vi": "Squat tách chân tay không",
+    "zh": "分腿蹲拉伸"
+  },
+  "Squat_Jerk": {
+    "vi": "Jerk kiểu squat",
+    "zh": "深蹲挺举"
+  },
+  "Squat_with_Bands": {
+    "vi": "Squat dây kháng lực tạ đòn",
+    "zh": "杠铃弹力带深蹲"
+  },
+  "Squat_with_Chains": {
+    "vi": "Squat xích tạ đòn",
+    "zh": "杠铃挂链深蹲"
+  },
+  "Squat_with_Plate_Movers": {
+    "vi": "Squat tạ đòn với bộ gắn đĩa",
+    "zh": "杠铃深蹲配重片移动器"
+  },
+  "Squats_-_With_Bands": {
+    "vi": "Squat dây kháng lực",
+    "zh": "弹力带深蹲"
+  },
+  "Stairmaster": {
+    "vi": "Máy leo cầu thang",
+    "zh": "登阶机"
+  },
+  "Standing_Alternating_Dumbbell_Press": {
+    "vi": "Đẩy vai đứng luân phiên tạ đơn",
+    "zh": "站姿哑铃交替推举"
+  },
+  "Standing_Barbell_Calf_Raise": {
+    "vi": "Nâng bắp chân đứng tạ đòn",
+    "zh": "站姿杠铃提踵"
+  },
+  "Standing_Barbell_Press_Behind_Neck": {
+    "vi": "Đẩy vai sau gáy đứng tạ đòn",
+    "zh": "站姿杠铃颈后推举"
+  },
+  "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension": {
+    "vi": "Duỗi tay sau gập người đứng một tay tạ đơn",
+    "zh": "站姿俯身单臂哑铃臂屈伸"
+  },
+  "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": {
+    "vi": "Duỗi tay sau gập người đứng hai tay tạ đơn",
+    "zh": "站姿俯身双臂哑铃臂屈伸"
+  },
+  "Standing_Biceps_Cable_Curl": {
+    "vi": "Cuốn tay trước đứng cáp",
+    "zh": "站姿绳索弯举"
+  },
+  "Standing_Biceps_Stretch": {
+    "vi": "Giãn cơ tay trước đứng",
+    "zh": "站姿肱二头肌拉伸"
+  },
+  "Standing_Bradford_Press": {
+    "vi": "Đẩy vai Bradford đứng tạ đòn",
+    "zh": "站姿杠铃布拉德福德推举"
+  },
+  "Standing_Cable_Chest_Press": {
+    "vi": "Đẩy ngực đứng cáp",
+    "zh": "站姿绳索推胸"
+  },
+  "Standing_Cable_Lift": {
+    "vi": "Nâng cáp đứng",
+    "zh": "站姿绳索上提"
+  },
+  "Standing_Cable_Wood_Chop": {
+    "vi": "Bổ củi cáp đứng",
+    "zh": "站姿绳索伐木"
+  },
+  "Standing_Calf_Raises": {
+    "vi": "Nâng bắp chân đứng máy",
+    "zh": "站姿器械提踵"
+  },
+  "Standing_Concentration_Curl": {
+    "vi": "Cuốn tay trước tập trung đứng tạ đơn",
+    "zh": "站姿哑铃集中弯举"
+  },
+  "Standing_Dumbbell_Calf_Raise": {
+    "vi": "Nâng bắp chân đứng tạ đơn",
+    "zh": "站姿哑铃提踵"
+  },
+  "Standing_Dumbbell_Press": {
+    "vi": "Đẩy vai đứng tạ đơn",
+    "zh": "站姿哑铃推举"
+  },
+  "Standing_Dumbbell_Reverse_Curl": {
+    "vi": "Cuốn tay trước ngược đứng tạ đơn",
+    "zh": "站姿哑铃反握弯举"
+  },
+  "Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head": {
+    "vi": "Nâng tạ trước thẳng tay qua đầu đứng tạ đơn",
+    "zh": "站姿哑铃直臂前平举过头"
+  },
+  "Standing_Dumbbell_Triceps_Extension": {
+    "vi": "Duỗi tay sau đứng tạ đơn",
+    "zh": "站姿哑铃臂屈伸"
+  },
+  "Standing_Dumbbell_Upright_Row": {
+    "vi": "Kéo thẳng đứng tạ đơn",
+    "zh": "站姿哑铃直立划船"
+  },
+  "Standing_Elevated_Quad_Stretch": {
+    "vi": "Giãn cơ đùi trước đứng nâng chân",
+    "zh": "站姿抬腿股四头肌拉伸"
+  },
+  "Standing_Front_Barbell_Raise_Over_Head": {
+    "vi": "Nâng tạ đòn trước qua đầu đứng",
+    "zh": "站姿杠铃前举过头"
+  },
+  "Standing_Gastrocnemius_Calf_Stretch": {
+    "vi": "Giãn cơ bắp chân đứng",
+    "zh": "站姿腓肠肌拉伸"
+  },
+  "Standing_Hamstring_and_Calf_Stretch": {
+    "vi": "Giãn cơ đùi sau và bắp chân đứng",
+    "zh": "站姿腘绳肌小腿拉伸"
+  },
+  "Standing_Hip_Circles": {
+    "vi": "Xoay hông đứng",
+    "zh": "站姿髋部绕环"
+  },
+  "Standing_Hip_Flexors": {
+    "vi": "Giãn cơ gập hông đứng",
+    "zh": "站姿髋屈肌拉伸"
+  },
+  "Standing_Inner-Biceps_Curl": {
+    "vi": "Cuốn tay trước trong đứng tạ đơn",
+    "zh": "站姿哑铃内侧弯举"
+  },
+  "Standing_Lateral_Stretch": {
+    "vi": "Giãn cơ thân bên đứng",
+    "zh": "站姿体侧拉伸"
+  },
+  "Standing_Leg_Curl": {
+    "vi": "Cuốn đùi sau đứng máy",
+    "zh": "站姿腿弯举"
+  },
+  "Standing_Long_Jump": {
+    "vi": "Bật xa tại chỗ",
+    "zh": "立定跳远"
+  },
+  "Standing_Low-Pulley_Deltoid_Raise": {
+    "vi": "Nâng vai cáp thấp đứng",
+    "zh": "站姿低位滑轮肩部侧平举"
+  },
+  "Standing_Low-Pulley_One-Arm_Triceps_Extension": {
+    "vi": "Duỗi tay sau một tay cáp thấp đứng",
+    "zh": "站姿低位滑轮单臂臂屈伸"
+  },
+  "Standing_Military_Press": {
+    "vi": "Đẩy vai quân đội đứng tạ đòn",
+    "zh": "站姿杠铃军事推举"
+  },
+  "Standing_Olympic_Plate_Hand_Squeeze": {
+    "vi": "Bóp đĩa tạ Olympic đứng",
+    "zh": "站姿奥林匹克杠铃片捏握"
+  },
+  "Standing_One-Arm_Cable_Curl": {
+    "vi": "Cuốn tay trước một tay đứng cáp",
+    "zh": "站姿单臂绳索弯举"
+  },
+  "Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench": {
+    "vi": "Cuốn tay trước một tay đứng tạ đơn trên ghế dốc lên",
+    "zh": "站姿单臂哑铃上斜凳弯举"
+  },
+  "Standing_One-Arm_Dumbbell_Triceps_Extension": {
+    "vi": "Duỗi tay sau một tay đứng tạ đơn",
+    "zh": "站姿单臂哑铃臂屈伸"
+  },
+  "Standing_Overhead_Barbell_Triceps_Extension": {
+    "vi": "Duỗi tay sau qua đầu đứng tạ đòn",
+    "zh": "站姿杠铃过头臂屈伸"
+  },
+  "Standing_Palm-In_One-Arm_Dumbbell_Press": {
+    "vi": "Đẩy vai một tay đứng tạ đơn, lòng bàn tay hướng vào",
+    "zh": "站姿单臂哑铃对握推举"
+  },
+  "Standing_Palms-In_Dumbbell_Press": {
+    "vi": "Đẩy vai đứng tạ đơn, lòng bàn tay hướng vào",
+    "zh": "站姿哑铃对握推举"
+  },
+  "Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl": {
+    "vi": "Cuốn cổ tay sau lưng đứng tạ đòn, lòng bàn tay hướng lên",
+    "zh": "站姿杠铃身后掌心向上腕弯举"
+  },
+  "Standing_Pelvic_Tilt": {
+    "vi": "Xoay nghiêng khung chậu đứng",
+    "zh": "站姿骨盆倾斜"
+  },
+  "Standing_Rope_Crunch": {
+    "vi": "Gập bụng dây cáp đứng",
+    "zh": "站姿绳索卷腹"
+  },
+  "Standing_Soleus_And_Achilles_Stretch": {
+    "vi": "Giãn cơ bắp chân sâu và gân Achilles đứng",
+    "zh": "站姿比目鱼肌跟腱拉伸"
+  },
+  "Standing_Toe_Touches": {
+    "vi": "Chạm ngón chân đứng",
+    "zh": "站姿触脚尖"
+  },
+  "Standing_Towel_Triceps_Extension": {
+    "vi": "Duỗi tay sau khăn đứng",
+    "zh": "站姿毛巾臂屈伸"
+  },
+  "Standing_Two-Arm_Overhead_Throw": {
+    "vi": "Ném bóng tạ qua đầu hai tay đứng",
+    "zh": "站姿双臂药球过头抛"
+  },
+  "Star_Jump": {
+    "vi": "Nhảy sao",
+    "zh": "星星跳"
+  },
+  "Step-up_with_Knee_Raise": {
+    "vi": "Bước lên bục nâng gối",
+    "zh": "登阶抬膝"
+  },
+  "Step_Mill": {
+    "vi": "Máy leo bậc thang",
+    "zh": "台阶机"
+  },
+  "Stiff-Legged_Barbell_Deadlift": {
+    "vi": "Deadlift chân thẳng tạ đòn",
+    "zh": "杠铃直腿硬拉"
+  },
+  "Stiff-Legged_Dumbbell_Deadlift": {
+    "vi": "Deadlift chân thẳng tạ đơn",
+    "zh": "哑铃直腿硬拉"
+  },
+  "Stiff_Leg_Barbell_Good_Morning": {
+    "vi": "Good morning chân thẳng tạ đòn",
+    "zh": "杠铃直腿早安式"
+  },
+  "Stomach_Vacuum": {
+    "vi": "Hóp bụng",
+    "zh": "腹部真空收缩"
+  },
+  "Straight-Arm_Dumbbell_Pullover": {
+    "vi": "Kéo tạ qua đầu thẳng tay tạ đơn",
+    "zh": "哑铃直臂仰卧上拉"
+  },
+  "Straight-Arm_Pulldown": {
+    "vi": "Kéo xô cáp thẳng tay",
+    "zh": "直臂下压"
+  },
+  "Straight_Bar_Bench_Mid_Rows": {
+    "vi": "Kéo nằm sấp ghế tạ đòn",
+    "zh": "杠铃俯卧凳划船"
+  },
+  "Straight_Raises_on_Incline_Bench": {
+    "vi": "Nâng tạ đòn thẳng tay trên ghế dốc lên",
+    "zh": "上斜凳杠铃直臂上举"
+  },
+  "Stride_Jump_Crossover": {
+    "vi": "Bật sải bước chéo chân",
+    "zh": "跨步跳交叉"
+  },
+  "Sumo_Deadlift": {
+    "vi": "Deadlift kiểu Sumo",
+    "zh": "相扑硬拉"
+  },
+  "Sumo_Deadlift_with_Bands": {
+    "vi": "Deadlift kiểu Sumo dây kháng lực",
+    "zh": "相扑硬拉弹力带"
+  },
+  "Sumo_Deadlift_with_Chains": {
+    "vi": "Deadlift kiểu Sumo xích",
+    "zh": "相扑硬拉挂链"
+  },
+  "Superman": {
+    "vi": "Siêu nhân nằm sấp",
+    "zh": "超人式"
+  },
+  "Supine_Chest_Throw": {
+    "vi": "Ném bóng tạ trước ngực nằm ngửa",
+    "zh": "仰卧药球胸前抛"
+  },
+  "Supine_One-Arm_Overhead_Throw": {
+    "vi": "Ném bóng tạ qua đầu một tay nằm ngửa",
+    "zh": "仰卧单臂药球过头抛"
+  },
+  "Supine_Two-Arm_Overhead_Throw": {
+    "vi": "Ném bóng tạ qua đầu hai tay nằm ngửa",
+    "zh": "仰卧双臂药球过头抛"
+  },
+  "Suspended_Fallout": {
+    "vi": "Trượt người ra trước dây treo",
+    "zh": "悬吊前推"
+  },
+  "Suspended_Push-Up": {
+    "vi": "Hít đất dây treo",
+    "zh": "悬吊俯卧撑"
+  },
+  "Suspended_Reverse_Crunch": {
+    "vi": "Gập bụng ngược dây treo",
+    "zh": "悬吊反向卷腹"
+  },
+  "Suspended_Row": {
+    "vi": "Kéo dây treo",
+    "zh": "悬吊划船"
+  },
+  "Suspended_Split_Squat": {
+    "vi": "Squat tách chân dây treo",
+    "zh": "悬吊分腿蹲"
+  },
+  "Svend_Press": {
+    "vi": "Ép đĩa tạ Svend",
+    "zh": "夹片推举"
+  },
+  "T-Bar_Row_with_Handle": {
+    "vi": "Kéo thanh chữ T có tay cầm",
+    "zh": "带握把丁字杠划船"
+  },
+  "Tate_Press": {
+    "vi": "Đẩy tay sau Tate tạ đơn",
+    "zh": "泰特推举"
+  },
+  "The_Straddle": {
+    "vi": "Giãn cơ xoạc chân",
+    "zh": "劈腿拉伸"
+  },
+  "Thigh_Abductor": {
+    "vi": "Mở đùi ngoài máy",
+    "zh": "器械大腿外展"
+  },
+  "Thigh_Adductor": {
+    "vi": "Khép đùi trong máy",
+    "zh": "器械大腿内收"
+  },
+  "Tire_Flip": {
+    "vi": "Lật lốp xe",
+    "zh": "翻轮胎"
+  },
+  "Toe_Touchers": {
+    "vi": "Chạm ngón chân",
+    "zh": "触脚尖"
+  },
+  "Torso_Rotation": {
+    "vi": "Xoay thân bóng tập",
+    "zh": "健身球躯干旋转"
+  },
+  "Trail_Running_Walking": {
+    "vi": "Chạy bộ hoặc đi bộ đường mòn",
+    "zh": "越野跑或步行"
+  },
+  "Trap_Bar_Deadlift": {
+    "vi": "Deadlift thanh lục giác",
+    "zh": "六角杠硬拉"
+  },
+  "Tricep_Dumbbell_Kickback": {
+    "vi": "Đá tay sau tạ đơn",
+    "zh": "哑铃俯身臂屈伸"
+  },
+  "Tricep_Side_Stretch": {
+    "vi": "Giãn cơ tay sau bên",
+    "zh": "肱三头肌侧向拉伸"
+  },
+  "Triceps_Overhead_Extension_with_Rope": {
+    "vi": "Duỗi tay sau qua đầu dây cáp",
+    "zh": "绳索过头臂屈伸"
+  },
+  "Triceps_Pushdown": {
+    "vi": "Đẩy tay sau cáp",
+    "zh": "绳索下压"
+  },
+  "Triceps_Pushdown_-_Rope_Attachment": {
+    "vi": "Đẩy tay sau cáp, dây thừng",
+    "zh": "绳柄绳索下压"
+  },
+  "Triceps_Pushdown_-_V-Bar_Attachment": {
+    "vi": "Đẩy tay sau cáp, thanh chữ V",
+    "zh": "三角握把下压"
+  },
+  "Triceps_Stretch": {
+    "vi": "Giãn cơ tay sau",
+    "zh": "肱三头肌拉伸"
+  },
+  "Tuck_Crunch": {
+    "vi": "Gập bụng co gối",
+    "zh": "屈膝卷腹"
+  },
+  "Two-Arm_Dumbbell_Preacher_Curl": {
+    "vi": "Cuốn tay trước ghế Scott hai tay tạ đơn",
+    "zh": "哑铃双臂斯科特凳弯举"
+  },
+  "Two-Arm_Kettlebell_Clean": {
+    "vi": "Clean hai tay tạ ấm",
+    "zh": "双臂壶铃高翻"
+  },
+  "Two-Arm_Kettlebell_Jerk": {
+    "vi": "Jerk hai tay tạ ấm",
+    "zh": "双臂壶铃挺举"
+  },
+  "Two-Arm_Kettlebell_Military_Press": {
+    "vi": "Đẩy vai hai tay tạ ấm",
+    "zh": "双臂壶铃军事推举"
+  },
+  "Two-Arm_Kettlebell_Row": {
+    "vi": "Kéo hai tay tạ ấm",
+    "zh": "双臂壶铃划船"
+  },
+  "Underhand_Cable_Pulldowns": {
+    "vi": "Kéo xô cáp tay ngửa",
+    "zh": "绳索反握下拉"
+  },
+  "Upper_Back-Leg_Grab": {
+    "vi": "Giãn cơ lưng trên nắm chân",
+    "zh": "上背抓腿拉伸"
+  },
+  "Upper_Back_Stretch": {
+    "vi": "Giãn cơ lưng trên",
+    "zh": "上背部拉伸"
+  },
+  "Upright_Barbell_Row": {
+    "vi": "Kéo thẳng đứng tạ đòn",
+    "zh": "杠铃直立划船"
+  },
+  "Upright_Cable_Row": {
+    "vi": "Kéo thẳng đứng cáp",
+    "zh": "绳索直立划船"
+  },
+  "Upright_Row_-_With_Bands": {
+    "vi": "Kéo thẳng đứng dây kháng lực",
+    "zh": "弹力带直立划船"
+  },
+  "Upward_Stretch": {
+    "vi": "Giãn cơ vươn lên cao",
+    "zh": "向上伸展"
+  },
+  "V-Bar_Pulldown": {
+    "vi": "Kéo xô cáp thanh chữ V",
+    "zh": "三角把高位下拉"
+  },
+  "V-Bar_Pullup": {
+    "vi": "Kéo xà thanh chữ V",
+    "zh": "三角把引体向上"
+  },
+  "Vertical_Swing": {
+    "vi": "Vung tạ đơn thẳng đứng",
+    "zh": "哑铃垂直摆动"
+  },
+  "Walking_Treadmill": {
+    "vi": "Đi bộ máy chạy bộ",
+    "zh": "跑步机步行"
+  },
+  "Weighted_Ball_Hyperextension": {
+    "vi": "Gập lưng bóng tập có tạ",
+    "zh": "负重健身球背部伸展"
+  },
+  "Weighted_Ball_Side_Bend": {
+    "vi": "Nghiêng người bóng tập có tạ",
+    "zh": "负重健身球体侧屈"
+  },
+  "Weighted_Bench_Dip": {
+    "vi": "Nhúng ghế có tạ",
+    "zh": "负重凳上臂屈伸"
+  },
+  "Weighted_Crunches": {
+    "vi": "Gập bụng bóng tạ",
+    "zh": "药球负重卷腹"
+  },
+  "Weighted_Jump_Squat": {
+    "vi": "Squat bật nhảy tạ đòn",
+    "zh": "杠铃跳跃深蹲"
+  },
+  "Weighted_Pull_Ups": {
+    "vi": "Kéo xà có tạ",
+    "zh": "负重引体向上"
+  },
+  "Weighted_Sissy_Squat": {
+    "vi": "Squat ngả người tạ đòn",
+    "zh": "杠铃西西深蹲"
+  },
+  "Weighted_Sit-Ups_-_With_Bands": {
+    "vi": "Gập bụng ngồi dậy có tạ dây kháng lực",
+    "zh": "负重弹力带仰卧起坐"
+  },
+  "Weighted_Squat": {
+    "vi": "Squat có tạ",
+    "zh": "负重深蹲"
+  },
+  "Wide-Grip_Barbell_Bench_Press": {
+    "vi": "Đẩy ngực ngang tạ đòn, tay rộng",
+    "zh": "杠铃宽握卧推"
+  },
+  "Wide-Grip_Decline_Barbell_Bench_Press": {
+    "vi": "Đẩy ngực dốc xuống tạ đòn, tay rộng",
+    "zh": "杠铃下斜宽握卧推"
+  },
+  "Wide-Grip_Decline_Barbell_Pullover": {
+    "vi": "Kéo tạ qua đầu dốc xuống tạ đòn, tay rộng",
+    "zh": "杠铃下斜宽握仰卧上拉"
+  },
+  "Wide-Grip_Lat_Pulldown": {
+    "vi": "Kéo xô cáp tay rộng",
+    "zh": "宽握高位下拉"
+  },
+  "Wide-Grip_Pulldown_Behind_The_Neck": {
+    "vi": "Kéo xô cáp sau gáy, tay rộng",
+    "zh": "宽握颈后高位下拉"
+  },
+  "Wide-Grip_Rear_Pull-Up": {
+    "vi": "Kéo xà sau gáy tay rộng",
+    "zh": "宽握颈后引体向上"
+  },
+  "Wide-Grip_Standing_Barbell_Curl": {
+    "vi": "Cuốn tay trước đứng tạ đòn, tay rộng",
+    "zh": "站姿杠铃宽握弯举"
+  },
+  "Wide_Stance_Barbell_Squat": {
+    "vi": "Gánh tạ đòn chân rộng",
+    "zh": "杠铃宽距深蹲"
+  },
+  "Wide_Stance_Stiff_Legs": {
+    "vi": "Deadlift chân thẳng, chân rộng",
+    "zh": "宽距直腿硬拉"
+  },
+  "Wind_Sprints": {
+    "vi": "Chạy nước rút lặp lại",
+    "zh": "反复冲刺"
+  },
+  "Windmills": {
+    "vi": "Cối xay gió",
+    "zh": "风车式"
+  },
+  "Worlds_Greatest_Stretch": {
+    "vi": "Bài giãn cơ tốt nhất thế giới",
+    "zh": "世界最伟大拉伸"
+  },
+  "Wrist_Circles": {
+    "vi": "Xoay cổ tay",
+    "zh": "手腕绕环"
+  },
+  "Wrist_Roller": {
+    "vi": "Cuộn dây cổ tay",
+    "zh": "腕力器卷绳"
+  },
+  "Wrist_Rotations_with_Straight_Bar": {
+    "vi": "Xoay cổ tay thanh thẳng",
+    "zh": "直杠手腕旋转"
+  },
+  "Yoke_Walk": {
+    "vi": "Đi bộ vác khung vai",
+    "zh": "轭架行走"
+  },
+  "Zercher_Squats": {
+    "vi": "Squat Zercher",
+    "zh": "泽奇深蹲"
+  },
+  "Zottman_Curl": {
+    "vi": "Cuốn Zottman tạ đơn",
+    "zh": "佐特曼弯举"
+  },
+  "Zottman_Preacher_Curl": {
+    "vi": "Cuốn Zottman ghế Scott tạ đơn",
+    "zh": "佐特曼斯科特凳弯举"
+  }
+}

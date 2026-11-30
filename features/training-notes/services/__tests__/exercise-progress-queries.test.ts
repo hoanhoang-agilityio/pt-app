@@ -15,6 +15,7 @@ const state = vi.hoisted(() => ({ db: null as unknown, adminId: 1 }));
 
 vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+vi.mock("next-intl/server", () => ({ getLocale: vi.fn(async () => "vi") }));
 vi.mock("@/services/logger", () => ({ logServerError: vi.fn() }));
 vi.mock("@/db", () => ({
   db: new Proxy(

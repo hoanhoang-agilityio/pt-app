@@ -27,3 +27,10 @@ export interface ExerciseMuscles {
   primary: MuscleKey[];
   secondary: MuscleKey[];
 }
+
+// A live exercise behind a note's ref: its muscles, its name in the app
+// language and the search keys of its names in every language.
+export interface ExerciseLink extends ExerciseMuscles {
+  name: string;
+  nameKeys: string[];
+}

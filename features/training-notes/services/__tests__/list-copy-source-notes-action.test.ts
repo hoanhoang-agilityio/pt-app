@@ -13,6 +13,7 @@ vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/services/logger", () => ({
   logServerError: vi.fn(() => ({ code: "UNKNOWN", detail: "" })),
 }));
+vi.mock("next-intl/server", () => ({ getLocale: vi.fn(async () => "vi") }));
 vi.mock("@/db", () => ({ db: {} }));
 vi.mock("@/services/auth-guard", () => ({
   requireAdmin: mocks.requireAdmin,
@@ -80,6 +81,7 @@ describe("listCopySourceNotesAction", () => {
     expect(mocks.listTrainingNotes).toHaveBeenCalledWith(42, {
       q,
       range: "all",
+      locale: "vi",
     });
   });
 
@@ -92,6 +94,7 @@ describe("listCopySourceNotesAction", () => {
     expect(mocks.listTrainingNotes).toHaveBeenCalledWith(7, {
       q: "",
       range: "all",
+      locale: "vi",
     });
     expect(result).toEqual({ status: "success", notes });
   });
@@ -134,6 +137,7 @@ describe("listCopySourceNotesAction exercise notes", () => {
     expect(mocks.listTrainingNotes).toHaveBeenCalledWith(42, {
       q: "lưng",
       range: "all",
+      locale: "vi",
     });
   });
 });

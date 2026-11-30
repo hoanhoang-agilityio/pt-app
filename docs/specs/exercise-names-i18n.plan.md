@@ -28,6 +28,10 @@
 4. Training notes (read-time rule, search, suggestions).
 5. `pnpm verify`.
 
+## Follow-up: instructions (D4)
+
+- `constants/catalog-instructions.json`: vi/zh steps by catalog id; `exercise-catalog.ts` adds `steps` per locale (fallback to English when missing or a different length); `getExerciseDetail` returns `steps[locale]` for built-ins. Tests: completeness, fallback, action-level locale test.
+
 ## Risks
 
 - A wrong or missing translation shows English: covered by the completeness test and the en fallback.

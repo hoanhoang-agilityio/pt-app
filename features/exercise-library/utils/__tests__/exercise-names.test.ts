@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  buildBuiltinSteps,
   builtinNameKeys,
   customNameKeys,
   isUntouchedName,
@@ -97,5 +98,44 @@ describe("nextCustomName", () => {
     expect(nextCustomName({ name: "A" }, "vi", "B")).toBe("B");
     expect(nextCustomName({ name: "A" }, "en", "X")).toBe("A");
     expect(nextCustomName({ name: "A", nameEn: "X" }, "vi", "B")).toBe("B");
+  });
+});
+
+describe("buildBuiltinSteps", () => {
+  const en = ["Lie down.", "Stand up."];
+
+  it("uses the translated steps when the count matches", () => {
+    const steps = buildBuiltinSteps(en, {
+      vi: ["Nằm.", "Đứng."],
+      zh: ["躺", "站"],
+    });
+
+    expect(steps).toEqual({ en, vi: ["Nằm.", "Đứng."], zh: ["躺", "站"] });
+  });
+
+  it("falls back to English when missing", () => {
+    expect(buildBuiltinSteps(en, undefined)).toEqual({ en, vi: en, zh: en });
+    expect(buildBuiltinSteps(en, { vi: ["Nằm.", "Đứng."] }).zh).toEqual(en);
+  });
+
+  it("falls back to English when the length differs or a step is empty", () => {
+    const steps = buildBuiltinSteps(en, { vi: ["Nằm."], zh: ["躺", " "] });
+
+    expect(steps.vi).toEqual(en);
+    expect(steps.zh).toEqual(en);
+  });
+
+  it("drops steps with empty English text from all languages", () => {
+    const withGap = ["A", "", "C"];
+    const steps = buildBuiltinSteps(withGap, {
+      vi: ["a", "", "c"],
+      zh: ["甲", "", "丙"],
+    });
+
+    expect(steps).toEqual({ en: ["A", "C"], vi: ["a", "c"], zh: ["甲", "丙"] });
+    expect(buildBuiltinSteps(withGap, { vi: ["a", "b", ""] }).vi).toEqual([
+      "A",
+      "C",
+    ]);
   });
 });

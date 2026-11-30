@@ -1,10 +1,17 @@
 "use client";
 
 import clsx from "clsx";
-import { RotateCcw } from "lucide-react";
+import { Pin, PinOff, RotateCcw } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
-import { type RefObject, useEffect, useRef, useState } from "react";
+import {
+  type Ref,
+  type RefObject,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 import { toast } from "sonner";
 
 import { ChatPhotoGrid } from "@/features/chat/components/ChatPhotoGrid";
@@ -15,6 +22,7 @@ import { SwipeReplyRow } from "@/features/chat/components/SwipeReplyRow";
 import { useBubbleGesture } from "@/features/chat/hooks/use-bubble-gesture";
 import { quoteText, unsentText } from "@/features/chat/utils/chat-thread-rules";
 import { PHOTO_ALT } from "@/features/chat/utils/photo-rules";
+import { PinBadge } from "@/features/chat-pins/components/PinBadge";
 import { DmPostQuote } from "@/features/social/components/DmPostQuote";
 import type { DmReplyToView } from "@/features/social/types/dm";
 import type { DmThreadItem } from "@/features/social/utils/dm-thread-rules";
@@ -62,6 +70,12 @@ const DmPhotos = ({
 
 const noopLoadOlder = async () => {};
 
+// What the thread screen can ask of the list: scroll to a message (the pinned
+// bar and the pin list jump through it).
+export interface DmListHandle {
+  jumpTo: (messageId: number) => void;
+}
+
 interface DmBubbleListProps {
   items: DmThreadItem[];
   // The signed-in trainee; null for the read-only admin view.
@@ -89,6 +103,11 @@ interface DmBubbleListProps {
   scrollerRef?: RefObject<HTMLElement | null>;
   // Reports a jump that is loading older pages (for a spinner).
   onJumpingChange?: (isJumping: boolean) => void;
+  // Pinned messages: ids that wear the badge, and the toggle in each own and
+  // other row (left out when this viewer may not pin).
+  pinnedIds?: ReadonlySet<number>;
+  onTogglePin?: (item: DmThreadItem) => void;
+  jumpRef?: Ref<DmListHandle>;
 }
 
 interface DmBubbleRowProps {
@@ -96,6 +115,7 @@ interface DmBubbleRowProps {
   isMine: boolean;
   canRevealUnsent: boolean;
   isHighlighted: boolean;
+  isPinned: boolean;
   onReply?: () => void;
   onJumpToReply: (messageId: number) => void;
   // Who wrote the quoted message.
@@ -109,12 +129,14 @@ const DmBubbleRow = ({
   isMine,
   canRevealUnsent,
   isHighlighted,
+  isPinned,
   onReply,
   onJumpToReply,
   authorOf,
 }: DmBubbleRowProps) => {
   const locale = useLocale();
   const t = useTranslations("chat.messageBubble");
+  const tPin = useTranslations("chatPins");
   const unsentLabel = unsentText(locale);
   const canReply = onReply !== undefined && !item.pending && !item.deleted;
   const gesture = useBubbleGesture(canReply, {
@@ -137,7 +159,7 @@ const DmBubbleRow = ({
         {...gesture}
         tabIndex={canReply ? 0 : undefined}
         className={clsx(
-          "max-w-[80%] space-y-1.5 rounded-2xl px-3 py-2 text-base break-words focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:outline-none",
+          "relative max-w-[80%] space-y-1.5 rounded-2xl px-3 py-2 text-base break-words focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:outline-none",
           // pan-y alone: iOS Safari rejects the pinch-zoom keyword, which voids the
           // whole value (back to auto) and lets Safari steal the swipe. Sideways
           // moves reach the swipe, up and down still scroll.
@@ -204,6 +226,9 @@ const DmBubbleRow = ({
             )}
           </>
         )}
+        {isPinned && !item.deleted && (
+          <PinBadge isMine={isMine} label={tPin("badge")} />
+        )}
       </div>
       {!isMine && canReply && (
         <ReplyHoverButton label={t("replyToMessage")} onClick={onReply} />
@@ -247,9 +272,13 @@ export const DmBubbleList = ({
   isLoadingOlder,
   scrollerRef,
   onJumpingChange,
+  pinnedIds,
+  onTogglePin,
+  jumpRef,
 }: DmBubbleListProps) => {
   const locale = useLocale();
   const t = useTranslations("social.dmBubbleList");
+  const tPin = useTranslations("chatPins");
   const tChat = useTranslations("chat.chatThread");
   const listRef = useRef<HTMLUListElement>(null);
   // A tap on a quote: scroll to the original and flash it, loading older
@@ -266,6 +295,12 @@ export const DmBubbleList = ({
       ? () => toast.error(tChat("jumpNotFound"))
       : undefined,
   });
+
+  useImperativeHandle(
+    jumpRef,
+    () => ({ jumpTo: (messageId) => void scrollToMessage(messageId) }),
+    [scrollToMessage],
+  );
 
   useEffect(() => {
     onJumpingChange?.(isJumping);
@@ -302,6 +337,7 @@ export const DmBubbleList = ({
               isMine={isMine}
               canRevealUnsent={canRevealUnsent}
               isHighlighted={highlightId === item.id}
+              isPinned={pinnedIds?.has(item.id) ?? false}
               onReply={onReply ? () => onReply(item) : undefined}
               onJumpToReply={(id) => void scrollToMessage(id)}
               authorOf={authorOf}
@@ -322,6 +358,24 @@ export const DmBubbleList = ({
               )}
               {isMine && !item.pending && seenId === item.id && (
                 <span>{t("seen")}</span>
+              )}
+              {onTogglePin && !item.pending && !item.deleted && (
+                <button
+                  type="button"
+                  onClick={() => onTogglePin(item)}
+                  aria-label={
+                    pinnedIds?.has(item.id)
+                      ? tPin("actions.unpin")
+                      : tPin("actions.pin")
+                  }
+                  className="-my-2.5 inline-flex size-11 items-center justify-center rounded-xl transition active:bg-line"
+                >
+                  {pinnedIds?.has(item.id) ? (
+                    <PinOff className="size-4" aria-hidden />
+                  ) : (
+                    <Pin className="size-4" aria-hidden />
+                  )}
+                </button>
               )}
               {isMine && !item.pending && onUnsend && (
                 <button

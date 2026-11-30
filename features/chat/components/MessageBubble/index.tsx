@@ -32,6 +32,7 @@ import {
   unsentText,
 } from "@/features/chat/utils/chat-thread-rules";
 import { tokenizeLinks } from "@/features/chat/utils/link-rules";
+import { PinBadge } from "@/features/chat-pins/components/PinBadge";
 import { DmPostQuote } from "@/features/social/components/DmPostQuote";
 
 const STICKER_SIZE_PX = 120;
@@ -75,6 +76,8 @@ interface MessageBubbleProps {
   onRetry: (clientId: string) => void;
   // True briefly after a tap on a quote scrolled here.
   isHighlighted?: boolean;
+  // The message is pinned: a small pin sits on the bubble's corner.
+  isPinned?: boolean;
   onOpenActions: (message: ThreadMessage) => void;
   // Quick reply: swipe right, the hover button or the R key. Left out when
   // the chat is read-only.
@@ -113,6 +116,7 @@ export const MessageBubble = ({
   viewer,
   onRetry,
   isHighlighted = false,
+  isPinned = false,
   onOpenActions,
   onReply,
   onToggleHeart,
@@ -161,6 +165,7 @@ export const MessageBubble = ({
   const locale = useLocale();
   const t = useTranslations("chat.messageBubble");
   const tGroup = useTranslations("chatGroups");
+  const tPin = useTranslations("chatPins");
   const shownName =
     senderName ?? (senderDeleted ? tGroup("thread.deletedMember") : null);
   const [isViewerOpen, setViewerOpen] = useState(false);
@@ -254,7 +259,7 @@ export const MessageBubble = ({
               : undefined
           }
           className={clsx(
-            "flex max-w-[75%] flex-col rounded-[1.25rem] text-[15px] leading-snug select-none [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:outline-none",
+            "relative flex max-w-[75%] flex-col rounded-[1.25rem] text-[15px] leading-snug select-none [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:outline-none",
             isUnsent || isHidden
               ? "border border-line px-3.5 py-2 text-muted italic"
               : isSticker
@@ -375,6 +380,9 @@ export const MessageBubble = ({
                   </p>
                 )}
             </>
+          )}
+          {isPinned && !isUnsent && (
+            <PinBadge isMine={mine} label={tPin("badge")} />
           )}
         </div>
         {!mine && replyToThis && (

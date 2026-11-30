@@ -1,3 +1,5 @@
+import type { PinView } from "@/features/chat-pins/types";
+
 // The post a message replies to, computed for the viewer: when they may no
 // longer see it (deleted, privacy changed, block) only the id is left.
 export type DmReplyPostView =
@@ -49,4 +51,6 @@ export interface DmThreadPage {
   hasMore: boolean;
   // The other member's read mark (for "Đã xem").
   otherReadUpTo: number;
+  // Pinned messages, newest first; every poll answer carries them.
+  pins: PinView[];
 }

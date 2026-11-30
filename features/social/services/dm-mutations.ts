@@ -4,6 +4,7 @@ import { and, eq, sql } from "drizzle-orm";
 
 import { db } from "@/db";
 import {
+  chatPins,
   dmConversations,
   dmMessages,
   dmPhotos,
@@ -11,6 +12,7 @@ import {
   users,
 } from "@/db/schema";
 import { MAX_MESSAGE_PHOTOS } from "@/features/chat/utils/photo-rules";
+import { deletePinsOfMessage } from "@/features/chat-pins/services/pin-store";
 import { DM_MESSAGES } from "@/features/social/constants/dm";
 import {
   type DmView,
@@ -309,6 +311,8 @@ export const unsendDmMessage = async (
   if (rows.length === 0) {
     return { ok: false, error: "not_found" };
   }
+  // An unsent message cannot stay pinned.
+  await deletePinsOfMessage("dm", messageId);
   return { ok: true };
 };
 
@@ -356,6 +360,9 @@ export const deleteDmDataOfUser = async (
   const ids = conversations.map((row) => row.id);
 
   for (const id of ids) {
+    await executor
+      .delete(chatPins)
+      .where(and(eq(chatPins.scope, "dm"), eq(chatPins.threadId, id)));
     await executor.delete(dmPhotos).where(eq(dmPhotos.conversationId, id));
     await executor.delete(dmMessages).where(eq(dmMessages.conversationId, id));
     await executor.delete(dmReads).where(eq(dmReads.conversationId, id));

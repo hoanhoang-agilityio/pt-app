@@ -8,6 +8,7 @@ import {
   DM_EVENTS,
   dmConversationChannel,
 } from "@/features/chat/utils/ably-capabilities";
+import type { PinView } from "@/features/chat-pins/types";
 import { DM_MESSAGES } from "@/features/social/constants/dm";
 import {
   markDmReadAction,
@@ -60,6 +61,7 @@ export const useDmThread = ({ conversationId, meId, initial }: Options) => {
   const [items, setItems] = useState<DmThreadItem[]>(initial.messages);
   const [hasMore, setHasMore] = useState(initial.hasMore);
   const [otherReadUpTo, setOtherReadUpTo] = useState(initial.otherReadUpTo);
+  const [pins, setPins] = useState<PinView[]>(initial.pins);
   const [readOnlyReason, setReadOnlyReason] = useState(initial.readOnlyReason);
   const itemsRef = useRef(items);
   const inFlight = useRef(false);
@@ -111,6 +113,11 @@ export const useDmThread = ({ conversationId, meId, initial }: Options) => {
       );
       otherReadRef.current = data.otherReadUpTo;
       setOtherReadUpTo(data.otherReadUpTo);
+      // Every answer carries the pins; a pin made on the other side shows up
+      // with the next poll or the realtime event that wakes it.
+      if (data.pins) {
+        setPins(data.pins);
+      }
       setReadOnlyReason(data.isReadOnly ? (data.readOnlyReason ?? "") : null);
       if (data.messages.some((message) => message.senderId !== meId)) {
         markRead();
@@ -363,6 +370,7 @@ export const useDmThread = ({ conversationId, meId, initial }: Options) => {
     items,
     hasMore,
     otherReadUpTo,
+    pins,
     readOnlyReason,
     send,
     retry,

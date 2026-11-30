@@ -49,6 +49,7 @@
     "avatar_changed": "{actor} đã đổi ảnh nhóm",
     "managers_only_on": "{actor} đã bật chế độ chỉ quản lý được nhắn tin",
     "managers_only_off": "{actor} đã cho mọi người nhắn tin",
+    "pin": "{actor} đã ghim một tin nhắn",
     "pt_changed_open": "PT của {member} đã đổi từ {from} sang {to}.",
     "pt_changed_keep": "PT của {member} đã đổi từ {from} sang {to}. {by} chọn giữ lại trong nhóm.",
     "pt_changed_remove": "PT của {member} đã đổi từ {from} sang {to}. {by} đã xoá khỏi nhóm.",

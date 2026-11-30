@@ -49,6 +49,7 @@
     "avatar_changed": "{actor} changed the group photo",
     "managers_only_on": "{actor} turned on managers-only sending",
     "managers_only_off": "{actor} let everyone send messages",
+    "pin": "{actor} pinned a message",
     "pt_changed_open": "{member}'s PT changed from {from} to {to}.",
     "pt_changed_keep": "{member}'s PT changed from {from} to {to}. {by} kept them in the group.",
     "pt_changed_remove": "{member}'s PT changed from {from} to {to}. {by} removed them from the group.",

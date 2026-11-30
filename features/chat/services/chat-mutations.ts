@@ -20,6 +20,7 @@ import {
   unsendSchema,
   USER_READER_KEY,
 } from "@/features/chat/utils/chat-rules";
+import { deletePinsOfMessage } from "@/features/chat-pins/services/pin-store";
 import type { SocialActor } from "@/features/social/types/social";
 import type { AdminRole } from "@/services/admin-scope";
 
@@ -273,6 +274,9 @@ export const unsendChatMessage = async (
     .update(chatMessages)
     .set({ deletedAt: new Date() })
     .where(eq(chatMessages.id, messageId));
+  // An unsent message cannot stay pinned; `finish` bumps the change cursor,
+  // so the other side's bar drops it with the next poll or event.
+  await deletePinsOfMessage("coach", messageId);
   return finish(actor, conversation, messageId);
 };
 

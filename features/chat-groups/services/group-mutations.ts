@@ -27,6 +27,7 @@ import {
   reactGroupSchema,
   unsendGroupSchema,
 } from "@/features/chat-groups/utils/group-rules";
+import { deletePinsOfMessage } from "@/features/chat-pins/services/pin-store";
 
 // Reaction, edit, unsend and hide for both roles, mirroring chat-mutations.ts
 // on the group tables. The caller has already loaded the actor through
@@ -230,6 +231,8 @@ export const unsendGroupMessage = async (
     .update(chatGroupMessages)
     .set({ deletedAt: new Date() })
     .where(eq(chatGroupMessages.id, messageId));
+  // An unsent message cannot stay pinned; `finish` bumps the change cursor.
+  await deletePinsOfMessage("group", messageId);
   return finish(context, messageId);
 };
 
@@ -249,6 +252,10 @@ export const setGroupMessageHidden = async (
         : { hiddenByKey, hiddenAt: new Date() },
     )
     .where(eq(chatGroupMessages.id, messageId));
+  // A hidden message reads like an unsent one: it cannot stay pinned.
+  if (hiddenByKey !== null) {
+    await deletePinsOfMessage("group", messageId);
+  }
 };
 
 export const hideGroupMessage = async (

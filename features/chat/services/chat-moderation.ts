@@ -6,6 +6,7 @@ import { db } from "@/db";
 import { chatMessages } from "@/db/schema";
 import { touchMessage } from "@/features/chat/services/chat-queries";
 import { publishMessageUpdate } from "@/features/chat/services/chat-realtime";
+import { deletePinsOfMessage } from "@/features/chat-pins/services/pin-store";
 
 // Admin moderation: hides one message for everybody. Readers treat a hidden
 // message like an unsent one (no body, sticker, photo, reactions or quote);
@@ -39,6 +40,8 @@ export const hideMessageByAdmin = async (
     .where(
       and(eq(chatMessages.id, messageId), isNull(chatMessages.hiddenByAdminId)),
     );
+  // A hidden message reads like an unsent one: it cannot stay pinned.
+  await deletePinsOfMessage("coach", messageId);
   await touchMessage(stored.conversationId, messageId);
   await publishMessageUpdate(stored.conversationId, messageId);
   return { hidden: true };

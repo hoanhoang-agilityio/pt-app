@@ -7,6 +7,7 @@ import {
 import { PHOTO_ALT } from "@/features/chat/utils/photo-rules";
 import { toChatSticker } from "@/features/chat/utils/sticker-rules";
 import type { GroupMessageView } from "@/features/chat-groups/types/group";
+import type { PinView } from "@/features/chat-pins/types";
 
 // Maps what the group routes and actions return onto the message shape the
 // shared thread (useChatMessages, buildThreadItems, MessageBubble) draws. Pure,
@@ -25,6 +26,8 @@ export interface GroupThreadWire {
   hasMore: boolean;
   changes: GroupMessageWire[];
   lastChangeAt: number;
+  // Absent in payloads from before pinned messages.
+  pins?: PinView[];
   group: {
     id: number;
     name: string;
@@ -186,6 +189,7 @@ export const toThreadSnapshot = (
   ),
   hasMore: payload.hasMore,
   lastChangeAt: payload.lastChangeAt,
+  pins: payload.pins,
   chatEnabled: canSendInGroup({
     dissolved: payload.group.dissolved,
     managersOnly: payload.group.managersOnly,

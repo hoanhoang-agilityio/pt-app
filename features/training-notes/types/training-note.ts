@@ -19,6 +19,9 @@ export interface TrainingNoteItem {
   exerciseName: string;
   // "b:<id>" / "c:<id>" of a library exercise that still exists, else null.
   exerciseRef: string | null;
+  // The ref as saved, even when the library exercise has since been deleted
+  // (then `exerciseRef` is null). It keys the exercise's progress page.
+  savedRef?: string | null;
   // Muscles of that exercise, for the card's diagram; null without a link.
   muscles: ExerciseMuscles | null;
   // Free text about the whole exercise; null when none (and for legacy rows).

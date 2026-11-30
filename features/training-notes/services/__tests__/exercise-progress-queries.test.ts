@@ -28,7 +28,7 @@ vi.mock("@/services/auth-guard", () => ({
 
 const { deleteTrainingNoteAction, saveTrainingNoteAction } =
   await import("@/features/training-notes/services/training-note-actions");
-const { getExerciseProgress, listExerciseProgress } =
+const { getExerciseProgress, listExerciseProgress, listTrainingNotes } =
   await import("@/features/training-notes/services/training-note-queries");
 
 const TODAY = "2026-11-30";
@@ -209,5 +209,43 @@ describe("getExerciseProgress", () => {
     expect(
       await getExerciseProgress(alice, "all", "secret move", TODAY),
     ).toBeNull();
+  });
+
+  it("reaches an exercise whose library row was deleted by its saved ref, never by a same-name free-text group", async () => {
+    const [custom] = await db
+      .insert(exerciseLibrary)
+      .values({
+        adminId: alice,
+        name: "Kéo xà",
+        primaryMuscles: "[]",
+        secondaryMuscles: "[]",
+      })
+      .returning({ id: exerciseLibrary.id });
+    const ref = `c:${custom.id}`;
+
+    await saveTrainingNoteAction(bench("2026-11-01", 50, 8, ref));
+    await saveTrainingNoteAction(bench("2026-11-08", 55, 8, ref));
+    await saveTrainingNoteAction(bench("2026-11-09", 20, 8));
+    await db.delete(exerciseLibrary).where(eq(exerciseLibrary.id, custom.id));
+
+    const notes = await listTrainingNotes(alice, { today: TODAY });
+    const orphanItem = notes
+      .flatMap((entry) => entry.items)
+      .find((entry) => entry.savedRef === ref);
+
+    // The notes list reads the ref as no link but still hands over the saved one.
+    expect(orphanItem).toMatchObject({ exerciseRef: null, savedRef: ref });
+    const byRef = await getExerciseProgress(alice, "all", ref, TODAY);
+    const byName = await getExerciseProgress(
+      alice,
+      "all",
+      "bench press",
+      TODAY,
+    );
+
+    expect(byRef?.records.sessions).toBe(2);
+    expect(byRef?.records.heaviest?.kg).toBe(55);
+    expect(byName?.records.sessions).toBe(1);
+    expect(byName?.records.heaviest?.kg).toBe(20);
   });
 });

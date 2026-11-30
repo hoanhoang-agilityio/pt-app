@@ -46,3 +46,25 @@ export const toggleSelected = <G extends string>(
       .filter((entry) => next.includes(entry)),
   };
 };
+
+// The selection a screen can act on: only groups that are on screen and only
+// values that are still options of their group. Stale choices (a group or
+// option that has since left the list) are dropped, so they neither filter nor
+// count nor hide without a chip.
+export const pruneSelection = <G extends string>(
+  groups: readonly FilterGroupConfig<G>[],
+  selected: FilterSelection<G>,
+): FilterSelection<G> => {
+  const pruned: { [K in G]?: readonly string[] } = {};
+
+  for (const group of groups) {
+    const values = (selected[group.key] ?? []).filter((value) =>
+      group.options.some((option) => option.value === value),
+    );
+
+    if (values.length > 0) {
+      pruned[group.key] = values;
+    }
+  }
+  return pruned;
+};

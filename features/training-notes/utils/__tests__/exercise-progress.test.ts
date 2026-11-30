@@ -155,13 +155,18 @@ describe("grouping", () => {
     expect(all[0].name).toBe("Barbell Bench Press");
   });
 
-  it("finds an exercise by key, or by name when its link was deleted", () => {
+  it("finds an exercise by exact key; a typed name is normalized; a ref is not a name", () => {
     const all = run([
-      note(1, "2026-11-01", [item("Bench Press", reps([[40, 8]]))]),
+      note(1, "2026-11-01", [
+        item("Bench Press", reps([[40, 8]])),
+        item("Bench Press", reps([[40, 8]]), "c:5"),
+      ]),
     ]);
 
-    expect(findExerciseProgress(all, "bench press")?.name).toBe("Bench Press");
+    expect(findExerciseProgress(all, "bench press")?.key).toBe("bench press");
     expect(findExerciseProgress(all, "Bench  Press")?.key).toBe("bench press");
+    expect(findExerciseProgress(all, "c:5")?.key).toBe("c:5");
+    expect(findExerciseProgress(all, "c:6")).toBeNull();
     expect(findExerciseProgress(all, "unknown")).toBeNull();
   });
 
@@ -612,6 +617,53 @@ describe("purity", () => {
     expect(Object.keys(summary)).not.toContain("sessions");
     expect(Object.keys(summary)).not.toContain("records");
     expect(summary.key).toBe("b:bench");
+  });
+});
+
+describe("weighted exercise with sessions without weight", () => {
+  it("leaves them out of spark, best and trend instead of plotting 0", () => {
+    const [result] = run([
+      note(1, "2026-11-01", [item("Dip", reps([[20, 8]]))]),
+      note(2, "2026-11-08", [item("Dip", reps([[null, 10]]))]),
+      note(3, "2026-11-15", [item("Dip", reps([[25, 8]]))]),
+    ]);
+
+    expect(result.spark).toEqual([20, 25]);
+    expect(result.best).toEqual({ kg: 25, reps: 8, seconds: null });
+    expect(result.trend).toEqual({ metric: "kg", current: 25, delta: 5 });
+    expect(result.sessionsInRange).toBe(3);
+  });
+
+  it("has no best and no trend when no session in the range has weight", () => {
+    const [result] = run(
+      [
+        note(1, "2026-01-01", [item("Dip", reps([[20, 8]]))]),
+        note(2, "2026-11-20", [item("Dip", reps([[null, 10]]))]),
+      ],
+      "4w",
+    );
+
+    expect(result.spark).toEqual([]);
+    expect(result.best).toBeNull();
+    expect(result.trend).toBeNull();
+  });
+});
+
+describe("first weighted session after bodyweight ones", () => {
+  it("is not a kg record: there is no earlier kg to beat", () => {
+    const [result] = run([
+      note(1, "2026-11-01", [item("Squat", reps([[null, 15]]))]),
+      note(2, "2026-11-08", [item("Squat", reps([[null, 20]]))]),
+      note(3, "2026-11-15", [item("Squat", reps([[40, 10]]))]),
+      note(4, "2026-11-22", [item("Squat", reps([[45, 10]]))]),
+    ]);
+
+    expect(result.sessions.map((s) => [s.pr, s.prDelta])).toEqual([
+      [null, 0],
+      [null, 0],
+      [null, 0],
+      ["kg", 5],
+    ]);
   });
 });
 

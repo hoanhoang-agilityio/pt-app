@@ -4,6 +4,7 @@ import type { FilterGroupConfig } from "@/components/common/FilterPanel/types";
 import {
   countSelected,
   isSelected,
+  pruneSelection,
   toggleSelected,
 } from "@/utils/filter-selection";
 
@@ -74,5 +75,25 @@ describe("countSelected and isSelected", () => {
     expect(isSelected(selected, "kind", "timed")).toBe(true);
     expect(isSelected(selected, "kind", "weight")).toBe(false);
     expect(isSelected({}, "kind", "weight")).toBe(false);
+  });
+});
+
+describe("pruneSelection", () => {
+  it("drops groups that are not on screen and values that are not options", () => {
+    const selected = {
+      muscle: ["chest", "wings"],
+      kind: ["timed"],
+      gone: ["x"],
+    } as Parameters<typeof pruneSelection<"muscle" | "kind">>[1];
+
+    expect(pruneSelection(GROUPS, selected)).toEqual({
+      muscle: ["chest"],
+      kind: ["timed"],
+    });
+    expect(pruneSelection(GROUPS.slice(1), selected)).toEqual({
+      kind: ["timed"],
+    });
+    expect(pruneSelection(GROUPS, { muscle: ["wings"] })).toEqual({});
+    expect(pruneSelection([], selected)).toEqual({});
   });
 });

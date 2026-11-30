@@ -22,7 +22,7 @@ A "Training stats" tile on the admin home opens a list of the admin's exercises 
 
 ## Rules
 
-- Grouping key: `exercise_ref` when present, else the name trimmed, lower-cased (`vi`) and with spaces collapsed (accents kept). Display name comes from the latest note. A deleted library exercise keeps its ref and saved name. The notes list reads such a ref as "no link", so its card link carries the name; `findExerciseProgress` falls back to a name match.
+- Grouping key: `exercise_ref` when present, else the name trimmed, lower-cased (`vi`) and with spaces collapsed (accents kept). Display name comes from the latest note. A deleted library exercise keeps its ref and saved name. The notes list reads such a ref as "no link" but also returns it as `savedRef`, which the NoteCard link uses, so the page key is the ref. A key is matched exactly; `getExerciseProgress` reads only the rows of that ref (or, for a name key, the rows without a ref).
 - Legacy item rows (item-level sets/reps/weight) go through `toItemSets`.
 - Kind: any rep set makes it a rep exercise (weighted when some rep set has weight > 0, else bodyweight); only seconds sets make it timed.
 - Notes dated after today are ignored everywhere. Ranges are in the app time zone (`Asia/Ho_Chi_Minh`): 4 weeks is today - 27, 3 months is today - 89, both including today.
@@ -69,3 +69,4 @@ A "Training stats" tile on the admin home opens a list of the admin's exercises 
 
 - The same exercise picked from the library in one note and typed in another is not merged (different keys). Merge by name when they match?
 - Zero weight is treated as no weight.
+- A weighted exercise done without weight in some sessions leaves those sessions out of the sparkline, best and trend. The first weighted session after bodyweight-only ones is not a kg record.

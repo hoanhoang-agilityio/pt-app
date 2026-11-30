@@ -169,9 +169,15 @@ const measure = (
 export const getPrimaryMetric = (kind: ProgressKind): ProgressMetric =>
   kind === "weighted" ? "kg" : kind === "bodyweight" ? "reps" : "sec";
 
-const getPrimaryValue = (session: ProgressSession, kind: ProgressKind) =>
+// The session's number for the exercise's main metric; null when it has none
+// (a weighted exercise done without weight), so it is left out of charts,
+// trend and best instead of counting as 0.
+const getPrimaryValue = (
+  session: ProgressSession,
+  kind: ProgressKind,
+): number | null =>
   kind === "weighted"
-    ? (session.kg ?? 0)
+    ? session.kg
     : kind === "bodyweight"
       ? session.reps
       : session.seconds;
@@ -195,9 +201,11 @@ const markRecords = (
 
     if (!isFirst) {
       if (kind === "weighted") {
-        if (session.kg !== null && session.kg > (bestKg ?? 0)) {
+        // Only against a kg done before: the first weighted session after
+        // bodyweight-only ones has nothing to beat.
+        if (session.kg !== null && bestKg !== null && session.kg > bestKg) {
           pr = "kg";
-          prDelta = session.kg - (bestKg ?? 0);
+          prDelta = session.kg - bestKg;
         } else {
           for (const set of session.sets) {
             const before =
@@ -299,19 +307,28 @@ const getRecords = (
   return { heaviest, mostReps, e1rm, longestHold, sessions: sessions.length };
 };
 
+const valuesOf = (sessions: ProgressSession[], kind: ProgressKind) =>
+  sessions.flatMap((session) => {
+    const value = getPrimaryValue(session, kind);
+
+    return value === null ? [] : [value];
+  });
+
 const bestOf = (
   sessions: ProgressSession[],
   kind: ProgressKind,
-): number | null =>
-  sessions.length === 0
-    ? null
-    : Math.max(...sessions.map((session) => getPrimaryValue(session, kind)));
+): number | null => {
+  const values = valuesOf(sessions, kind);
+
+  return values.length === 0 ? null : Math.max(...values);
+};
 
 const getTrend = (
   inRange: ProgressSession[],
   previous: ProgressSession[],
   kind: ProgressKind,
 ): ExerciseProgressSummary["trend"] => {
+  const values = valuesOf(inRange, kind);
   const current = bestOf(inRange, kind);
 
   if (current === null) {
@@ -319,12 +336,12 @@ const getTrend = (
   }
   const metric = getPrimaryMetric(kind);
 
-  if (inRange.length < 2) {
+  if (values.length < 2) {
     return { metric, current, delta: null };
   }
   // Against the previous period of the same length; without a session there,
   // against the first session of the range.
-  const base = bestOf(previous, kind) ?? getPrimaryValue(inRange[0], kind);
+  const base = bestOf(previous, kind) ?? values[0];
 
   return { metric, current, delta: current - base };
 };
@@ -333,24 +350,25 @@ const getBest = (
   inRange: ProgressSession[],
   kind: ProgressKind,
 ): ExerciseProgressSummary["best"] => {
-  if (inRange.length === 0) {
+  const top = bestOf(inRange, kind);
+
+  if (top === null) {
     return null;
   }
   if (kind === "timed") {
-    return { kg: null, reps: null, seconds: bestOf(inRange, kind) };
+    return { kg: null, reps: null, seconds: top };
   }
   if (kind === "bodyweight") {
-    return { kg: null, reps: bestOf(inRange, kind), seconds: null };
+    return { kg: null, reps: top, seconds: null };
   }
-  const kg = bestOf(inRange, kind);
   const reps = Math.max(
     0,
     ...inRange
-      .filter((session) => session.kg === kg)
+      .filter((session) => session.kg === top)
       .map((session) => session.sets[session.bestSetIndex]?.reps ?? 0),
   );
 
-  return { kg, reps, seconds: null };
+  return { kg: top, reps, seconds: null };
 };
 
 interface ComputeOptions {
@@ -448,7 +466,7 @@ export const computeExerciseProgress = (
       sessionsInRange: inRange.length,
       best: getBest(inRange, kind),
       trend: getTrend(inRange, previous, kind),
-      spark: inRange.map((session) => getPrimaryValue(session, kind)),
+      spark: valuesOf(inRange, kind),
       recentPr:
         lastPr?.pr && lastPr.date >= recentFrom
           ? { date: lastPr.date, kind: lastPr.pr, delta: lastPr.prDelta }
@@ -480,15 +498,14 @@ export const toProgressSummary = (
   lastDate: progress.lastDate,
 });
 
-// The exercise for a key from a URL. A key typed as a name also finds an
-// exercise whose library link has since been deleted (the notes then read as
-// unlinked, so their links carry the name).
+// The exercise for a key from a URL: an exact match on the group key only, so
+// a link never lands on a different group of the same name. A typed name is
+// normalized first; a library ref is taken as it is.
 export const findExerciseProgress = (
   all: readonly ExerciseProgress[],
   key: string,
-): ExerciseProgress | null =>
-  all.find((entry) => entry.key === key) ??
-  all.find(
-    (entry) => getExerciseKey(null, entry.name) === getExerciseKey(null, key),
-  ) ??
-  null;
+): ExerciseProgress | null => {
+  const wanted = parseExerciseRef(key) ? key : getExerciseKey(null, key);
+
+  return all.find((entry) => entry.key === wanted) ?? null;
+};

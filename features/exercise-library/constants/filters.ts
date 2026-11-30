@@ -14,12 +14,12 @@ import {
 // The search filters: one list of keys per group. Within a group an exercise
 // matches any selected key (OR); across groups it must match every group that
 // has a selection (AND).
-export interface ExerciseFilters {
+export type ExerciseFilters = {
   muscles: MuscleKey[];
   equipment: EquipmentKey[];
   levels: LevelKey[];
   categories: CategoryKey[];
-}
+};
 
 export type FilterGroup = keyof ExerciseFilters;
 

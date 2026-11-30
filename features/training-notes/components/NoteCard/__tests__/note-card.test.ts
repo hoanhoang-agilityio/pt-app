@@ -149,3 +149,66 @@ describe("NoteCard exercise notes", () => {
     expect(html.indexOf("Hạ chậm 3 giây")).toBeLessThan(html.indexOf("Lunge"));
   });
 });
+
+describe("NoteCard progress link", () => {
+  const item = (
+    id: number,
+    exerciseName: string,
+    exerciseRef: string | null,
+    sets: TrainingNote["items"][number]["sets"],
+  ) => ({
+    id,
+    position: id,
+    exerciseName,
+    exerciseRef,
+    muscles: null,
+    note: null,
+    sets,
+  });
+
+  it("links an exercise to its progress page with the key encoded", () => {
+    const html = render({
+      ...baseNote,
+      items: [
+        item(1, "Bench Press", "b:Bench_Press", [set(0, 8)]),
+        item(2, "Đẩy  Vai", null, [set(0, 10)]),
+      ],
+    });
+
+    expect(html).toContain('href="/admin/notes/stats/b%3ABench_Press"');
+    expect(html).toContain(
+      `href="/admin/notes/stats/${encodeURIComponent("đẩy vai")}"`,
+    );
+    expect(html).toContain('aria-label="Xem tiến bộ Bench Press"');
+  });
+
+  it("keeps the saved ref in the link when the library exercise was deleted", () => {
+    const html = render({
+      ...baseNote,
+      items: [{ ...item(1, "Kéo xà", null, [set(0, 8)]), savedRef: "c:5" }],
+    });
+
+    expect(html).toContain('href="/admin/notes/stats/c%3A5"');
+  });
+
+  it("has no link for an exercise without a measurable set", () => {
+    const html = render({
+      ...baseNote,
+      items: [
+        item(1, "Stretch", null, []),
+        item(2, "Curl", null, [
+          {
+            position: 0,
+            unit: "reps",
+            reps: null,
+            durationSec: null,
+            weightKg: null,
+            note: "felt heavy",
+          },
+        ]),
+      ],
+    });
+
+    expect(html).not.toContain("/admin/notes/stats/");
+  });
+});

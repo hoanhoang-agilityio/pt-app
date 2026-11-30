@@ -6,6 +6,7 @@ export const HOME_TILE_KEYS = [
   "pts",
   "reports",
   "notes",
+  "trainingStats",
   "exercises",
   "social",
   "messages",
@@ -55,6 +56,12 @@ export const ADMIN_HOME_TILES: readonly HomeTileDefinition[] = [
     labelKey: "tiles.notes",
     roles: ["super", "pt"],
     href: ROUTES.ADMIN_NOTES,
+  },
+  {
+    key: "trainingStats",
+    labelKey: "tiles.trainingStats",
+    roles: ["super", "pt"],
+    href: ROUTES.ADMIN_NOTES_STATS,
   },
   {
     key: "exercises",

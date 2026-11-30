@@ -6,23 +6,25 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { BottomSheet } from "@/components/common/BottomSheet";
-import { ExerciseFilterPanel } from "@/features/exercise-library/components/ExerciseFilterPanel";
+import { FilterPanel } from "@/components/common/FilterPanel";
 import type {
-  ExerciseFilters,
-  FilterGroup,
-} from "@/features/exercise-library/constants/filters";
-import { useMediaQuery } from "@/features/exercise-library/hooks/use-media-query";
-import { countFilters } from "@/features/exercise-library/utils/exercise-filters";
+  FilterGroupConfig,
+  FilterSelection,
+} from "@/components/common/FilterPanel/types";
+import { useMediaQuery } from "@/hooks/use-media-query";
+import { countSelected } from "@/utils/filter-selection";
 
-interface ExerciseFilterButtonProps {
-  filters: ExerciseFilters;
-  onToggle: (group: FilterGroup, key: string) => void;
+interface FilterButtonProps<G extends string> {
+  groups: readonly FilterGroupConfig<G>[];
+  selected: FilterSelection<G>;
+  onToggle: (group: G, value: string) => void;
   onClear: () => void;
   // "sheet" keeps the bottom sheet on wide screens too. Used inside another
   // sheet: its dialog traps focus and dismisses on outside presses, which
   // would fight a popover portalled outside of it.
   placement?: "auto" | "sheet";
-  hiddenGroups?: readonly FilterGroup[];
+  hiddenGroups?: readonly G[];
+  isSearchable?: boolean;
 }
 
 // sm in Tailwind: a popover from here up, a bottom sheet below.
@@ -30,21 +32,23 @@ const DESKTOP_QUERY = "(min-width: 640px)";
 
 // One "Lọc" button with a count badge. It opens the filter box: a popover on
 // a wide screen, a bottom sheet on a phone.
-export const ExerciseFilterButton = ({
-  filters,
+export const FilterButton = <G extends string>({
+  groups,
+  selected,
   onToggle,
   onClear,
   placement = "auto",
   hiddenGroups,
-}: ExerciseFilterButtonProps) => {
-  const t = useTranslations("exerciseLibrary.filter");
+  isSearchable,
+}: FilterButtonProps<G>) => {
+  const t = useTranslations("common.filter");
   const isDesktop = useMediaQuery(DESKTOP_QUERY) && placement === "auto";
   // The layout the box was opened in. Popover and sheet are different boxes,
   // so a resize or rotation across the breakpoint closes it.
   const [openIn, setOpenIn] = useState<boolean | null>(null);
   const isOpen = openIn === isDesktop;
   const setIsOpen = (open: boolean) => setOpenIn(open ? isDesktop : null);
-  const count = countFilters(filters);
+  const count = countSelected(groups, selected);
 
   const trigger = (
     <button
@@ -80,12 +84,14 @@ export const ExerciseFilterButton = ({
             aria-label={t("title")}
             className="z-[60] flex w-[min(24rem,calc(100vw-2rem))] max-h-[min(32rem,var(--radix-popover-content-available-height))] flex-col rounded-2xl border border-line bg-bg p-3 shadow-lg outline-none"
           >
-            <ExerciseFilterPanel
+            <FilterPanel
               variant="popover"
-              hiddenGroups={hiddenGroups}
-              filters={filters}
+              groups={groups}
+              selected={selected}
               onToggle={onToggle}
               onClear={onClear}
+              hiddenGroups={hiddenGroups}
+              isSearchable={isSearchable}
             />
           </Popover.Content>
         </Popover.Portal>
@@ -103,12 +109,14 @@ export const ExerciseFilterButton = ({
         // The search field is the first control; keep the keyboard closed.
         onOpenAutoFocus={(event) => event.preventDefault()}
       >
-        <ExerciseFilterPanel
+        <FilterPanel
           variant="sheet"
-          hiddenGroups={hiddenGroups}
-          filters={filters}
+          groups={groups}
+          selected={selected}
           onToggle={onToggle}
           onClear={onClear}
+          hiddenGroups={hiddenGroups}
+          isSearchable={isSearchable}
           onDone={() => setIsOpen(false)}
         />
       </BottomSheet>

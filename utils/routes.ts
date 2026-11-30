@@ -38,3 +38,10 @@ export const getFoodPath = (foodId: number) => `${ROUTES.FOODS}/${foodId}`;
 
 export const getAdminFoodPath = (foodId: number) =>
   `${ROUTES.ADMIN_FOODS}/${foodId}`;
+
+// The progress page of one exercise. The key may hold ":", spaces and accents,
+// so it is always encoded.
+export const getExerciseProgressPath = (exerciseKey: string, range?: string) =>
+  `${ROUTES.ADMIN_NOTES_STATS}/${encodeURIComponent(exerciseKey)}${
+    range ? `?range=${range}` : ""
+  }`;

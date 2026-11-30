@@ -67,6 +67,7 @@ describe("saveHomeTileLayoutAction", () => {
         "foods",
         "pts",
         "reports",
+        "trainingStats",
         "exercises",
         "social",
       ],
@@ -155,6 +156,7 @@ describe("loadHomeTileLayout", () => {
       "pts",
       "reports",
       "notes",
+      "trainingStats",
       "exercises",
       "social",
       "messages",
@@ -176,6 +178,7 @@ describe("loadHomeTileLayout", () => {
       "foods",
       "pts",
       "reports",
+      "trainingStats",
       "exercises",
       "social",
     ]);

@@ -8,22 +8,12 @@
   "searchLabel": "搜索动作",
   "searchPlaceholder": "按动作名称搜索",
   "filter": {
-    "button": "筛选",
-    "buttonCount": "筛选，已选 {count} 项",
-    "title": "筛选条件",
-    "searchLabel": "搜索筛选条件",
-    "searchPlaceholder": "搜索筛选条件",
     "groups": {
       "muscles": "肌群",
       "equipment": "器械",
       "levels": "水平",
       "categories": "训练类型"
-    },
-    "clearAll": "全部清除",
-    "done": "完成",
-    "noMatch": "没有匹配的筛选条件",
-    "active": "已选筛选条件",
-    "remove": "移除筛选 {name}"
+    }
   },
   "add": "添加动作",
   "custom": "我的",

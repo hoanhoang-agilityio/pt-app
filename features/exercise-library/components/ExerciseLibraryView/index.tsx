@@ -5,15 +5,16 @@ import { Plus, Search, SearchX } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { ActiveFilterChips } from "@/components/common/ActiveFilterChips";
+import { FilterButton } from "@/components/common/FilterButton";
 import { Input } from "@/components/common/Input";
 import { Skeleton } from "@/components/common/Skeleton";
 import { BUTTON_PRIMARY, BUTTON_SECONDARY, CARD } from "@/constants/styles";
-import { ActiveFilterChips } from "@/features/exercise-library/components/ActiveFilterChips";
 import { ExerciseDetailSheet } from "@/features/exercise-library/components/ExerciseDetailSheet";
-import { ExerciseFilterButton } from "@/features/exercise-library/components/ExerciseFilterButton";
 import { ExerciseFormSheet } from "@/features/exercise-library/components/ExerciseFormSheet";
 import { ExerciseRowItem } from "@/features/exercise-library/components/ExerciseRowItem";
 import { CATALOG_ONLY_GROUPS } from "@/features/exercise-library/constants/filters";
+import { useExerciseFilterGroups } from "@/features/exercise-library/hooks/use-exercise-filter-groups";
 import { useExerciseSearch } from "@/features/exercise-library/hooks/use-exercise-search";
 import type {
   ExerciseDetail,
@@ -44,6 +45,7 @@ export const ExerciseLibraryView = ({
     isOpen: boolean;
     exercise: ExerciseDetail | null;
   }>({ isOpen: false, exercise: null });
+  const filterGroups = useExerciseFilterGroups();
   const search = useExerciseSearch({
     source: tab === "mine" ? "mine" : "builtin",
   });
@@ -101,15 +103,17 @@ export const ExerciseLibraryView = ({
           autoCorrect="off"
           wrapperClassName="min-w-0 flex-1"
         />
-        <ExerciseFilterButton
+        <FilterButton
           hiddenGroups={tab === "mine" ? CATALOG_ONLY_GROUPS : undefined}
-          filters={search.filters}
+          groups={filterGroups}
+          selected={search.filters}
           onToggle={search.toggleFilter}
           onClear={search.clearFilters}
         />
       </div>
       <ActiveFilterChips
-        filters={search.filters}
+        groups={filterGroups}
+        selected={search.filters}
         onRemove={search.toggleFilter}
         onClear={search.clearFilters}
       />

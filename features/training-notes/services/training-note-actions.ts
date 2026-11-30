@@ -154,6 +154,8 @@ export const saveTrainingNoteAction = withResultErrorHandling(
       return notFound();
     }
     revalidatePath(ROUTES.ADMIN_NOTES);
+    // "layout" covers the stats list and every exercise page under it.
+    revalidatePath(ROUTES.ADMIN_NOTES_STATS, "layout");
     return { status: "success", id: savedId };
   },
 );
@@ -196,6 +198,8 @@ export const deleteTrainingNoteAction = withResultErrorHandling(
       return notFound();
     }
     revalidatePath(ROUTES.ADMIN_NOTES);
+    // "layout" covers the stats list and every exercise page under it.
+    revalidatePath(ROUTES.ADMIN_NOTES_STATS, "layout");
     return { status: "success" as const };
   },
 );

@@ -197,7 +197,7 @@ export const ProgressDetailView = ({
           {records.e1rm && (
             <PrCard
               icon={<Dumbbell aria-hidden />}
-              label={`${t("records.e1rm")} (${t("e1rm.estimate")})`}
+              label={t("records.e1rm")}
               value={formatValue("kg", records.e1rm.value)}
               sub={`${formatValue("kg", records.e1rm.kg)} × ${records.e1rm.reps} · ${formatDate(records.e1rm.date)}`}
             />

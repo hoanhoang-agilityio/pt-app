@@ -72,6 +72,8 @@ export const DmThread = ({
   const [quote, setQuote] = useState(replyPost);
   // The message of this chat being replied to (swipe, hover button, R key).
   const [replyId, setReplyId] = useState<number | null>(null);
+  // A tapped quote is loading older pages to reach its original.
+  const [isJumping, setIsJumping] = useState(false);
   const locale = useLocale();
   const tChat = useTranslations("chat.chatThread");
   const endRef = useRef<HTMLDivElement>(null);
@@ -170,6 +172,7 @@ export const DmThread = ({
     hasMore: thread.hasMore,
     loadOlder: thread.loadOlder,
     firstKey: thread.items.find((item) => !item.pending)?.id ?? null,
+    enabled: !isJumping,
   });
 
   return (
@@ -203,7 +206,7 @@ export const DmThread = ({
             <LoadOlderControl
               sentinelRef={older.sentinelRef}
               hasMore={thread.hasMore}
-              isLoading={older.isLoading}
+              isLoading={older.isLoading || isJumping}
               hasError={older.error !== null}
               hasItems={thread.items.length > 0}
               onLoad={older.retry}
@@ -226,6 +229,11 @@ export const DmThread = ({
                 onRetry={thread.retry}
                 otherName={other.name}
                 onReply={isReadOnly ? undefined : handleReply}
+                hasMore={thread.hasMore}
+                loadOlder={thread.loadOlder}
+                isLoadingOlder={older.isLoading}
+                scrollerRef={mainRef}
+                onJumpingChange={setIsJumping}
               />
             )}
             <div ref={endRef} />

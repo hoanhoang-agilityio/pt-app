@@ -4,7 +4,8 @@ import clsx from "clsx";
 import { RotateCcw } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 
 import { ChatPhotoGrid } from "@/features/chat/components/ChatPhotoGrid";
 import { ChatPhotoImage } from "@/features/chat/components/ChatPhotoImage";
@@ -17,6 +18,7 @@ import { PHOTO_ALT } from "@/features/chat/utils/photo-rules";
 import { DmPostQuote } from "@/features/social/components/DmPostQuote";
 import type { DmReplyToView } from "@/features/social/types/dm";
 import type { DmThreadItem } from "@/features/social/utils/dm-thread-rules";
+import { useScrollToMessage } from "@/hooks/use-scroll-to-message";
 import { getFormatTranslator } from "@/i18n/format-translator";
 import { type Locale, toIntlLocale } from "@/utils/locale";
 
@@ -58,6 +60,8 @@ const DmPhotos = ({
   );
 };
 
+const noopLoadOlder = async () => {};
+
 interface DmBubbleListProps {
   items: DmThreadItem[];
   // The signed-in trainee; null for the read-only admin view.
@@ -75,9 +79,17 @@ interface DmBubbleListProps {
   // Quick reply (swipe right, hover button, R key); left out when nobody can
   // write (the admin view, a read-only chat).
   onReply?: (item: DmThreadItem) => void;
+  // Older pages, so a tap on a quote can reach an original that is not loaded
+  // yet. Left out (the admin view pages by link), only loaded originals jump.
+  hasMore?: boolean;
+  loadOlder?: () => Promise<void>;
+  // An older-page request is in flight (a jump waits for it).
+  isLoadingOlder?: boolean;
+  // The element that scrolls the list; its place is kept while a jump loads.
+  scrollerRef?: RefObject<HTMLElement | null>;
+  // Reports a jump that is loading older pages (for a spinner).
+  onJumpingChange?: (isJumping: boolean) => void;
 }
-
-const HIGHLIGHT_MS = 1500;
 
 interface DmBubbleRowProps {
   item: DmThreadItem;
@@ -230,52 +242,41 @@ export const DmBubbleList = ({
   onUnsend,
   onRetry,
   onReply,
+  hasMore = false,
+  loadOlder,
+  isLoadingOlder,
+  scrollerRef,
+  onJumpingChange,
 }: DmBubbleListProps) => {
   const locale = useLocale();
   const t = useTranslations("social.dmBubbleList");
+  const tChat = useTranslations("chat.chatThread");
   const listRef = useRef<HTMLUListElement>(null);
-  const [highlightId, setHighlightId] = useState<number | null>(null);
-  const highlightTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // A tap on a quote: scroll to the original and flash it, loading older
+  // pages first when it is not in the list yet.
+  const { scrollToMessage, highlightId, isJumping } = useScrollToMessage({
+    containerRef: listRef,
+    idAttribute: "data-dm-message-id",
+    hasMore,
+    loadOlder: loadOlder ?? noopLoadOlder,
+    isLoadingOlder,
+    scrollerRef,
+    // Without loadOlder (the admin view) a missing original stays silent.
+    onNotFound: loadOlder
+      ? () => toast.error(tChat("jumpNotFound"))
+      : undefined,
+  });
 
-  useEffect(
-    () => () => {
-      if (highlightTimer.current !== null) {
-        clearTimeout(highlightTimer.current);
-      }
-    },
-    [],
-  );
+  useEffect(() => {
+    onJumpingChange?.(isJumping);
+  }, [isJumping, onJumpingChange]);
 
+  // A spinner owned by the parent must not outlive the list.
+  useEffect(() => () => onJumpingChange?.(false), [onJumpingChange]);
   const authorOf = (senderId: number) =>
     meId !== null && senderId === meId
       ? getFormatTranslator(locale)("thread.you")
       : (names?.get(senderId) ?? otherName ?? t("deleted"));
-
-  // A tap on a quote: scroll to the original and flash it. An original that
-  // is not loaded (older than the page) just does nothing.
-  const jumpTo = (messageId: number) => {
-    const node = listRef.current?.querySelector(
-      `[data-dm-message-id="${messageId}"]`,
-    );
-
-    if (!node) {
-      return;
-    }
-    node.scrollIntoView({
-      block: "center",
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-    });
-    setHighlightId(messageId);
-    if (highlightTimer.current !== null) {
-      clearTimeout(highlightTimer.current);
-    }
-    highlightTimer.current = setTimeout(
-      () => setHighlightId(null),
-      HIGHLIGHT_MS,
-    );
-  };
 
   return (
     <ul ref={listRef} className="flex flex-col gap-2">
@@ -302,7 +303,7 @@ export const DmBubbleList = ({
               canRevealUnsent={canRevealUnsent}
               isHighlighted={highlightId === item.id}
               onReply={onReply ? () => onReply(item) : undefined}
-              onJumpToReply={jumpTo}
+              onJumpToReply={(id) => void scrollToMessage(id)}
               authorOf={authorOf}
             />
             <div className="flex items-center gap-2 px-1 text-xs text-muted">

@@ -69,6 +69,7 @@ import type { DmReplyPostView } from "@/features/social/types/dm";
 import { useLoadNewerOnScroll } from "@/hooks/use-load-newer-on-scroll";
 import { useLoadOlderOnScroll } from "@/hooks/use-load-older-on-scroll";
 import { useScrollAway } from "@/hooks/use-scroll-away";
+import { useScrollToMessage } from "@/hooks/use-scroll-to-message";
 import { scrollBehaviorFor } from "@/utils/scroll-rules";
 
 export interface ChatThreadProps {
@@ -169,7 +170,6 @@ const EditHistorySheet = dynamic(
   { ssr: false },
 );
 
-const HIGHLIGHT_MS = 1500;
 // A jumped-to message stays marked a little longer.
 const JUMP_HIGHLIGHT_MS = 2000;
 
@@ -303,8 +303,6 @@ export const ChatThread = ({
   const [editing, setEditing] = useState<{ id: number; body: string } | null>(
     null,
   );
-  const [highlightId, setHighlightId] = useState<number | null>(null);
-  const highlightTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // The panel mounts on the first tap and stays, so its sheet can animate out.
   const [isStickerOpen, setIsStickerOpen] = useState(false);
   const [hasStickerPanel, setHasStickerPanel] = useState(false);
@@ -425,12 +423,25 @@ export const ChatThread = ({
   // keeps the reader's place after the prepend. The first stored id changes
   // only for older messages, not for new ones at the bottom.
   const firstId = firstStoredId(messages);
+  const { scrollToMessage, highlightId, isJumping } = useScrollToMessage({
+    containerRef: scroller,
+    hasMore,
+    loadOlder: chat.loadOlder,
+    isLoadingOlder: chat.isLoadingOlder,
+    // Leave "stay at the bottom" mode, or a later resize snaps back down.
+    onBeforeScroll: () => {
+      wasNearBottom.current = false;
+    },
+    onNotFound: () => toast.error(t("jumpNotFound")),
+  });
+
   const older = useLoadOlderOnScroll({
     rootRef: scroller,
     hasMore,
     isLoading: chat.isLoadingOlder,
     loadOlder: chat.loadOlder,
     firstKey: firstId,
+    enabled: !isJumping,
   });
 
   // A jumped window pages down on scroll while newer messages exist.
@@ -493,15 +504,6 @@ export const ChatThread = ({
       scrollToBottom(false);
     }
   }, [hasComposerBar, scrollToBottom]);
-
-  useEffect(
-    () => () => {
-      if (highlightTimer.current !== null) {
-        clearTimeout(highlightTimer.current);
-      }
-    },
-    [],
-  );
 
   const openSheet = (kind: SheetKind, message: ThreadMessage) => {
     if (message.id === null) {
@@ -594,44 +596,19 @@ export const ChatThread = ({
     void chat.unsend(id);
   };
 
-  const jumpToMessage = (
-    id: number,
-    { smooth = true, durationMs = HIGHLIGHT_MS } = {},
-  ) => {
-    const node = scroller.current?.querySelector(`[data-message-id="${id}"]`);
-
-    if (!node) {
-      return;
-    }
-    // Leave "stay at the bottom" mode, or a later resize snaps back down.
-    wasNearBottom.current = false;
-    node.scrollIntoView({
-      block: "center",
-      behavior: smooth ? "smooth" : "auto",
-    });
-    setHighlightId(id);
-    if (highlightTimer.current !== null) {
-      clearTimeout(highlightTimer.current);
-    }
-    highlightTimer.current = setTimeout(() => {
-      highlightTimer.current = null;
-      setHighlightId(null);
-    }, durationMs);
-  };
-
   // Opened from the gallery or a search result: the page loaded the thread
   // around the message, so it is in the DOM after the first paint. It may run
   // twice (strict mode remounts effects); jumping again is harmless and, as
   // it runs after the first-paint scroll, it also wins over it.
   useEffect(() => {
     if (jumpToId !== null) {
-      jumpToMessage(jumpToId, {
+      void scrollToMessage(jumpToId, {
         smooth: false,
-        durationMs: JUMP_HIGHLIGHT_MS,
+        highlightMs: JUMP_HIGHLIGHT_MS,
       });
     }
-    // Only the target matters; jumpToMessage reads refs and state setters.
-  }, [jumpToId]);
+    // scrollToMessage is stable; only the target matters.
+  }, [jumpToId, scrollToMessage]);
 
   // The linked message is gone: say why the chat opened at the newest.
   useEffect(() => {
@@ -797,7 +774,7 @@ export const ChatThread = ({
             <LoadOlderControl
               sentinelRef={older.sentinelRef}
               hasMore={hasMore}
-              isLoading={older.isLoading}
+              isLoading={older.isLoading || isJumping}
               hasError={older.error !== null}
               hasItems={items.length > 0}
               onLoad={older.retry}
@@ -855,7 +832,7 @@ export const ChatThread = ({
                         openSheet("reactors", message)
                       }
                       onOpenHistory={(message) => openSheet("history", message)}
-                      onJumpToReply={jumpToMessage}
+                      onJumpToReply={(id) => void scrollToMessage(id)}
                       isNeutral={isAdmin && neutralColors}
                       color={bubbleColorFor(
                         item.message,

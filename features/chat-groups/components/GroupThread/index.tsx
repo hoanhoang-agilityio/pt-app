@@ -54,6 +54,7 @@ import {
 import { groupViewer } from "@/features/chat-groups/utils/group-thread-map";
 import { useLoadOlderOnScroll } from "@/hooks/use-load-older-on-scroll";
 import { useScrollAway } from "@/hooks/use-scroll-away";
+import { useScrollToMessage } from "@/hooks/use-scroll-to-message";
 import { useLocalizeMessage } from "@/i18n/use-localize-message";
 import { scrollBehaviorFor } from "@/utils/scroll-rules";
 
@@ -116,7 +117,6 @@ const lockedKey = ({
 };
 
 const HEART = "❤️";
-const HIGHLIGHT_MS = 1500;
 const NO_NICKNAMES: Readonly<Record<string, string>> = {};
 
 const StickerPanel = dynamic(
@@ -218,7 +218,6 @@ export const GroupThread = ({
   const scroller = useRef<HTMLDivElement>(null);
   const wasNearBottom = useRef(true);
   const lastItemKey = useRef<string | null | undefined>(undefined);
-  const highlightTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [showNewChip, setShowNewChip] = useState(false);
   const [newCount, setNewCount] = useState(0);
   const { isAway } = useScrollAway({ edge: "bottom", container: scroller });
@@ -230,7 +229,6 @@ export const GroupThread = ({
   const [editing, setEditing] = useState<{ id: number; body: string } | null>(
     null,
   );
-  const [highlightId, setHighlightId] = useState<number | null>(null);
   const [isStickerOpen, setIsStickerOpen] = useState(false);
   const [hasStickerPanel, setHasStickerPanel] = useState(false);
   const routes = useMemo(() => groupRoutes(groupId, role), [groupId, role]);
@@ -311,12 +309,24 @@ export const GroupThread = ({
     }
   }, [lastKey, last, viewerKey, scrollToBottom]);
 
+  const { scrollToMessage, highlightId, isJumping } = useScrollToMessage({
+    containerRef: scroller,
+    hasMore,
+    loadOlder: chat.loadOlder,
+    isLoadingOlder: chat.isLoadingOlder,
+    onBeforeScroll: () => {
+      wasNearBottom.current = false;
+    },
+    onNotFound: () => toast.error(tThread("jumpNotFound")),
+  });
+
   const older = useLoadOlderOnScroll({
     rootRef: scroller,
     hasMore,
     isLoading: chat.isLoadingOlder,
     loadOlder: chat.loadOlder,
     firstKey: firstStoredId(messages),
+    enabled: !isJumping,
   });
 
   const viewportHeight = viewport?.height;
@@ -344,15 +354,6 @@ export const GroupThread = ({
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(
-    () => () => {
-      if (highlightTimer.current !== null) {
-        clearTimeout(highlightTimer.current);
-      }
-    },
-    [],
-  );
 
   const findMessage = useCallback(
     (id: number | null) =>
@@ -465,24 +466,6 @@ export const GroupThread = ({
     }
   };
 
-  const jumpToMessage = (id: number) => {
-    const node = scroller.current?.querySelector(`[data-message-id="${id}"]`);
-
-    if (!node) {
-      return;
-    }
-    wasNearBottom.current = false;
-    node.scrollIntoView({ block: "center", behavior: "smooth" });
-    setHighlightId(id);
-    if (highlightTimer.current !== null) {
-      clearTimeout(highlightTimer.current);
-    }
-    highlightTimer.current = setTimeout(() => {
-      highlightTimer.current = null;
-      setHighlightId(null);
-    }, HIGHLIGHT_MS);
-  };
-
   // From the actions sheet, a swipe, the hover button or the R key.
   const handleReply = (message: ThreadMessage) => {
     if (message.hidden || message.deleted) {
@@ -562,7 +545,7 @@ export const GroupThread = ({
             <LoadOlderControl
               sentinelRef={older.sentinelRef}
               hasMore={hasMore}
-              isLoading={older.isLoading}
+              isLoading={older.isLoading || isJumping}
               hasError={older.error !== null}
               hasItems={items.length > 0}
               onLoad={older.retry}
@@ -605,7 +588,7 @@ export const GroupThread = ({
                       onOpenReactors={openActions}
                       onOpenHistory={(message) => openSheet("history", message)}
                       onOpenSeenBy={(message) => openSheet("seen", message)}
-                      onJumpToReply={jumpToMessage}
+                      onJumpToReply={(id) => void scrollToMessage(id)}
                     />
                   );
                 }

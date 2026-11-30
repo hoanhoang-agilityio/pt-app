@@ -46,8 +46,101 @@ describe("catalog", () => {
     expect(findCatalogExercise("3_4_Sit-Up")).toMatchObject({
       name: "3/4 Sit-Up",
       primary: ["abdominals"],
-      nameKey: "3/4 sit-up",
     });
     expect(findCatalogExercise("nope")).toBeUndefined();
+  });
+});
+
+describe("catalog translations", () => {
+  it("has a vi and zh name for every id, no extra ids and no parentheses", async () => {
+    const { default: translations } =
+      await import("@/features/exercise-library/constants/catalog-translations.json");
+    const table = translations as unknown as Record<
+      string,
+      { vi?: string; zh?: string }
+    >;
+    const ids = CATALOG.map((entry) => entry.id);
+
+    expect(Object.keys(table).filter((id) => !ids.includes(id))).toEqual([]);
+    expect(
+      ids.filter((id) => !table[id]?.vi?.trim() || !table[id]?.zh?.trim()),
+    ).toEqual([]);
+    expect(
+      ids.filter((id) => /[()]/.test(`${table[id]?.vi}${table[id]?.zh}`)),
+    ).toEqual([]);
+  });
+
+  it("exposes names per language and deduped keys", () => {
+    const entry = findCatalogExercise("3_4_Sit-Up");
+
+    expect(entry?.names.en).toBe("3/4 Sit-Up");
+    expect(entry?.names.vi.length).toBeGreaterThan(0);
+    expect(entry?.nameKeys).toContain("3/4 sit-up");
+    expect(new Set(entry?.nameKeys).size).toBe(entry?.nameKeys.length);
+  });
+});
+
+describe("catalog instructions", () => {
+  it("has vi and zh steps for every id, same count as English, no empty steps or parentheses", async () => {
+    const { default: instructions } =
+      await import("@/features/exercise-library/constants/catalog-instructions.json");
+    const table = instructions as unknown as Record<
+      string,
+      { vi?: string[]; zh?: string[] }
+    >;
+    const ids = CATALOG.map((entry) => entry.id);
+    const bad = (
+      check: (entry: (typeof CATALOG)[number], lang: "vi" | "zh") => boolean,
+    ) =>
+      CATALOG.flatMap((entry) =>
+        (["vi", "zh"] as const)
+          .filter((lang) => check(entry, lang))
+          .map((lang) => `${entry.id}:${lang}`),
+      );
+
+    expect(Object.keys(table).filter((id) => !ids.includes(id))).toEqual([]);
+    expect(
+      bad((entry, lang) => {
+        const steps = table[entry.id]?.[lang];
+
+        return (
+          !Array.isArray(steps) || steps.length !== entry.instructions.length
+        );
+      }),
+    ).toEqual([]);
+    expect(
+      bad((entry, lang) =>
+        (table[entry.id]?.[lang] ?? []).some(
+          (step, i) => !step.trim() && entry.instructions[i]?.trim(),
+        ),
+      ),
+    ).toEqual([]);
+    expect(
+      bad((entry, lang) =>
+        (table[entry.id]?.[lang] ?? []).some((step) => /[()]/.test(step)),
+      ),
+    ).toEqual([]);
+  });
+
+  it("exposes steps per language, English by default", () => {
+    const entry = findCatalogExercise("3_4_Sit-Up");
+
+    expect(entry?.steps.en).toEqual(entry?.instructions);
+    expect(entry?.steps.vi).toHaveLength(entry?.instructions.length ?? -1);
+    expect(entry?.steps.zh).toHaveLength(entry?.instructions.length ?? -1);
+  });
+});
+
+describe("catalog steps with empty English steps", () => {
+  it("drops them from every language at the same index", () => {
+    const entry = findCatalogExercise("Clean");
+
+    expect(entry?.instructions.some((step) => !step.trim())).toBe(true);
+    expect(entry?.steps.en).toEqual(
+      entry?.instructions.filter((step) => step.trim()),
+    );
+    expect(entry?.steps.vi).toHaveLength(entry?.steps.en.length ?? -1);
+    expect(entry?.steps.zh).toHaveLength(entry?.steps.en.length ?? -1);
+    expect(entry?.steps.vi.every((step) => step.trim())).toBe(true);
   });
 });

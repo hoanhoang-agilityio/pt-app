@@ -1346,7 +1346,13 @@ export const exerciseLibrary = sqliteTable(
     adminId: integer("admin_id")
       .notNull()
       .references(() => admins.id, { onDelete: "cascade" }),
+    // The name as first created; the last fallback for old rows.
     name: text("name").notNull(),
+    // The name per app language (nullable, additive). Shown: the current
+    // language's, else vi, en, zh, then `name`.
+    nameVi: text("name_vi"),
+    nameEn: text("name_en"),
+    nameZh: text("name_zh"),
     primaryMuscles: text("primary_muscles").notNull().default("[]"),
     secondaryMuscles: text("secondary_muscles").notNull().default("[]"),
     equipment: text("equipment"),

@@ -12,11 +12,18 @@ import {
 import { TRAINING_NOTE_MESSAGES as MESSAGES } from "@/features/training-notes/constants/messages";
 import type { TrainingNoteInput } from "@/features/training-notes/utils/note-schema";
 
-const state = vi.hoisted(() => ({ db: null as unknown, adminId: 1 }));
+const state = vi.hoisted(() => ({
+  db: null as unknown,
+  adminId: 1,
+  locale: "vi",
+}));
 
 vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/services/logger", () => ({ logServerError: vi.fn() }));
+vi.mock("next-intl/server", () => ({
+  getLocale: vi.fn(async () => state.locale),
+}));
 vi.mock("@/db", () => ({
   db: new Proxy(
     {},
@@ -720,5 +727,63 @@ describe("exercise note", () => {
     state.adminId = bob;
 
     expect(await listTrainingNotes(bob, { q: "bí mật" })).toEqual([]);
+  });
+});
+
+describe("exercise names in the current language", () => {
+  const saveWith = async (exerciseName: string, exerciseRef: string) =>
+    saveTrainingNoteAction(
+      input({
+        items: [
+          {
+            exerciseName,
+            exerciseRef,
+            sets: [
+              {
+                unit: "reps",
+                reps: 5,
+                durationSec: null,
+                weightKg: 20,
+                note: null,
+              },
+            ],
+          },
+        ],
+      }),
+    );
+  const firstName = async (locale: string, q = "") => {
+    state.locale = locale;
+    const notes = await listTrainingNotes(alice, { q, locale: locale as "vi" });
+
+    return notes[0]?.items[0]?.exerciseName;
+  };
+
+  it("localizes an untouched snapshot at read time only", async () => {
+    await saveWith("Barbell Squat", "b:Barbell_Squat");
+
+    expect(await firstName("vi")).toBe("Gánh tạ đòn");
+    expect(await firstName("zh")).toBe("杠铃深蹲");
+    expect(await firstName("en")).toBe("Barbell Squat");
+    const [row] = await db.select().from(adminTrainingNoteItems);
+
+    expect(row.exerciseName).toBe("Barbell Squat");
+  });
+
+  it("keeps an edited name and finds a note by any language's name", async () => {
+    await saveWith("Squat nặng", "b:Barbell_Squat");
+
+    expect(await firstName("vi")).toBe("Squat nặng");
+    expect(await firstName("vi", "barbell squat")).toBe("Squat nặng");
+    expect(await firstName("vi", "杠铃")).toBe("Squat nặng");
+    expect(await firstName("vi", "squat barbell")).toBe("Squat nặng");
+    expect(await firstName("vi", "plank")).toBeUndefined();
+  });
+
+  it("localizes and dedupes the suggestions", async () => {
+    await saveWith("Barbell Squat", "b:Barbell_Squat");
+    await saveWith("Gánh tạ đòn", "b:Barbell_Squat");
+
+    expect(await listExerciseNames(alice, "vi")).toEqual(["Gánh tạ đòn"]);
+    expect(await listExerciseNames(alice, "en")).toEqual(["Barbell Squat"]);
   });
 });

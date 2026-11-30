@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { ProgressDetailView } from "@/features/training-notes/components/ProgressDetailView";
 import { getExerciseProgress } from "@/features/training-notes/services/training-note-queries";
@@ -9,6 +9,7 @@ import {
   progressRangeSchema,
 } from "@/features/training-notes/utils/progress-schema";
 import { requireAdmin } from "@/services/auth-guard";
+import { parseLocale } from "@/utils/locale";
 import { readSearchParam } from "@/utils/search-params";
 
 export const generateMetadata = async (): Promise<Metadata> => {
@@ -32,7 +33,13 @@ const AdminExerciseProgressPage = async ({
   }
   // The key is looked up among this admin's own exercises only, so another
   // admin's exercise is as unknown as a typo.
-  const progress = await getExerciseProgress(admin.id, range, key);
+  const progress = await getExerciseProgress(
+    admin.id,
+    range,
+    key,
+    undefined,
+    parseLocale(await getLocale()),
+  );
 
   if (!progress) {
     notFound();

@@ -51,6 +51,7 @@ import {
 import { useNoteForm } from "@/features/training-notes/hooks/use-note-form";
 import type { TrainingNote } from "@/features/training-notes/types/training-note";
 import { getFreeItemSlots } from "@/features/training-notes/utils/note-draft";
+import { useRevealOnOpen } from "@/hooks/use-reveal-on-open";
 import { parseLocale } from "@/utils/locale";
 import { formatDayMonth } from "@/utils/week";
 
@@ -102,6 +103,18 @@ export const NoteFormSheet = ({
     submit,
   } = useNoteForm(note, today, () => onOpenChange(false), openIndex, copyFrom);
   const dndId = useId();
+  // The exercise opened from a note card, fixed at mount so later edits and
+  // reorders do not scroll again. The first one is already at the top.
+  const [revealKey] = useState(() =>
+    note && !copyFrom && openIndex !== undefined && openIndex > 0
+      ? draft.items[openIndex]?.key
+      : undefined,
+  );
+
+  useRevealOnOpen(
+    revealKey === undefined ? null : `note-item-${revealKey}`,
+    isOpen,
+  );
   // The exercise row whose picker is open.
   const [pickerKey, setPickerKey] = useState<number | null>(null);
   // The "take exercises from an old note" sheet.

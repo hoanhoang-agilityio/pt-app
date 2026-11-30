@@ -15,7 +15,7 @@ import {
   findExerciseProgress,
   getExerciseKey,
   getRangeStart,
-  parseProgressRange,
+  hasMeasurableSet,
   toProgressSummary,
 } from "@/features/training-notes/utils/exercise-progress";
 import { toItemSets } from "@/features/training-notes/utils/note-sets";
@@ -97,14 +97,7 @@ describe("estimateOneRepMax", () => {
   });
 });
 
-describe("parseProgressRange and getRangeStart", () => {
-  it("falls back to 3 months for anything else", () => {
-    expect(parseProgressRange("4w")).toBe("4w");
-    expect(parseProgressRange("all")).toBe("all");
-    expect(parseProgressRange("1y")).toBe("3m");
-    expect(parseProgressRange(undefined)).toBe("3m");
-  });
-
+describe("getRangeStart", () => {
   it("counts today in the range: 4 weeks is today - 27, 3 months today - 89", () => {
     expect(getRangeStart("4w", TODAY)).toBe("2026-11-03");
     expect(getRangeStart("3m", TODAY)).toBe("2026-09-02");
@@ -619,5 +612,28 @@ describe("purity", () => {
     expect(Object.keys(summary)).not.toContain("sessions");
     expect(Object.keys(summary)).not.toContain("records");
     expect(summary.key).toBe("b:bench");
+  });
+});
+
+describe("hasMeasurableSet", () => {
+  const blank: TrainingNoteSet = {
+    position: 0,
+    unit: "reps",
+    reps: null,
+    durationSec: null,
+    weightKg: null,
+    note: "only a note",
+  };
+
+  it("is true for reps, a weight alone or seconds", () => {
+    expect(hasMeasurableSet(reps([[null, 5]]))).toBe(true);
+    expect(hasMeasurableSet([{ ...blank, weightKg: 20 }])).toBe(true);
+    expect(hasMeasurableSet(timed([30]))).toBe(true);
+  });
+
+  it("is false for no sets, a note-only set or a zero weight", () => {
+    expect(hasMeasurableSet([])).toBe(false);
+    expect(hasMeasurableSet([blank])).toBe(false);
+    expect(hasMeasurableSet([{ ...blank, weightKg: 0 }])).toBe(false);
   });
 });

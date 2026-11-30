@@ -14,6 +14,7 @@ import type {
 import type {
   TrainingNote,
   TrainingNoteItem,
+  TrainingNoteSet,
 } from "@/features/training-notes/types/training-note";
 import { normalizeName } from "@/utils/name";
 import { addDays } from "@/utils/week";
@@ -29,9 +30,6 @@ export const RECENT_PR_DAYS = 14;
 
 export const PROGRESS_RANGES = ["4w", "3m", "all"] as const;
 export const DEFAULT_PROGRESS_RANGE: ProgressRange = "3m";
-
-export const parseProgressRange = (value: unknown): ProgressRange =>
-  PROGRESS_RANGES.find((range) => range === value) ?? DEFAULT_PROGRESS_RANGE;
 
 // Epley. Above 12 reps the formula is too far off, so no estimate.
 export const estimateOneRepMax = (kg: number, reps: number): number | null =>
@@ -83,6 +81,15 @@ const isRepSet = (set: ProgressSet) =>
 
 const isTimedSet = (set: ProgressSet) =>
   set.unit === "seconds" && set.seconds !== null;
+
+// True when some set holds something the stats can measure, so the exercise
+// has a progress page to open.
+export const hasMeasurableSet = (sets: readonly TrainingNoteSet[]): boolean =>
+  sets.some((set) => {
+    const progressSet = toProgressSet(set);
+
+    return isRepSet(progressSet) || isTimedSet(progressSet);
+  });
 
 const getKind = (sessions: ProgressSet[][]): ProgressKind => {
   const sets = sessions.flat();

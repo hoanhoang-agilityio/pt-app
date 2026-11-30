@@ -8,22 +8,12 @@
   "searchLabel": "Tìm bài tập",
   "searchPlaceholder": "Tìm theo tên bài tập",
   "filter": {
-    "button": "Lọc",
-    "buttonCount": "Lọc, đã chọn {count} bộ lọc",
-    "title": "Bộ lọc",
-    "searchLabel": "Tìm bộ lọc",
-    "searchPlaceholder": "Tìm bộ lọc",
     "groups": {
       "muscles": "Nhóm cơ",
       "equipment": "Dụng cụ",
       "levels": "Trình độ",
       "categories": "Loại bài tập"
-    },
-    "clearAll": "Xóa tất cả",
-    "done": "Xong",
-    "noMatch": "Không có bộ lọc phù hợp",
-    "active": "Bộ lọc đang dùng",
-    "remove": "Bỏ lọc {name}"
+    }
   },
   "add": "Thêm bài tập",
   "custom": "Của tôi",

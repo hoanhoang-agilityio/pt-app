@@ -1,0 +1,29 @@
+{
+  "badge": "已置顶消息",
+  "sticker": "贴纸",
+  "photo": "照片",
+  "bar": {
+    "region": "置顶消息",
+    "label": "置顶 #{index}/{count}",
+    "openList": "查看置顶列表"
+  },
+  "list": {
+    "title": "已置顶消息（{count}）",
+    "pinnedBy": "{name} 置顶 · {time}",
+    "unpin": "取消置顶"
+  },
+  "actions": {
+    "pin": "置顶消息",
+    "unpin": "取消置顶"
+  },
+  "limit": {
+    "title": "已达 10 条置顶上限",
+    "description": "取消最早的置顶并置顶这条？",
+    "confirm": "取消最早置顶并置顶"
+  },
+  "toasts": {
+    "pinned": "已置顶",
+    "unpinned": "已取消置顶",
+    "failed": "置顶失败，请重试。"
+  }
+}

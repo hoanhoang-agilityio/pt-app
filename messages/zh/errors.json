@@ -43,6 +43,11 @@
     "POST_NOT_FOUND": "无法回复此帖子。",
     "POST_NEEDS_TEXT": "请输入消息来回复帖子。"
   },
+  "chatPins": {
+    "INVALID_INPUT": "无法置顶此消息",
+    "MESSAGE_UNSENT": "已撤回的消息无法置顶",
+    "NOT_ALLOWED": "只有管理员可以在群里置顶消息"
+  },
   "hiddenChat": {
     "PASSCODE_REQUIRED": "隐藏学员前请先设置锁屏码。",
     "INVALID_INPUT": "学员无效",

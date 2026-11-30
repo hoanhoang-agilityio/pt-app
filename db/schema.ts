@@ -1204,6 +1204,33 @@ export const chatGroupPhotos = sqliteTable(
   ],
 );
 
+// Pinned messages (docs/specs/pin-messages.md): one row per pinned message in
+// a coach chat, a group or a friend chat, shared by everyone in the thread.
+// thread_id is chat_conversations.id, chat_groups.id or dm_conversations.id by
+// scope; pinned_by_key is the key format of that scope ("user" / "admin:<id>"
+// for the coach chat, "user:<id>" / "admin:<id>" for groups and friend chats).
+// A message is pinned once; unsending it deletes the row. No foreign keys
+// (D10), so deleting a conversation removes these by hand.
+export const chatPins = sqliteTable(
+  "chat_pins",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    scope: text("scope", { enum: ["coach", "group", "dm"] }).notNull(),
+    threadId: integer("thread_id").notNull(),
+    messageId: integer("message_id").notNull(),
+    pinnedByKey: text("pinned_by_key").notNull(),
+    pinnedAt: integer("pinned_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (table) => [
+    uniqueIndex("chat_pins_scope_message").on(table.scope, table.messageId),
+    index("chat_pins_scope_thread").on(
+      table.scope,
+      table.threadId,
+      table.pinnedAt,
+    ),
+  ],
+);
+
 // App primary color per audience (accent-color spec). One row per scope that
 // has an override; no row = that scope uses the next one in the precedence
 // (role > all > default orange). Only the super admin writes it.

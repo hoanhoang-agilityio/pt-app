@@ -43,6 +43,11 @@
     "POST_NOT_FOUND": "You cannot reply to this post.",
     "POST_NEEDS_TEXT": "Write a message to reply to the post."
   },
+  "chatPins": {
+    "INVALID_INPUT": "This message cannot be pinned",
+    "MESSAGE_UNSENT": "An unsent message cannot be pinned",
+    "NOT_ALLOWED": "Only managers can pin messages in a group"
+  },
   "hiddenChat": {
     "PASSCODE_REQUIRED": "Set a passcode before hiding a trainee.",
     "INVALID_INPUT": "Invalid trainee",

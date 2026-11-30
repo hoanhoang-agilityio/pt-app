@@ -3,6 +3,7 @@ import enAuth from "@/messages/en/auth.json";
 import enAvatar from "@/messages/en/avatar.json";
 import enChat from "@/messages/en/chat.json";
 import enChatGroups from "@/messages/en/chatGroups.json";
+import enChatPins from "@/messages/en/chatPins.json";
 import enCommon from "@/messages/en/common.json";
 import enDashboard from "@/messages/en/dashboard.json";
 import enErrors from "@/messages/en/errors.json";
@@ -27,6 +28,7 @@ import viAuth from "@/messages/vi/auth.json";
 import viAvatar from "@/messages/vi/avatar.json";
 import viChat from "@/messages/vi/chat.json";
 import viChatGroups from "@/messages/vi/chatGroups.json";
+import viChatPins from "@/messages/vi/chatPins.json";
 import viCommon from "@/messages/vi/common.json";
 import viDashboard from "@/messages/vi/dashboard.json";
 import viErrors from "@/messages/vi/errors.json";
@@ -51,6 +53,7 @@ import zhAuth from "@/messages/zh/auth.json";
 import zhAvatar from "@/messages/zh/avatar.json";
 import zhChat from "@/messages/zh/chat.json";
 import zhChatGroups from "@/messages/zh/chatGroups.json";
+import zhChatPins from "@/messages/zh/chatPins.json";
 import zhCommon from "@/messages/zh/common.json";
 import zhDashboard from "@/messages/zh/dashboard.json";
 import zhErrors from "@/messages/zh/errors.json";
@@ -82,6 +85,7 @@ export const MESSAGES = {
     avatar: viAvatar,
     chat: viChat,
     chatGroups: viChatGroups,
+    chatPins: viChatPins,
     common: viCommon,
     dashboard: viDashboard,
     errors: viErrors,
@@ -108,6 +112,7 @@ export const MESSAGES = {
     avatar: enAvatar,
     chat: enChat,
     chatGroups: enChatGroups,
+    chatPins: enChatPins,
     common: enCommon,
     dashboard: enDashboard,
     errors: enErrors,
@@ -134,6 +139,7 @@ export const MESSAGES = {
     avatar: zhAvatar,
     chat: zhChat,
     chatGroups: zhChatGroups,
+    chatPins: zhChatPins,
     common: zhCommon,
     dashboard: zhDashboard,
     errors: zhErrors,

@@ -1,0 +1,29 @@
+{
+  "badge": "Tin nhắn đã ghim",
+  "sticker": "Sticker",
+  "photo": "Ảnh",
+  "bar": {
+    "region": "Tin nhắn đã ghim",
+    "label": "Tin ghim #{index}/{count}",
+    "openList": "Xem danh sách tin ghim"
+  },
+  "list": {
+    "title": "Tin nhắn đã ghim ({count})",
+    "pinnedBy": "Ghim bởi {name} · {time}",
+    "unpin": "Bỏ ghim"
+  },
+  "actions": {
+    "pin": "Ghim tin nhắn",
+    "unpin": "Bỏ ghim"
+  },
+  "limit": {
+    "title": "Đã ghim đủ 10 tin",
+    "description": "Bỏ ghim tin cũ nhất và ghim tin này?",
+    "confirm": "Bỏ ghim tin cũ, ghim tin này"
+  },
+  "toasts": {
+    "pinned": "Đã ghim tin nhắn",
+    "unpinned": "Đã bỏ ghim",
+    "failed": "Không ghim được. Hãy thử lại."
+  }
+}

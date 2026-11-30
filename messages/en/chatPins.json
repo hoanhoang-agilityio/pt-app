@@ -1,0 +1,29 @@
+{
+  "badge": "Pinned message",
+  "sticker": "Sticker",
+  "photo": "Photo",
+  "bar": {
+    "region": "Pinned messages",
+    "label": "Pinned #{index}/{count}",
+    "openList": "Show pinned messages"
+  },
+  "list": {
+    "title": "Pinned messages ({count})",
+    "pinnedBy": "Pinned by {name} · {time}",
+    "unpin": "Unpin"
+  },
+  "actions": {
+    "pin": "Pin message",
+    "unpin": "Unpin"
+  },
+  "limit": {
+    "title": "10 pins reached",
+    "description": "Unpin the oldest and pin this one?",
+    "confirm": "Unpin oldest and pin"
+  },
+  "toasts": {
+    "pinned": "Message pinned",
+    "unpinned": "Unpinned",
+    "failed": "Could not pin. Try again."
+  }
+}

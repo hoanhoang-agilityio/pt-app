@@ -442,6 +442,86 @@ describe("coach chat", () => {
     expect(state.events.length).toBe(eventsBefore + 1);
   });
 
+  describe("stale rows do not count toward the max", () => {
+    const staleRow = async (pinnedAt: Date) => {
+      const messageId = await coachMessage(
+        conversationId,
+        { role: "user" },
+        "stale",
+      );
+
+      await db
+        .update(chatMessages)
+        .set({ hiddenByAdminId: ptId })
+        .where(eq(chatMessages.id, messageId));
+      await db.insert(chatPins).values({
+        scope: "coach",
+        threadId: conversationId,
+        messageId,
+        pinnedByKey: "user",
+        pinnedAt,
+      });
+      return messageId;
+    };
+
+    it("9 live pins + 1 stale row: the next pin succeeds without confirm", async () => {
+      asUser(anId);
+      const ids: number[] = [];
+
+      for (let i = 0; i < MAX_PINS; i += 1) {
+        ids.push(await coachMessage(conversationId, { role: "user" }, `m${i}`));
+      }
+      await staleRow(new Date(Date.now() - 1_000_000));
+      for (const messageId of ids.slice(0, MAX_PINS - 1)) {
+        await userActions.pinMessageAction({
+          scope: "coach",
+          threadId: conversationId,
+          messageId,
+        });
+      }
+      const result = await userActions.pinMessageAction({
+        scope: "coach",
+        threadId: conversationId,
+        messageId: ids[MAX_PINS - 1],
+      });
+
+      expect(result.status).toBe("success");
+      expect(await pinsOf("coach", conversationId)).toHaveLength(MAX_PINS);
+    });
+
+    it("replaceOldest removes the oldest live pin, not a stale one", async () => {
+      asUser(anId);
+      const ids: number[] = [];
+
+      for (let i = 0; i < MAX_PINS + 1; i += 1) {
+        ids.push(await coachMessage(conversationId, { role: "user" }, `m${i}`));
+      }
+      // The stale row is older than every live pin.
+      await staleRow(new Date(Date.now() - 1_000_000));
+      for (const messageId of ids.slice(0, MAX_PINS)) {
+        await userActions.pinMessageAction({
+          scope: "coach",
+          threadId: conversationId,
+          messageId,
+        });
+      }
+      const result = await userActions.pinMessageAction({
+        scope: "coach",
+        threadId: conversationId,
+        messageId: ids[MAX_PINS],
+        replaceOldest: true,
+      });
+
+      expect(result.status).toBe("success");
+      const rows = await pinsOf("coach", conversationId);
+
+      expect(rows).toHaveLength(MAX_PINS);
+      expect(rows.some((row) => row.messageId === ids[0])).toBe(false);
+      expect(rows.some((row) => row.messageId === ids[1])).toBe(true);
+      expect(rows.some((row) => row.messageId === ids[MAX_PINS])).toBe(true);
+    });
+  });
+
   it("drops the pin when the message is unsent, and the list skips gone messages", async () => {
     asUser(anId);
     await userActions.pinMessageAction({

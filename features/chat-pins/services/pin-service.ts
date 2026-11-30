@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 
 import { db } from "@/db";
 import { chatPins } from "@/db/schema";
@@ -30,18 +30,54 @@ export interface PinContext extends PinSource {
   }) => Promise<void>;
 }
 
-type Outcome = { kind: "created" } | { kind: "exists" } | { kind: "limit" };
+type Outcome =
+  | { kind: "created" }
+  | { kind: "exists" }
+  | { kind: "limit" }
+  | { kind: "gone" };
 
 // One transaction: the count, the optional removal of the oldest pin and the
 // insert see the same rows, so two people pinning at once cannot pass the max.
-const insertPin = (
+const insertPin = async (
   context: PinContext,
   messageId: number,
   replaceOldest: boolean,
   now: Date,
-): Promise<Outcome> =>
-  db.transaction(async (tx) => {
-    const rows = await listPinRows(context.scope, context.threadId, tx);
+): Promise<Outcome> => {
+  // The messages are read on the shared connection, which a transaction
+  // holds, so liveness is read just before it; the rows are re-read inside.
+  const known = await listPinRows(context.scope, context.threadId);
+  const infos = await context.describe([
+    ...new Set([...known.map((row) => row.messageId), messageId]),
+  ]);
+  // A pin added after the snapshot has no info yet and counts as live.
+  const isLive = (id: number) => {
+    const info = infos.get(id);
+
+    return info === undefined
+      ? !known.some((row) => row.messageId === id)
+      : !info.isGone;
+  };
+
+  // The target may have been unsent since loadTarget.
+  if (!isLive(messageId) || !infos.has(messageId)) {
+    return { kind: "gone" };
+  }
+  return db.transaction(async (tx) => {
+    const allRows = await listPinRows(context.scope, context.threadId, tx);
+    // Rows whose message is unsent, hidden or missing are not shown; they
+    // must not count toward the max or be picked as "the oldest".
+    const stale = allRows.filter((row) => !isLive(row.messageId));
+
+    if (stale.length > 0) {
+      await tx.delete(chatPins).where(
+        inArray(
+          chatPins.id,
+          stale.map((row) => row.id),
+        ),
+      );
+    }
+    const rows = allRows.filter((row) => isLive(row.messageId));
 
     if (rows.some((row) => row.messageId === messageId)) {
       return { kind: "exists" } as const;
@@ -65,6 +101,7 @@ const insertPin = (
     });
     return { kind: "created" } as const;
   });
+};
 
 export const pinMessage = async (
   context: PinContext,
@@ -84,6 +121,9 @@ export const pinMessage = async (
   }
   const outcome = await insertPin(context, messageId, replaceOldest, now);
 
+  if (outcome.kind === "gone") {
+    return { status: "error", message: PIN_MESSAGES.MESSAGE_UNSENT };
+  }
   if (outcome.kind === "limit") {
     return { status: "needs-confirm", pins: await loadPinViews(context) };
   }

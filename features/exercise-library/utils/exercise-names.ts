@@ -77,3 +77,32 @@ export const customNameKeys = (record: CustomNameRecord) =>
 // never edited by hand, so it may be shown in the current language instead.
 export const isUntouchedName = (storedName: string, nameKeys: string[]) =>
   nameKeys.includes(toNameKey(storedName));
+
+export type BuiltinSteps = Record<Locale, string[]>;
+
+// The step-by-step instructions per language. Steps whose English text is
+// empty are dropped from all three languages at the same index. vi/zh fall
+// back to the English steps when missing, when the count differs from English
+// or when a translated step is empty where English has text (defensive: a
+// partial translation would misalign the steps).
+export const buildBuiltinSteps = (
+  en: string[],
+  translation: { vi?: string[]; zh?: string[] } | undefined,
+): BuiltinSteps => {
+  const keep = en.map((step) => step.trim() !== "");
+  const filter = (steps: string[]) => steps.filter((_, i) => keep[i]);
+  const pick = (steps: string[] | undefined) =>
+    Array.isArray(steps) &&
+    steps.length === en.length &&
+    steps.every(
+      (step, i) => typeof step === "string" && (!keep[i] || step.trim()),
+    )
+      ? filter(steps)
+      : filter(en);
+
+  return {
+    en: filter(en),
+    vi: pick(translation?.vi),
+    zh: pick(translation?.zh),
+  };
+};

@@ -14,6 +14,22 @@ const state = vi.hoisted(() => ({
 }));
 
 vi.mock("server-only", () => ({}));
+// A vi/zh translation for one built-in, so the test does not depend on the
+// generated catalog-instructions.json being complete.
+vi.mock(
+  "@/features/exercise-library/constants/catalog-instructions.json",
+  async () => {
+    const { default: catalog } =
+      await import("@/features/exercise-library/constants/catalog.json");
+    const squat = (
+      catalog as unknown as { id: string; instructions: string[] }[]
+    ).find((entry) => entry.id === "Barbell_Squat");
+    const steps = (lang: string) =>
+      (squat?.instructions ?? []).map((_, i) => `${lang} bước ${i + 1}`);
+
+    return { default: { Barbell_Squat: { vi: steps("vi"), zh: steps("zh") } } };
+  },
+);
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("next-intl/server", () => ({
   getLocale: vi.fn(async () => state.locale),
@@ -479,6 +495,24 @@ describe("names follow the app language", () => {
     expect(await getExercise("b:Barbell_Squat")).toMatchObject({
       exercise: { name: "Barbell Squat" },
     });
+  });
+
+  it("shows built-in steps in the current language, English by default", async () => {
+    const english =
+      CATALOG.find((entry) => entry.id === "Barbell_Squat")?.instructions ?? [];
+    const stepsOf = async () => {
+      const result = await getExercise("b:Barbell_Squat");
+
+      return result.status === "success" ? result.exercise.instructions : [];
+    };
+
+    expect(english.length).toBeGreaterThan(0);
+    state.locale = "vi";
+    expect(await stepsOf()).toEqual(english.map((_, i) => `vi bước ${i + 1}`));
+    state.locale = "zh";
+    expect(await stepsOf()).toEqual(english.map((_, i) => `zh bước ${i + 1}`));
+    state.locale = "en";
+    expect(await stepsOf()).toEqual(english);
   });
 
   it("saves the one name field for the current language", async () => {

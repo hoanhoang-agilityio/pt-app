@@ -175,7 +175,7 @@ export const getExerciseDetail = async (
     return entry
       ? {
           ...toCatalogRow(entry, locale),
-          instructions: entry.instructions,
+          instructions: entry.steps[locale],
           category: entry.category,
           level: entry.level,
           customId: null,

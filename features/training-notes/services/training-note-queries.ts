@@ -20,13 +20,19 @@ import {
   adminTrainingNotes,
   adminTrainingNoteSets,
 } from "@/db/schema";
-import { findExerciseMuscles } from "@/features/exercise-library/services/exercise-queries";
+import {
+  findExerciseLinks,
+  findExerciseRefsByName,
+} from "@/features/exercise-library/services/exercise-queries";
+import type { ExerciseLink } from "@/features/exercise-library/types/exercise";
 import type {
   TrainingNote,
   TrainingNoteRange,
 } from "@/features/training-notes/types/training-note";
+import { displayExerciseName } from "@/features/training-notes/utils/note-exercise-name";
 import { getRangeBounds } from "@/features/training-notes/utils/note-filters";
 import { toItemSets } from "@/features/training-notes/utils/note-sets";
+import { DEFAULT_LOCALE, type Locale } from "@/utils/locale";
 import { getTodayDate } from "@/utils/week";
 
 // Enough for years of sessions; the list is a log, not an archive browser.
@@ -41,15 +47,25 @@ interface ListOptions {
   range?: TrainingNoteRange;
   // "YYYY-MM-DD"; defaults to today in the app time zone.
   today?: string;
+  // The app language: exercise names are shown in it.
+  // Defaults to Vietnamese.
+  locale?: Locale;
 }
+
+const toMuscles = (link: ExerciseLink | null | undefined) =>
+  link ? { primary: link.primary, secondary: link.secondary } : null;
 
 // The notes of ONE admin, newest day first, with their exercises in order.
 // The admin id is always part of the query: notes are private.
 export const listTrainingNotes = async (
   adminId: number,
-  { q = "", range = "all", today }: ListOptions = {},
+  { q = "", range = "all", today, locale = DEFAULT_LOCALE }: ListOptions = {},
 ): Promise<TrainingNote[]> => {
   const search = q.trim();
+  // Items whose exercise has a name in ANY language matching the search, so
+  // "squat" finds a note saved as "Gánh tạ đòn".
+  const matchingRefs =
+    search === "" ? [] : await findExerciseRefsByName(adminId, search);
   const pattern = toLikePattern(search);
   const bounds = getRangeBounds(range, today ?? getTodayDate(TIME_ZONE));
   const notes = await db
@@ -80,6 +96,12 @@ export const listTrainingNotes = async (
                       eq(adminTrainingNoteItems.noteId, adminTrainingNotes.id),
                       or(
                         sql`${adminTrainingNoteItems.exerciseName} LIKE ${pattern} ESCAPE '\\'`,
+                        matchingRefs.length > 0
+                          ? inArray(
+                              adminTrainingNoteItems.exerciseRef,
+                              matchingRefs,
+                            )
+                          : undefined,
                         sql`${adminTrainingNoteItems.note} LIKE ${pattern} ESCAPE '\\'`,
                       ),
                     ),
@@ -146,9 +168,10 @@ export const listTrainingNotes = async (
           );
   const setsByItem = Map.groupBy(setRows, (row) => row.itemId);
   // Refs to a deleted exercise are not found here, so they read as no link.
-  const muscles = await findExerciseMuscles(
+  const links = await findExerciseLinks(
     adminId,
     items.map((item) => item.exerciseRef),
+    locale,
   );
 
   return notes.map((note) => ({
@@ -158,12 +181,17 @@ export const listTrainingNotes = async (
       .map((item) => ({
         id: item.id,
         position: item.position,
-        exerciseName: item.exerciseName,
+        exerciseName: displayExerciseName(
+          item.exerciseName,
+          item.exerciseRef ? links.get(item.exerciseRef) : null,
+        ),
         exerciseRef:
-          item.exerciseRef && muscles.has(item.exerciseRef)
+          item.exerciseRef && links.has(item.exerciseRef)
             ? item.exerciseRef
             : null,
-        muscles: (item.exerciseRef && muscles.get(item.exerciseRef)) || null,
+        muscles: toMuscles(
+          item.exerciseRef ? links.get(item.exerciseRef) : null,
+        ),
         note: item.note,
         sets: toItemSets(item, setsByItem.get(item.id) ?? []),
       })),
@@ -173,11 +201,16 @@ export const listTrainingNotes = async (
 const SUGGESTION_LIMIT = 100;
 
 // Exercise names this admin has used before, for the exercise field's
-// suggestions (most recent first).
-export const listExerciseNames = async (adminId: number): Promise<string[]> => {
+// suggestions (most recent first). A name that is still its exercise's own is
+// shown in the app language, so the same exercise appears once.
+export const listExerciseNames = async (
+  adminId: number,
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<string[]> => {
   const rows = await db
     .selectDistinct({
       name: adminTrainingNoteItems.exerciseName,
+      ref: adminTrainingNoteItems.exerciseRef,
       date: adminTrainingNotes.date,
     })
     .from(adminTrainingNoteItems)
@@ -187,7 +220,18 @@ export const listExerciseNames = async (adminId: number): Promise<string[]> => {
     )
     .where(eq(adminTrainingNotes.adminId, adminId))
     .orderBy(desc(adminTrainingNotes.date))
-    .limit(SUGGESTION_LIMIT * 5);
+    .limit(SUGGESTION_LIMIT * 10);
+  const links = await findExerciseLinks(
+    adminId,
+    rows.map((row) => row.ref),
+    locale,
+  );
 
-  return [...new Set(rows.map((row) => row.name))].slice(0, SUGGESTION_LIMIT);
+  return [
+    ...new Set(
+      rows.map((row) =>
+        displayExerciseName(row.name, row.ref ? links.get(row.ref) : null),
+      ),
+    ),
+  ].slice(0, SUGGESTION_LIMIT);
 };

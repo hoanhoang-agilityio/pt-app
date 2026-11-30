@@ -33,8 +33,8 @@ const AdminNotesPage = async ({ searchParams }: PageProps<"/admin/notes">) => {
   const today = getTodayDate(TIME_ZONE);
 
   const [notes, usedNames] = await Promise.all([
-    listTrainingNotes(admin.id, { q: query, range, today }),
-    listExerciseNames(admin.id),
+    listTrainingNotes(admin.id, { q: query, range, today, locale }),
+    listExerciseNames(admin.id, locale),
   ]);
 
   return (

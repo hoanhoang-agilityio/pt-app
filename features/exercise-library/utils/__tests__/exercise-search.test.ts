@@ -13,6 +13,7 @@ const make = (
 ): Searchable => ({
   name,
   nameKey: toNameKey(name),
+  nameKeys: [toNameKey(name)],
   isCustom: false,
   primary: [],
   secondary: [],
@@ -223,6 +224,44 @@ describe("rankExercises", () => {
       "Bench Press",
     ]);
     expect(rankExercises(items, { q: "bench", limit: 0 })).toEqual([]);
+  });
+
+  describe("names in several languages", () => {
+    const squat = make("Gánh tạ đòn", {
+      nameKeys: [toNameKey("Gánh tạ đòn"), "barbell squat", "杠铃深蹲"],
+    });
+    const other = make("Hít đất", {
+      nameKeys: [toNameKey("Hít đất"), "push-up", "俯卧撑"],
+    });
+    const list = [other, squat];
+
+    it("finds an exercise by a name in another language and shows the displayed one", () => {
+      expect(names(rankExercises(list, { q: "ganh ta", limit: 30 }))).toEqual([
+        "Gánh tạ đòn",
+      ]);
+      expect(names(rankExercises(list, { q: "squat", limit: 30 }))).toEqual([
+        "Gánh tạ đòn",
+      ]);
+      expect(names(rankExercises(list, { q: "深蹲", limit: 30 }))).toEqual([
+        "Gánh tạ đòn",
+      ]);
+    });
+
+    it("does not match words split across two languages' names", () => {
+      expect(rankExercises(list, { q: "ganh squat", limit: 30 })).toEqual([]);
+      expect(rankExercises(list, { q: "barbell 深蹲", limit: 30 })).toEqual([]);
+    });
+
+    it("ranks the prefix and sorts by the displayed name only", () => {
+      const a = make("Zeta", { nameKeys: ["zeta", "alpha"] });
+      const b = make("Alpha move", { nameKeys: ["alpha move"] });
+
+      // "alpha" starts b's displayed name; a only matches via another language.
+      expect(names(rankExercises([a, b], { q: "alpha", limit: 30 }))).toEqual([
+        "Alpha move",
+        "Zeta",
+      ]);
+    });
   });
 
   it("finds nothing for an unknown name", () => {

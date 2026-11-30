@@ -14,11 +14,16 @@ import {
 } from "@/features/exercise-library/services/exercise-catalog";
 import type {
   ExerciseDetail,
-  ExerciseMuscles,
+  ExerciseLink,
   ExerciseRow,
   ExerciseSource,
 } from "@/features/exercise-library/types/exercise";
 import { matchEquipmentKey } from "@/features/exercise-library/utils/equipment-key";
+import {
+  customNameKeys,
+  localizeBuiltinName,
+  localizeCustomName,
+} from "@/features/exercise-library/utils/exercise-names";
 import { exercisePhotoUrl } from "@/features/exercise-library/utils/exercise-photo";
 import {
   formatExerciseRef,
@@ -29,12 +34,16 @@ import {
   parseMuscleColumn,
   splitMuscles,
 } from "@/features/exercise-library/utils/muscles";
+import type { Locale } from "@/utils/locale";
 import { toNameKey } from "@/utils/name";
 
 // Lists never carry the photo bytes.
 const customColumns = {
   id: exerciseLibrary.id,
   name: exerciseLibrary.name,
+  nameVi: exerciseLibrary.nameVi,
+  nameEn: exerciseLibrary.nameEn,
+  nameZh: exerciseLibrary.nameZh,
   primaryMuscles: exerciseLibrary.primaryMuscles,
   secondaryMuscles: exerciseLibrary.secondaryMuscles,
   equipment: exerciseLibrary.equipment,
@@ -46,6 +55,9 @@ const customColumns = {
 type CustomRecord = {
   id: number;
   name: string;
+  nameVi: string | null;
+  nameEn: string | null;
+  nameZh: string | null;
   primaryMuscles: string;
   secondaryMuscles: string;
   equipment: string | null;
@@ -54,9 +66,12 @@ type CustomRecord = {
   updatedAt: Date;
 };
 
-export const toCustomRow = (record: CustomRecord): ExerciseRow => ({
+export const toCustomRow = (
+  record: CustomRecord,
+  locale: Locale,
+): ExerciseRow => ({
   ref: formatExerciseRef("custom", record.id),
-  name: record.name,
+  name: localizeCustomName(record, locale),
   ...splitMuscles(
     parseMuscleColumn(record.primaryMuscles),
     parseMuscleColumn(record.secondaryMuscles),
@@ -70,9 +85,9 @@ export const toCustomRow = (record: CustomRecord): ExerciseRow => ({
   isCustom: true,
 });
 
-const toCatalogRow = (entry: CatalogExercise): ExerciseRow => ({
+const toCatalogRow = (entry: CatalogExercise, locale: Locale): ExerciseRow => ({
   ref: formatExerciseRef("builtin", entry.id),
-  name: entry.name,
+  name: localizeBuiltinName(entry.names, locale),
   primary: entry.primary,
   secondary: entry.secondary,
   equipment: entry.equipment,
@@ -92,33 +107,45 @@ interface SearchParams {
   filters?: ExerciseFilters;
   source: ExerciseSource;
   limit: number;
+  // The app language: names are shown in it, never mixed.
+  locale: Locale;
 }
 
 // Built-ins plus the admin's own exercises, ranked by `rankExercises`.
 export const searchExerciseRows = async (
   adminId: number,
-  { q, filters, source, limit }: SearchParams,
+  { q, filters, source, limit, locale }: SearchParams,
 ): Promise<ExerciseRow[]> => {
   const custom =
     source === "builtin"
       ? []
-      : (await listCustom(adminId)).map((record) => ({
-          row: toCustomRow(record),
-          nameKey: toNameKey(record.name),
-          equipmentKey: matchEquipmentKey(record.equipment),
-          levelKey: null,
-          categoryKey: null,
-        }));
+      : (await listCustom(adminId)).map((record) => {
+          const row = toCustomRow(record, locale);
+
+          return {
+            row,
+            nameKey: toNameKey(row.name),
+            nameKeys: customNameKeys(record),
+            equipmentKey: matchEquipmentKey(record.equipment),
+            levelKey: null,
+            categoryKey: null,
+          };
+        });
   const builtin =
     source === "mine"
       ? []
-      : CATALOG.map((entry) => ({
-          row: toCatalogRow(entry),
-          nameKey: entry.nameKey,
-          equipmentKey: entry.equipment ? toLabelKey(entry.equipment) : null,
-          levelKey: toLabelKey(entry.level),
-          categoryKey: toLabelKey(entry.category),
-        }));
+      : CATALOG.map((entry) => {
+          const row = toCatalogRow(entry, locale);
+
+          return {
+            row,
+            nameKey: toNameKey(row.name),
+            nameKeys: entry.nameKeys,
+            equipmentKey: entry.equipment ? toLabelKey(entry.equipment) : null,
+            levelKey: toLabelKey(entry.level),
+            categoryKey: toLabelKey(entry.category),
+          };
+        });
 
   return rankExercises(
     [...custom, ...builtin].map(({ row, ...keys }) => ({
@@ -135,6 +162,7 @@ export const searchExerciseRows = async (
 export const getExerciseDetail = async (
   adminId: number,
   ref: string,
+  locale: Locale,
 ): Promise<ExerciseDetail | null> => {
   const parsed = parseExerciseRef(ref);
 
@@ -146,7 +174,7 @@ export const getExerciseDetail = async (
 
     return entry
       ? {
-          ...toCatalogRow(entry),
+          ...toCatalogRow(entry, locale),
           instructions: entry.instructions,
           category: entry.category,
           level: entry.level,
@@ -166,7 +194,7 @@ export const getExerciseDetail = async (
 
   return record
     ? {
-        ...toCustomRow(record),
+        ...toCustomRow(record, locale),
         instructions: (record.instructions ?? "")
           .split("\n")
           .map((line) => line.trim())
@@ -178,14 +206,16 @@ export const getExerciseDetail = async (
     : null;
 };
 
-// The muscles of the refs that still exist for this admin, keyed by ref. Refs
-// that are malformed, unknown, deleted or owned by someone else are absent, so
-// callers treat them as "no link".
-export const findExerciseMuscles = async (
+// The refs that still exist for this admin, keyed by ref: muscles, the name in
+// the locale and the search keys of every name. Refs that are malformed,
+// unknown, deleted or owned by someone else are absent, so callers treat them
+// as "no link".
+export const findExerciseLinks = async (
   adminId: number,
   refs: (string | null)[],
-): Promise<Map<string, ExerciseMuscles>> => {
-  const found = new Map<string, ExerciseMuscles>();
+  locale: Locale,
+): Promise<Map<string, ExerciseLink>> => {
+  const found = new Map<string, ExerciseLink>();
   const customIds = new Set<number>();
 
   for (const ref of new Set(refs)) {
@@ -198,6 +228,8 @@ export const findExerciseMuscles = async (
         found.set(formatExerciseRef("builtin", entry.id), {
           primary: entry.primary,
           secondary: entry.secondary,
+          name: localizeBuiltinName(entry.names, locale),
+          nameKeys: entry.nameKeys,
         });
       }
     } else if (parsed) {
@@ -208,6 +240,10 @@ export const findExerciseMuscles = async (
     const records = await db
       .select({
         id: exerciseLibrary.id,
+        name: exerciseLibrary.name,
+        nameVi: exerciseLibrary.nameVi,
+        nameEn: exerciseLibrary.nameEn,
+        nameZh: exerciseLibrary.nameZh,
         primaryMuscles: exerciseLibrary.primaryMuscles,
         secondaryMuscles: exerciseLibrary.secondaryMuscles,
       })
@@ -220,16 +256,55 @@ export const findExerciseMuscles = async (
       );
 
     for (const record of records) {
-      found.set(
-        formatExerciseRef("custom", record.id),
-        splitMuscles(
+      found.set(formatExerciseRef("custom", record.id), {
+        ...splitMuscles(
           parseMuscleColumn(record.primaryMuscles),
           parseMuscleColumn(record.secondaryMuscles),
         ),
-      );
+        name: localizeCustomName(record, locale),
+        nameKeys: customNameKeys(record),
+      });
     }
   }
   return found;
+};
+
+// Refs of the exercises (built-in, and this admin's own) that have a name in
+// ANY language containing the text, accent-insensitive. Lets the notes search
+// find a note saved as "Gánh tạ đòn" by "squat".
+export const findExerciseRefsByName = async (
+  adminId: number,
+  query: string,
+): Promise<string[]> => {
+  const key = toNameKey(query);
+
+  if (key === "") {
+    return [];
+  }
+  const words = key.split(" ").filter(Boolean);
+  // Same rule as rankExercises: one name holds every word.
+  const matches = (nameKeys: string[]) =>
+    nameKeys.some((nameKey) => words.every((word) => nameKey.includes(word)));
+  const refs = CATALOG.filter((entry) => matches(entry.nameKeys)).map((entry) =>
+    formatExerciseRef("builtin", entry.id),
+  );
+  const records = await db
+    .select({
+      id: exerciseLibrary.id,
+      name: exerciseLibrary.name,
+      nameVi: exerciseLibrary.nameVi,
+      nameEn: exerciseLibrary.nameEn,
+      nameZh: exerciseLibrary.nameZh,
+    })
+    .from(exerciseLibrary)
+    .where(eq(exerciseLibrary.adminId, adminId));
+
+  for (const record of records) {
+    if (matches(customNameKeys(record))) {
+      refs.push(formatExerciseRef("custom", record.id));
+    }
+  }
+  return refs;
 };
 
 // The photo bytes of one custom exercise of this admin.

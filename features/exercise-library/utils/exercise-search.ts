@@ -7,8 +7,11 @@ import { toNameKey } from "@/utils/name";
 
 export interface Searchable {
   name: string;
-  // toNameKey(name), computed once by the caller.
+  // toNameKey(name) of the DISPLAYED (current-language) name, computed once by
+  // the caller. Used for the prefix rank and the A-Z sort.
   nameKey: string;
+  // toNameKey of the name in every language (the displayed one included).
+  nameKeys: string[];
   isCustom: boolean;
   primary: MuscleKey[];
   secondary: MuscleKey[];
@@ -32,7 +35,8 @@ const matchesKeys = (selected: readonly string[], value: string | null) =>
   selected.length === 0 || (value !== null && selected.includes(value));
 
 // Case- and accent-insensitive: "ga ap" finds "Gà áp"; every word of the query
-// must appear in the name, in any order. Order: the admin's own exercises
+// must appear in ONE name (any language), in any order; words spread over two
+// different languages' names do not match. Order: the admin's own exercises
 // first, then names that start with the query before names that only contain
 // it, then (with a muscle filter) primary before secondary, then A-Z. Filters:
 // any selected value within a group (OR), every group with a selection (AND).
@@ -59,7 +63,11 @@ export const rankExercises = <T extends Searchable>(
     ) {
       continue;
     }
-    if (!words.every((word) => item.nameKey.includes(word))) {
+    if (
+      !item.nameKeys.some((nameKey) =>
+        words.every((word) => nameKey.includes(word)),
+      )
+    ) {
       continue;
     }
     scored.push({

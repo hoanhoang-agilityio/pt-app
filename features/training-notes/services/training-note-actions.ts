@@ -2,6 +2,7 @@
 
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { getLocale } from "next-intl/server";
 import { z } from "zod";
 
 import { ROUTES } from "@/constants/routes";
@@ -11,7 +12,7 @@ import {
   adminTrainingNotes,
   adminTrainingNoteSets,
 } from "@/db/schema";
-import { findExerciseMuscles } from "@/features/exercise-library/services/exercise-queries";
+import { findExerciseLinks } from "@/features/exercise-library/services/exercise-queries";
 import { SEARCH_QUERY_MAX } from "@/features/training-notes/constants/limits";
 import { TRAINING_NOTE_MESSAGES } from "@/features/training-notes/constants/messages";
 import { listTrainingNotes } from "@/features/training-notes/services/training-note-queries";
@@ -23,6 +24,7 @@ import {
 import { withResultErrorHandling } from "@/services/action-errors";
 import { requireAdmin } from "@/services/auth-guard";
 import type { ActionErrorResult } from "@/types/error";
+import { parseLocale } from "@/utils/locale";
 
 const noteIdSchema = z.number().int().positive();
 
@@ -76,9 +78,10 @@ export const saveTrainingNoteAction = withResultErrorHandling(
     const { id, date, title, note, items } = parsed.data;
     // Only refs that exist for this admin are stored: a deleted or foreign
     // custom exercise, or an unknown built-in, saves as free text.
-    const liveRefs = await findExerciseMuscles(
+    const liveRefs = await findExerciseLinks(
       admin.id,
       items.map((item) => item.exerciseRef),
+      parseLocale(await getLocale()),
     );
 
     const savedId = await db.transaction(async (tx) => {
@@ -223,6 +226,7 @@ export const listCopySourceNotesAction = withResultErrorHandling(
     const notes = await listTrainingNotes(admin.id, {
       q: parsed.data.q,
       range: "all",
+      locale: parseLocale(await getLocale()),
     });
 
     return { status: "success", notes };

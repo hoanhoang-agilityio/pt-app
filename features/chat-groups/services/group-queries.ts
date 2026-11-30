@@ -33,6 +33,7 @@ import { GROUP_PAGE_SIZE } from "@/features/chat-groups/constants/limits";
 import type { GroupRow } from "@/features/chat-groups/services/group-access";
 import { loadShownNames } from "@/features/chat-groups/services/group-names";
 import { loadPhotosOfGroupMessages } from "@/features/chat-groups/services/group-photos";
+import { loadGroupPins } from "@/features/chat-groups/services/group-pins";
 import type {
   GroupActor,
   GroupLastMessage,
@@ -48,6 +49,7 @@ import {
   parseSystemEvent,
   systemEventKeys,
 } from "@/features/chat-groups/utils/system-event";
+import type { PinView } from "@/features/chat-pins/types";
 
 const messages = chatGroupMessages;
 
@@ -399,6 +401,8 @@ export interface GroupThreadPayload {
   hasMore: boolean;
   changes: GroupMessageView[];
   lastChangeAt: number;
+  // Pinned messages, newest first, named for this reader.
+  pins: PinView[];
   group: {
     id: number;
     name: string;
@@ -420,16 +424,18 @@ export const loadGroupThread = async (
   changedSince: number | undefined,
 ): Promise<GroupThreadPayload> => {
   const lastChangeAt = group.lastChangeAt?.getTime() ?? 0;
-  const [page, changed] = await Promise.all([
+  const [page, changed, pins] = await Promise.all([
     listGroupMessages(group.id, actor, query),
     changedSince === undefined
       ? { changes: [] as GroupMessageView[], lastChangeAt }
       : listGroupChanges(group.id, actor, changedSince, lastChangeAt),
+    loadGroupPins(group.id, actor.key),
   ]);
 
   return {
     ...page,
     ...changed,
+    pins,
     group: {
       id: group.id,
       name: group.name,

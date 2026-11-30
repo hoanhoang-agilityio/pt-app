@@ -52,9 +52,13 @@ import {
   groupRoutes,
 } from "@/features/chat-groups/utils/group-adapter-urls";
 import { groupViewer } from "@/features/chat-groups/utils/group-thread-map";
+import { PinnedSection } from "@/features/chat-pins/components/PinnedSection";
+import { usePinnedMessages } from "@/features/chat-pins/hooks/use-pinned-messages";
+import type { PinDraft } from "@/features/chat-pins/types";
 import { useLoadOlderOnScroll } from "@/hooks/use-load-older-on-scroll";
 import { useScrollAway } from "@/hooks/use-scroll-away";
 import { useScrollToMessage } from "@/hooks/use-scroll-to-message";
+import { getFormatTranslator } from "@/i18n/format-translator";
 import { useLocalizeMessage } from "@/i18n/use-localize-message";
 import { scrollBehaviorFor } from "@/utils/scroll-rules";
 
@@ -76,6 +80,8 @@ export interface GroupThreadProps {
   canManage: boolean;
   // Super admin: sees the PT-change alert and its buttons.
   canResolveAlert: boolean;
+  // Staff (super admins and PTs) pin and unpin; trainees only read the pins.
+  canPin: boolean;
   // Super admin: the unsent line shows the original on click.
   canRevealUnsent?: boolean;
   // False when only the server knows this person may not write.
@@ -176,6 +182,7 @@ export const GroupThread = ({
   isManager,
   canManage,
   canResolveAlert,
+  canPin,
   canRevealUnsent = false,
   canWriteBase,
   lockReason = null,
@@ -211,6 +218,18 @@ export const GroupThread = ({
   });
   const chat = useChatMessages({ adapter, initial, isViewing: isVisible });
   const { messages, hasMore, chatEnabled, sync } = chat;
+  // A dissolved group or a locked chat keeps pins readable but not
+  // changeable. Managers-only mode does not matter: the server lets staff
+  // pin there (ignoreManagersOnly), so the gate leaves it out.
+  const pinned = usePinnedMessages({
+    scope: "group",
+    threadId: groupId,
+    role,
+    canPin: canPin && !groupState.dissolved && canWriteBase,
+    serverPins: chat.pins,
+    viewerKey,
+    viewerName,
+  });
 
   // Reading the group closes its notification (one per group).
   useClearNotifications(groupNotificationTags(groupId), messages.at(-1)?.id);
@@ -441,8 +460,34 @@ export const GroupThread = ({
     }
     setEditing((current) => (current?.id === id ? null : current));
     setReplyId((current) => (current === id ? null : current));
+    pinned.forget(id);
     void chat.unsend(id);
   };
+
+  const handlePinToggle = (message: ThreadMessage) => {
+    setIsSheetOpen(false);
+    if (message.id === null) {
+      return;
+    }
+    const draft: PinDraft = {
+      messageId: message.id,
+      senderKey: message.senderKey ?? "",
+      senderName: message.senderName ?? null,
+      kind: message.sticker
+        ? "sticker"
+        : photosOf(message).length > 0
+          ? "photo"
+          : "text",
+      text: message.body,
+    };
+
+    void pinned.toggle(draft);
+  };
+
+  const pinLabelOf = (key: string, name: string | null) =>
+    key === viewerKey
+      ? getFormatTranslator(locale)("thread.you")
+      : (name ?? t("thread.deletedMember"));
 
   const handleHide = async (message: ThreadMessage, hidden: boolean) => {
     setIsSheetOpen(false);
@@ -535,6 +580,11 @@ export const GroupThread = ({
         infoHref={infoHref}
         settingsLabel={t("thread.infoLabel")}
       />
+      <PinnedSection
+        pinned={pinned}
+        labelOf={pinLabelOf}
+        onJump={(id) => void scrollToMessage(id)}
+      />
       <div className="relative min-h-0 flex-1">
         <div
           ref={scroller}
@@ -582,6 +632,10 @@ export const GroupThread = ({
                         item.message.id !== null &&
                         item.message.id === highlightId
                       }
+                      isPinned={
+                        item.message.id !== null &&
+                        pinned.pinnedIds.has(item.message.id)
+                      }
                       onOpenActions={openActions}
                       onReply={chatEnabled ? handleReply : undefined}
                       onToggleHeart={toggleHeart}
@@ -602,6 +656,7 @@ export const GroupThread = ({
                       eventNames={item.message.eventNames ?? {}}
                       canResolveAlert={canResolveAlert}
                       onChanged={() => void sync()}
+                      onJumpToMessage={(id) => void scrollToMessage(id)}
                     />
                   );
                 }
@@ -736,6 +791,14 @@ export const GroupThread = ({
             );
           }}
           onUnsend={() => void handleUnsend(sheetMessage)}
+          pin={
+            pinned.canPin && sheetMessage.id !== null
+              ? {
+                  isPinned: pinned.pinnedIds.has(sheetMessage.id),
+                  onToggle: () => handlePinToggle(sheetMessage),
+                }
+              : undefined
+          }
           onReport={
             canReportGroupMessage(sheetMessage, adapter.viewer, canResolveAlert)
               ? () => openSheet("report", sheetMessage)

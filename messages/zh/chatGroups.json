@@ -49,6 +49,7 @@
     "avatar_changed": "{actor} 更换了群头像",
     "managers_only_on": "{actor} 开启了仅管理员可发言",
     "managers_only_off": "{actor} 允许所有人发言",
+    "pin": "{actor} 置顶了一条消息",
     "pt_changed_open": "{member} 的教练已从 {from} 改为 {to}。",
     "pt_changed_keep": "{member} 的教练已从 {from} 改为 {to}。{by} 选择保留。",
     "pt_changed_remove": "{member} 的教练已从 {from} 改为 {to}。{by} 已将其移出群组。",

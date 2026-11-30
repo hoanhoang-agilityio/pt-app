@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
+import { loadCoachPins } from "@/features/chat/services/chat-pins";
 import { loadChatProfile } from "@/features/chat/services/chat-profile";
 import {
   findConversationById,
@@ -55,7 +56,7 @@ export const GET = async (
     return json({ error: "not_found" }, 404);
   }
   const viewer = actorOfAdmin({ id: admin.id, role: toAdminRole(admin.role) });
-  const [{ messages, hasMore }, changed, peerReadUpTo, profile] =
+  const [{ messages, hasMore }, changed, peerReadUpTo, profile, pins] =
     await Promise.all([
       listMessages(conversation.id, query.data, viewer),
       loadChanges(
@@ -66,6 +67,7 @@ export const GET = async (
       ),
       getPeerReadCursor(conversation.id, "admin"),
       loadChatProfile(conversation.id),
+      loadCoachPins(conversation),
     ]);
 
   return json({
@@ -73,6 +75,7 @@ export const GET = async (
     hasMore,
     ...changed,
     profile,
+    pins,
     peerReadUpTo,
     chatEnabled: trainee.chatEnabled === true,
     userId: trainee.id,

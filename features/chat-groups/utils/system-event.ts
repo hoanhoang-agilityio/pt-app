@@ -37,6 +37,8 @@ export const systemEventSchema = z.discriminatedUnion("type", [
     actorKey,
     enabled: z.boolean(),
   }),
+  // Someone with the right pinned a message; the line jumps to it.
+  z.object({ type: z.literal("pin"), actorKey, messageId: id }),
   z.object({
     type: z.literal("pt_changed"),
     userId: id,
@@ -87,6 +89,7 @@ export const systemEventKeys = (event: SystemEvent): string[] => {
     case "renamed":
     case "avatar_changed":
     case "managers_only":
+    case "pin":
       return [event.actorKey];
     case "pt_changed":
       return [
@@ -153,6 +156,11 @@ export const toSystemLine = (
         key: event.enabled
           ? "systemLine.managers_only_on"
           : "systemLine.managers_only_off",
+        params: { actor: nameOf(event.actorKey) },
+      };
+    case "pin":
+      return {
+        key: "systemLine.pin",
         params: { actor: nameOf(event.actorKey) },
       };
     case "pt_changed":

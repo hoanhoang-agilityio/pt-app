@@ -22,7 +22,12 @@ import { useMessagePhotos } from "@/features/chat/hooks/use-message-photos";
 import { quoteText } from "@/features/chat/utils/chat-thread-rules";
 import { dmNotificationTags } from "@/features/chat/utils/clear-notifications";
 import { MAX_MESSAGE_PHOTOS } from "@/features/chat/utils/photo-rules";
-import { DmBubbleList } from "@/features/social/components/DmBubbleList";
+import { PinnedSection } from "@/features/chat-pins/components/PinnedSection";
+import { usePinnedMessages } from "@/features/chat-pins/hooks/use-pinned-messages";
+import {
+  DmBubbleList,
+  type DmListHandle,
+} from "@/features/social/components/DmBubbleList";
 import { DmPostQuote } from "@/features/social/components/DmPostQuote";
 import { DM_BODY_MAX_LENGTH } from "@/features/social/constants/dm";
 import { useDmThread } from "@/features/social/hooks/use-dm-thread";
@@ -63,6 +68,17 @@ export const DmThread = ({
   const pathname = usePathname();
   const localize = useLocalizeMessage();
   const thread = useDmThread({ conversationId, meId, initial });
+  const listHandle = useRef<DmListHandle>(null);
+  // Pinning is not sending: a member can pin in a read-only (old) chat too.
+  const pinned = usePinnedMessages({
+    scope: "dm",
+    threadId: conversationId,
+    role: "user",
+    canPin: true,
+    serverPins: thread.pins,
+    viewerKey: `user:${meId}`,
+    viewerName: null,
+  });
   const [text, setText] = useState("");
   // Up to 10 photos: each is resized and uploaded as soon as it is picked.
   const photos = useMessagePhotos((blob) =>
@@ -127,6 +143,21 @@ export const DmThread = ({
       clearQuote();
     }
     setReplyId(item.id);
+  };
+
+  const handleTogglePin = (item: DmThreadItem) => {
+    void pinned.toggle({
+      messageId: item.id,
+      senderKey: `user:${item.senderId}`,
+      senderName: item.senderId === meId ? null : other.name,
+      kind: item.photo ? "photo" : "text",
+      text: item.body ?? "",
+    });
+  };
+
+  const handleUnsend = (messageId: number) => {
+    pinned.forget(messageId);
+    void thread.unsend(messageId);
   };
 
   const handleSend = () => {
@@ -197,6 +228,18 @@ export const DmThread = ({
           </Link>
         </div>
       </header>
+      <PinnedSection
+        pinned={pinned}
+        labelOf={(key, name) =>
+          key === `user:${meId}`
+            ? getFormatTranslator(locale)("thread.you")
+            : (name ?? other.name)
+        }
+        avatarOf={(key) =>
+          key === `user:${other.id}` ? other.avatarUrl : null
+        }
+        onJump={(id) => listHandle.current?.jumpTo(id)}
+      />
       <div className="relative min-h-0 flex-1">
         <main
           ref={mainRef}
@@ -225,7 +268,10 @@ export const DmThread = ({
                 items={thread.items}
                 meId={meId}
                 seenId={lastSeenOwnId(thread.items, meId, thread.otherReadUpTo)}
-                onUnsend={(id) => void thread.unsend(id)}
+                onUnsend={handleUnsend}
+                pinnedIds={pinned.pinnedIds}
+                onTogglePin={handleTogglePin}
+                jumpRef={listHandle}
                 onRetry={thread.retry}
                 otherName={other.name}
                 onReply={isReadOnly ? undefined : handleReply}

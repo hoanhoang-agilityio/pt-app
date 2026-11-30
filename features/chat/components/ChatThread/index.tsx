@@ -41,6 +41,11 @@ import { useClearNotifications } from "@/features/chat/hooks/use-clear-notificat
 import { useNeutralChatColors } from "@/features/chat/hooks/use-neutral-chat-colors";
 import { usePeerPresence } from "@/features/chat/hooks/use-peer-presence";
 import {
+  coachPinDraft,
+  coachPinLabel,
+  coachViewerKey,
+} from "@/features/chat/utils/chat-pin-rules";
+import {
   adminLabel,
   bubbleColorFor,
   type ChatProfileView,
@@ -65,11 +70,14 @@ import { chatNotificationTags } from "@/features/chat/utils/clear-notifications"
 import { displayNameFor } from "@/features/chat/utils/display-name";
 import type { PresenceView } from "@/features/chat/utils/presence-status";
 import { useIsEmbedded } from "@/features/chat-bubbles/hooks/use-is-embedded";
+import { PinnedSection } from "@/features/chat-pins/components/PinnedSection";
+import { usePinnedMessages } from "@/features/chat-pins/hooks/use-pinned-messages";
 import type { DmReplyPostView } from "@/features/social/types/dm";
 import { useLoadNewerOnScroll } from "@/hooks/use-load-newer-on-scroll";
 import { useLoadOlderOnScroll } from "@/hooks/use-load-older-on-scroll";
 import { useScrollAway } from "@/hooks/use-scroll-away";
 import { useScrollToMessage } from "@/hooks/use-scroll-to-message";
+import { getFormatTranslator } from "@/i18n/format-translator";
 import { scrollBehaviorFor } from "@/utils/scroll-rules";
 
 export interface ChatThreadProps {
@@ -307,6 +315,17 @@ export const ChatThread = ({
   const [isStickerOpen, setIsStickerOpen] = useState(false);
   const [hasStickerPanel, setHasStickerPanel] = useState(false);
   const { profile } = chat;
+  // Pinned messages: shared with the other side, refreshed with every payload.
+  // A locked chat keeps its pins readable but not changeable.
+  const pinned = usePinnedMessages({
+    scope: "coach",
+    threadId: conversationId ?? 0,
+    role: viewer.role,
+    canPin: conversationId !== null && chatEnabled,
+    serverPins: chat.pins,
+    viewerKey: coachViewerKey(viewer),
+    viewerName: viewer.role === "admin" ? viewer.adminName : null,
+  });
 
   const { isPeerTyping, clearPeerTyping, sendTyping } = useChatTransport({
     role: viewer.role,
@@ -593,7 +612,15 @@ export const ChatThread = ({
     }
     setEditing((current) => (current?.id === id ? null : current));
     setReplyId((current) => (current === id ? null : current));
+    pinned.forget(id);
     void chat.unsend(id);
+  };
+
+  const handlePinToggle = (message: ThreadMessage) => {
+    setIsSheetOpen(false);
+    if (message.id !== null) {
+      void pinned.toggle(coachPinDraft(message, message.id, viewer));
+    }
   };
 
   // Opened from the gallery or a search result: the page loaded the thread
@@ -727,6 +754,18 @@ export const ChatThread = ({
             peerVerified: verifiedIds.has(latestAdminId(messages) ?? -1),
           })
         : header;
+  const pinLabelOf = (key: string, name: string | null) =>
+    coachPinLabel({
+      key,
+      name,
+      viewer,
+      nicknames: profile.nicknames,
+      labels: {
+        you: getFormatTranslator(locale)("thread.you"),
+        trainee: t("traineeFallback"),
+        deletedAdmin: getFormatTranslator(locale)("thread.peerDeleted"),
+      },
+    });
   const peerRealName =
     viewer.role === "admin"
       ? (viewer.peerName ?? t("traineeFallback"))
@@ -759,6 +798,12 @@ export const ChatThread = ({
       {searchContext !== null && (
         <SearchResultBar context={searchContext} currentId={jumpToId} />
       )}
+      <PinnedSection
+        pinned={pinned}
+        labelOf={pinLabelOf}
+        avatarOf={(key) => avatars[key] ?? null}
+        onJump={(id) => void scrollToMessage(id)}
+      />
       <div className="relative min-h-0 flex-1">
         <div
           ref={scroller}
@@ -824,6 +869,10 @@ export const ChatThread = ({
                       isHighlighted={
                         item.message.id !== null &&
                         item.message.id === highlightId
+                      }
+                      isPinned={
+                        item.message.id !== null &&
+                        pinned.pinnedIds.has(item.message.id)
                       }
                       onOpenActions={openActions}
                       onReply={chatEnabled ? handleReply : undefined}
@@ -980,6 +1029,14 @@ export const ChatThread = ({
           onCopy={() => void handleCopy(sheetMessage)}
           onEdit={() => handleEdit(sheetMessage)}
           onUnsend={() => void handleUnsend(sheetMessage)}
+          pin={
+            pinned.canPin && sheetMessage.id !== null
+              ? {
+                  isPinned: pinned.pinnedIds.has(sheetMessage.id),
+                  onToggle: () => handlePinToggle(sheetMessage),
+                }
+              : undefined
+          }
           onReport={
             canReportMessage(sheetMessage, adapter.viewer)
               ? () => openSheet("report", sheetMessage)

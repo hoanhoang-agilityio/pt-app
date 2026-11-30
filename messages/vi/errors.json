@@ -43,6 +43,11 @@
     "POST_NOT_FOUND": "Không thể trả lời bài viết này.",
     "POST_NEEDS_TEXT": "Hãy viết tin nhắn để trả lời bài viết."
   },
+  "chatPins": {
+    "INVALID_INPUT": "Không ghim được tin nhắn này",
+    "MESSAGE_UNSENT": "Không thể ghim tin nhắn đã thu hồi",
+    "NOT_ALLOWED": "Chỉ quản lý mới ghim được tin nhắn trong nhóm"
+  },
   "hiddenChat": {
     "PASSCODE_REQUIRED": "Hãy đặt mã khoá trước khi ẩn học viên.",
     "INVALID_INPUT": "Học viên không hợp lệ",

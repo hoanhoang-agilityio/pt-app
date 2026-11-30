@@ -68,6 +68,7 @@ const UserGroupPage = async ({
       isManager={actor.isManager}
       canManage={actor.canManage}
       canResolveAlert={false}
+      canPin={actor.role !== "trainee"}
       canWriteBase={canWriteBase}
       lockReason={lockReason}
       initialManagersOnly={payload.group.managersOnly}

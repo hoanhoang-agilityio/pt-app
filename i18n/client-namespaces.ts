@@ -8,6 +8,7 @@ export const CLIENT_NAMESPACES = [
   "avatar",
   "chat",
   "chatGroups",
+  "chatPins",
   "common",
   "dashboard",
   "exerciseLibrary",

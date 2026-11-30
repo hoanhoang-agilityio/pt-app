@@ -1,6 +1,7 @@
 import "server-only";
 
 import { isChatEnabled } from "@/features/chat/services/chat-permission";
+import { loadCoachPins } from "@/features/chat/services/chat-pins";
 import {
   type ChatProfile,
   EMPTY_CHAT_PROFILE,
@@ -18,6 +19,7 @@ import {
 } from "@/features/chat/services/chat-queries";
 import { getAdminTeamLastSeen } from "@/features/chat/services/presence";
 import { serializeLastSeen } from "@/features/chat/utils/presence";
+import type { PinView } from "@/features/chat-pins/types";
 import { actorOfUser } from "@/features/social/services/post-context";
 import type { SocialActor } from "@/features/social/types/social";
 
@@ -31,6 +33,9 @@ export interface ThreadPayload {
   // Nicknames and bubble colours (KAN-141). Always on a full payload; any
   // change bumps the change cursor, so the 204 fast path never hides it.
   profile: ChatProfile;
+  // Pinned messages (newest first). Pin and unpin bump the change cursor, so
+  // the 204 fast path never hides a change.
+  pins: PinView[];
   chatEnabled: boolean;
   // Highest message id the other side has read ("Đã xem").
   peerReadUpTo: number;
@@ -98,6 +103,7 @@ export const loadTraineeThread = async (
         changes: [],
         lastChangeAt: 0,
         profile: EMPTY_CHAT_PROFILE,
+        pins: [],
         chatEnabled,
         peerReadUpTo: 0,
         peerLastSeenAt: serializeLastSeen(await getAdminTeamLastSeen()),
@@ -116,12 +122,13 @@ export const loadTraineeThread = async (
   ) {
     return { notModified: true };
   }
-  const [{ messages, hasMore }, changed, teamLastSeen, profile] =
+  const [{ messages, hasMore }, changed, teamLastSeen, profile, pins] =
     await Promise.all([
       listMessages(conversation.id, query, viewer),
       loadChanges(conversation.id, known.changedSince, lastChangeAt, viewer),
       getAdminTeamLastSeen(),
       loadChatProfile(conversation.id),
+      loadCoachPins(conversation),
     ]);
 
   return {
@@ -131,6 +138,7 @@ export const loadTraineeThread = async (
       hasMore,
       ...changed,
       profile,
+      pins,
       chatEnabled,
       peerReadUpTo,
       peerLastSeenAt: serializeLastSeen(teamLastSeen),

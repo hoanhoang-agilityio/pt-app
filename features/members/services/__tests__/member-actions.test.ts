@@ -13,6 +13,7 @@ import {
   chatMessages,
   chatMutes,
   chatNicknames,
+  chatPins,
   chatReads,
   contactAliases,
   pushSubscriptions,
@@ -277,6 +278,37 @@ describe("deleteMemberAction chat cleanup", () => {
 
     expect(result.status).toBe("success");
     expect(await db.select().from(users)).toHaveLength(0);
+  });
+});
+
+describe("deleteMemberAction pin cleanup", () => {
+  it("removes the trainee's coach pins and keeps another trainee's", async () => {
+    const gone = await seedTrainee("An");
+    const kept = await seedTrainee("Binh");
+    const pin = (member: { conversationId: number }, messageId: number) => ({
+      scope: "coach" as const,
+      threadId: member.conversationId,
+      messageId,
+      pinnedByKey: "user",
+      pinnedAt: new Date(),
+    });
+    // A group pin that happens to share the thread id must stay.
+    await db
+      .insert(chatPins)
+      .values([
+        pin(gone, 1),
+        pin(kept, 3),
+        { ...pin(gone, 5), scope: "group" as const },
+      ]);
+
+    await deleteMemberAction(gone.userId);
+
+    const rows = await db.select().from(chatPins);
+
+    expect(rows.map((row) => [row.scope, row.threadId]).sort()).toEqual([
+      ["coach", kept.conversationId],
+      ["group", gone.conversationId],
+    ]);
   });
 });
 

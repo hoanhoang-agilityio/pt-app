@@ -3,10 +3,8 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { AppHeader } from "@/components/layout/AppHeader";
-import { MemberSectionTabs } from "@/components/layout/MemberSectionTabs";
 import { ROUTES } from "@/constants/routes";
 import { PAGE_CONTAINER } from "@/constants/styles";
-import { TIME_ZONE } from "@/constants/time";
 import {
   getAvatarUrl,
   listAdminAvatarUrls,
@@ -15,6 +13,7 @@ import { AdminChatThread } from "@/features/chat/components/AdminChatThread";
 import { ChatLockSwitch } from "@/features/chat/components/ChatLockSwitch";
 import { getMuteState } from "@/features/chat/services/chat-mutes";
 import { isChatEnabled } from "@/features/chat/services/chat-permission";
+import { loadCoachPins } from "@/features/chat/services/chat-pins";
 import { loadChatProfile } from "@/features/chat/services/chat-profile";
 import {
   findConversationByUserId,
@@ -39,7 +38,6 @@ import { requireAdmin } from "@/services/auth-guard";
 import { canAdminAccessUser } from "@/services/hidden-users";
 import { findUserById } from "@/services/users";
 import { readSearchParam } from "@/utils/search-params";
-import { getTodayDate, resolveSchedule } from "@/utils/week";
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const t = await getTranslations("adminPages.messages");
@@ -61,28 +59,18 @@ const AdminMessagesPage = async ({
     notFound();
   }
   const query = await searchParams;
-  const schedule = resolveSchedule(
-    { week: readSearchParam(query.week) },
-    getTodayDate(TIME_ZONE),
-  );
   const chatEnabled = isChatEnabled(user);
   // The realtime token and the messages route need a conversation to exist.
   const conversation = chatEnabled
     ? await getOrCreateConversation(user.id)
     : await findConversationByUserId(user.id);
   const isEmbed = isEmbedParam(query.embed);
-  // The bubble panel has its own header; no section tabs or lock row there.
+  // The bubble panel has its own header and no lock row. The thread has no
+  // section tabs either: they are for the member pages, not the chat.
   const below = isEmbed ? undefined : (
-    <>
-      <MemberSectionTabs
-        userId={user.id}
-        active="messages"
-        weekStart={schedule.weekStart}
-      />
-      <div className={`${PAGE_CONTAINER} pt-1`}>
-        <ChatLockSwitch userId={user.id} enabled={chatEnabled} />
-      </div>
-    </>
+    <div className={`${PAGE_CONTAINER} pt-1`}>
+      <ChatLockSwitch userId={user.id} enabled={chatEnabled} />
+    </div>
   );
 
   if (!conversation) {
@@ -120,6 +108,7 @@ const AdminMessagesPage = async ({
     adminAvatars,
     traineeAvatarUrl,
     muteState,
+    pins,
   ] = await Promise.all([
     around ??
       listMessages(conversation.id, {}, viewer).then((page) => ({
@@ -131,6 +120,7 @@ const AdminMessagesPage = async ({
     listAdminAvatarUrls(),
     getAvatarUrl("user", user.id),
     getMuteState(admin.id, user.id),
+    loadCoachPins(conversation),
   ]);
   const avatars: Record<string, string> = Object.fromEntries(
     [...adminAvatars].map(([id, url]) => [`admin:${id}`, url]),
@@ -187,6 +177,7 @@ const AdminMessagesPage = async ({
         peerReadUpTo,
         peerLastSeenAt: serializeLastSeen(user.lastSeenAt),
         profile,
+        pins,
       }}
     />
   );

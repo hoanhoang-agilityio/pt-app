@@ -26,6 +26,7 @@ const events: SystemEvent[] = [
     toPtId: null,
     resolution: { choice: "keep", byAdminId: 1, at: 1000 },
   },
+  { type: "pin", actorKey: "admin:1", messageId: 42 },
 ];
 
 const nameOf = (key: string) => `<${key}>`;
@@ -97,6 +98,29 @@ describe("toSystemLine", () => {
     const open = { ...events[6], resolution: null } as SystemEvent;
 
     expect(toSystemLine(open, nameOf).key).toBe("systemLine.pt_changed_open");
+  });
+});
+
+describe("pin line", () => {
+  const pin = events[7];
+
+  it("words the line with the actor and names only the actor", () => {
+    expect(toSystemLine(pin, nameOf)).toEqual({
+      key: "systemLine.pin",
+      params: { actor: "<admin:1>" },
+    });
+    expect(systemEventKeys(pin)).toEqual(["admin:1"]);
+  });
+
+  it("rejects a pin event without a valid message id", () => {
+    expect(
+      parseSystemEvent(
+        JSON.stringify({ type: "pin", actorKey: "admin:1", messageId: 0 }),
+      ),
+    ).toBeNull();
+    expect(
+      parseSystemEvent(JSON.stringify({ type: "pin", actorKey: "admin:1" })),
+    ).toBeNull();
   });
 });
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { Pin } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { PtChangeAlertLine } from "@/features/chat-groups/components/PtChangeAlertLine";
@@ -17,6 +18,8 @@ interface GroupSystemLineProps {
   // Only a super admin gets Keep / Remove on an open alert.
   canResolveAlert: boolean;
   onChanged: () => void;
+  // The "pinned a message" line jumps to that message when tapped.
+  onJumpToMessage?: (messageId: number) => void;
 }
 
 // A grey, centred line (no bubble) worded from the event in the reader's
@@ -29,6 +32,7 @@ export const GroupSystemLine = ({
   eventNames,
   canResolveAlert,
   onChanged,
+  onJumpToMessage,
 }: GroupSystemLineProps) => {
   const t = useTranslations("chatGroups");
   const line = systemLineOf(event, eventNames, {
@@ -46,6 +50,20 @@ export const GroupSystemLine = ({
         text={text}
         onChanged={onChanged}
       />
+    );
+  }
+  if (event?.type === "pin" && onJumpToMessage) {
+    return (
+      <p className="mx-4 mt-3 mb-1 flex justify-center">
+        <button
+          type="button"
+          onClick={() => onJumpToMessage(event.messageId)}
+          className="inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-full px-3 text-xs text-muted transition active:bg-line"
+        >
+          <Pin className="size-3.5 shrink-0 text-accent" aria-hidden />
+          <span className="truncate">{text}</span>
+        </button>
+      </p>
     );
   }
   return (

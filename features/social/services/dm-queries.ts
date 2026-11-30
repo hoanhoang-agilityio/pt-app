@@ -22,6 +22,7 @@ import {
 } from "@/features/contact-aliases/utils/alias-rules";
 import { DM_PAGE_SIZE } from "@/features/social/constants/dm";
 import { loadPhotosOfDmMessages } from "@/features/social/services/dm-photos";
+import { loadDmPins } from "@/features/social/services/dm-pins";
 import { loadReplyPostViews } from "@/features/social/services/dm-reply-post";
 import { listBlockedBetweenIds } from "@/features/social/services/relationships";
 import type {
@@ -224,7 +225,7 @@ export const listDmThread = async (
     options.after !== undefined
       ? rows.slice(0, DM_PAGE_SIZE)
       : rows.slice(rows.length - Math.min(rows.length, DM_PAGE_SIZE));
-  const [deleted, read] = await Promise.all([
+  const [deleted, read, pins] = await Promise.all([
     db
       .select({ id: dmMessages.id })
       .from(dmMessages)
@@ -242,6 +243,7 @@ export const listDmThread = async (
               eq(dmReads.userId, options.otherId),
             ),
           ),
+    loadDmPins(conversationId),
   ]);
 
   return {
@@ -249,6 +251,7 @@ export const listDmThread = async (
     deletedIds: deleted.map((row) => row.id),
     hasMore,
     otherReadUpTo: read[0]?.id ?? 0,
+    pins,
   };
 };
 

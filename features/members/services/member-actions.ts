@@ -18,6 +18,7 @@ import {
   chatMutes,
   chatNicknames,
   chatPhotos,
+  chatPins,
   chatReactions,
   chatReads,
   contactAliases,
@@ -160,6 +161,14 @@ export const deleteMemberAction = withResultErrorHandling(
         await tx
           .delete(chatReactions)
           .where(inArray(chatReactions.messageId, messageIds));
+        await tx
+          .delete(chatPins)
+          .where(
+            and(
+              eq(chatPins.scope, "coach"),
+              inArray(chatPins.threadId, conversationIds),
+            ),
+          );
         await tx
           .delete(chatMessageEdits)
           .where(inArray(chatMessageEdits.messageId, messageIds));

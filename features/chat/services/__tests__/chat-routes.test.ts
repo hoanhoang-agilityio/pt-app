@@ -146,6 +146,7 @@ describe("GET /api/chat/messages", () => {
       changes: [],
       lastChangeAt: 0,
       profile: { nicknames: {}, colors: {} },
+      pins: [],
       chatEnabled: false,
       peerReadUpTo: 0,
       peerLastSeenAt: null,

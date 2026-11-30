@@ -31,10 +31,12 @@ import type {
   ChatSticker,
   StickerInput,
 } from "@/features/chat/utils/sticker-rules";
+import type { PinView } from "@/features/chat-pins/types";
 import type { DmReplyPostView } from "@/features/social/types/dm";
 import { useLocalizeMessage } from "@/i18n/use-localize-message";
 
 const MARK_READ_DEBOUNCE_MS = 600;
+const NO_PINS: PinView[] = [];
 // An `after` cursor past every message. While the newest messages are not
 // loaded (a jump left a gap), polling still needs the read cursor, lock state
 // and changes, but must not append anything after the gap. Asking for messages
@@ -58,6 +60,8 @@ export interface ThreadSnapshot {
   // Nicknames and bubble colours (KAN-141); sent on every full payload.
   profile?: ChatProfileView;
   lastChangeAt?: number;
+  // Pinned messages, newest first; sent on every full payload.
+  pins?: PinView[];
 }
 
 type ThreadResponse = ThreadSnapshot;
@@ -165,6 +169,7 @@ export const useChatMessages = ({ adapter, initial, isViewing }: Options) => {
   const [profile, setProfile] = useState<ChatProfileView>(
     initial.profile ?? EMPTY_PROFILE_VIEW,
   );
+  const [pins, setPins] = useState<PinView[]>(initial.pins ?? NO_PINS);
   const [isLoadingOlder, setIsLoadingOlder] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
 
@@ -215,6 +220,9 @@ export const useChatMessages = ({ adapter, initial, isViewing }: Options) => {
     setChatEnabled(data.chatEnabled);
     if (data.profile) {
       setProfile(data.profile);
+    }
+    if (data.pins) {
+      setPins(data.pins);
     }
     setPeerReadUpTo((current) => Math.max(current, data.peerReadUpTo));
     if (!isForward) {
@@ -730,6 +738,7 @@ export const useChatMessages = ({ adapter, initial, isViewing }: Options) => {
     peerLastSeenAt,
     profile,
     setProfile,
+    pins,
     isLoadingOlder,
     sendError,
     sync,

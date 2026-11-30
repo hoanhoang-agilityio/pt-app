@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Copy, Flag, Pencil, Reply, Undo2 } from "lucide-react";
+import { Copy, Flag, Pencil, Pin, PinOff, Reply, Undo2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -29,6 +29,8 @@ interface MessageActionsSheetProps {
   onCopy: () => void;
   onEdit: () => void;
   onUnsend: () => void;
+  // Pin or unpin this message; left out when the viewer may not pin here.
+  pin?: { isPinned: boolean; onToggle: () => void };
   // Rows a screen adds after the standard ones (group chat: hide / unhide).
   extra?: ReactNode;
 }
@@ -72,10 +74,12 @@ export const MessageActionsSheet = ({
   onEdit,
   onUnsend,
   onReport,
+  pin,
   extra,
 }: MessageActionsSheetProps) => {
   const locale = useLocale();
   const t = useTranslations("chat.messageActions");
+  const tPin = useTranslations("chatPins");
   const mine = myReactionOf(message, viewer);
   // A sticker has no text: it can be reacted to, replied to and unsent only.
   // A photo without a caption has no text to copy or edit either.
@@ -101,6 +105,19 @@ export const MessageActionsSheet = ({
             icon={<Reply className="size-5" aria-hidden />}
             label={t("reply")}
             onClick={onReply}
+          />
+        )}
+        {pin && (
+          <ActionRow
+            icon={
+              pin.isPinned ? (
+                <PinOff className="size-5" aria-hidden />
+              ) : (
+                <Pin className="size-5" aria-hidden />
+              )
+            }
+            label={pin.isPinned ? tPin("actions.unpin") : tPin("actions.pin")}
+            onClick={pin.onToggle}
           />
         )}
         {!isSticker && (

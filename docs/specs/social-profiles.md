@@ -80,7 +80,7 @@ A2 Post photo max 400 KB after resize, WebP; same checks as chat photos.
 A3 Feed and profile load 10 posts per page by cursor (post id, newest first); the next page loads on its own when the viewer scrolls to the 7th post of the last page (infinite scroll, "Thử lại" on failure, end-of-list note). No realtime, refresh on open.
 A4 Notifications kept 60 days; the page shows the latest 50.
 A5 Friend requests: at most 20 sent per day per trainee (`rate_limits` table). Declining deletes the request, so it can be sent again later.
-A6 (superseded 2026-11-09, see Change 2026-11-09) Trainee chat (P5) v1: text + one photo per message, unsend, read marks, polling every 5 s (Ably if configured on channel `dm:<id>`); no stickers, edits, replies or reactions yet.
+A6 (superseded 2026-11-09, see Change 2026-11-09) Trainee chat (P5) v1: text + one photo per message, unsend, read marks, polling every 10 s, backing off to 60 s while quiet, with a 30 s safety poll while the Ably channel is attached (Ably if configured on channel `dm:<id>`); no stickers, edits, replies or reactions yet.
 A7 (superseded 2026-11-09, see Change 2026-11-09) Trainee chat requires both to be accepted friends and both to have accepted the terms; unfriend or block makes the chat read-only.
 A8 Terms content is a Claude draft (version 1) for Hoan to edit; changing it = bump `TERMS_VERSION`.
 A9 A trainee who has not accepted the terms can still use workouts, nutrition and admin chat; the Feed tab shows the terms screen.

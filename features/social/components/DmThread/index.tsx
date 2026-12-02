@@ -55,7 +55,7 @@ interface DmThreadProps {
   };
 }
 
-// A friend chat (v1): text and up to 10 photos per message, unsend, "Đã xem", 5 s
+// A friend chat (v1): text and up to 10 photos per message, unsend, "Đã xem", 10 s
 // polling. When the chat is read-only the composer gives way to the reason.
 export const DmThread = ({
   conversationId,

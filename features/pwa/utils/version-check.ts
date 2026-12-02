@@ -1,4 +1,4 @@
-export const VERSION_CHECK_INTERVAL_MS = 60_000;
+export const VERSION_CHECK_INTERVAL_MS = 600_000;
 
 const DEV_BUILD = "dev";
 

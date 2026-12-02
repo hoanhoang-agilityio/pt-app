@@ -22,6 +22,7 @@ import type {
   DmThreadPage,
 } from "@/features/social/types/dm";
 import {
+  DM_REALTIME_SAFETY_POLL_MS,
   dmPollDelayMs,
   dmPollHadActivity,
   nextEmptyPolls,
@@ -52,10 +53,11 @@ interface Options {
 const messagesUrl = (conversationId: number, query: string) =>
   `/api/dm/${conversationId}/messages${query}`;
 
-// The thread of one trainee chat: polls every DM_POLL_MS (backing off to 20 s
+// The thread of one trainee chat: polls every DM_POLL_MS (backing off to 60 s
 // while quiet, paused while the tab is hidden, and on tab focus),
 // subscribes to the Ably channel when the server hands out a token (an event
-// only triggers a fetch), sends optimistically and retries by clientId.
+// only triggers a fetch; while the channel is attached the poll drops to the
+// DM_REALTIME_SAFETY_POLL_MS safety net), sends optimistically and retries by clientId.
 export const useDmThread = ({ conversationId, meId, initial }: Options) => {
   const localize = useLocalizeMessage();
   const [items, setItems] = useState<DmThreadItem[]>(initial.messages);
@@ -71,6 +73,7 @@ export const useDmThread = ({ conversationId, meId, initial }: Options) => {
   // Set by the poll loop below: wake() resets the back-off and syncs now;
   // speedUp() only resets the back-off (next poll comes at the fast rate).
   const wakeRef = useRef<() => void>(() => undefined);
+  const realtimeLive = useRef(false);
   const speedUpRef = useRef<() => void>(() => undefined);
 
   useEffect(() => {
@@ -145,14 +148,19 @@ export const useDmThread = ({ conversationId, meId, initial }: Options) => {
       if (stopped || document.visibilityState === "hidden") {
         return;
       }
-      timer = setTimeout(() => {
-        // Idle user: stop the chain; onUserActive wakes it again.
-        if (isUserIdle()) {
-          timer = null;
-          return;
-        }
-        void sync().then(schedule);
-      }, dmPollDelayMs(emptyPolls.current));
+      timer = setTimeout(
+        () => {
+          // Idle user: stop the chain; onUserActive wakes it again.
+          if (isUserIdle()) {
+            timer = null;
+            return;
+          }
+          void sync().then(schedule);
+        },
+        realtimeLive.current
+          ? DM_REALTIME_SAFETY_POLL_MS
+          : dmPollDelayMs(emptyPolls.current),
+      );
     };
     const wake = () => {
       emptyPolls.current = 0;
@@ -222,8 +230,39 @@ export const useDmThread = ({ conversationId, meId, initial }: Options) => {
         });
 
         close = () => client.close();
-        client.channels
-          .get(dmConversationChannel(conversationId))
+        const dropRealtime = () => {
+          if (cancelled || !realtimeLive.current) {
+            return;
+          }
+          realtimeLive.current = false;
+          // Realtime dropped: replace the pending safety-net timeout with
+          // the fast poll right away.
+          speedUpRef.current();
+        };
+        const channel = client.channels.get(
+          dmConversationChannel(conversationId),
+        );
+
+        // Live is decided by the channel attach (below), not by "connected".
+        // Ably re-attaches channels by itself after a reconnect.
+        client.connection.on((change) => {
+          if (cancelled) {
+            return;
+          }
+          if (change.current !== "connected" && realtimeLive.current) {
+            dropRealtime();
+          }
+        });
+        channel.on("attached", () => {
+          if (cancelled || realtimeLive.current) {
+            return;
+          }
+          realtimeLive.current = true;
+          // Catch up on anything missed while it was not attached.
+          wakeRef.current();
+        });
+        channel.on(["detached", "suspended", "failed"], dropRealtime);
+        channel
           .subscribe((message) => {
             if (
               message.name === DM_EVENTS.MESSAGE ||
@@ -232,7 +271,19 @@ export const useDmThread = ({ conversationId, meId, initial }: Options) => {
               wakeRef.current();
             }
           })
-          .catch(() => undefined);
+          .then(() => {
+            if (cancelled) {
+              return;
+            }
+            realtimeLive.current = true;
+            // Catch up on anything missed before the subscription was live.
+            wakeRef.current();
+          })
+          .catch(() => {
+            if (!cancelled) {
+              realtimeLive.current = false;
+            }
+          });
       } catch {
         // Polling covers it.
       }
@@ -241,6 +292,7 @@ export const useDmThread = ({ conversationId, meId, initial }: Options) => {
     void connect();
     return () => {
       cancelled = true;
+      realtimeLive.current = false;
       close?.();
     };
   }, [conversationId, sync]);

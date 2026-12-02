@@ -7,17 +7,21 @@ import {
 } from "@/features/social/utils/dm-poll-rules";
 
 describe("dmPollDelayMs", () => {
-  it("keeps the 5 s base for the first empty polls", () => {
-    expect([0, 1, 2, 3].map(dmPollDelayMs)).toEqual([5000, 5000, 5000, 5000]);
+  it("keeps the 10 s base for the first empty polls", () => {
+    expect([0, 1, 2, 3].map(dmPollDelayMs)).toEqual([
+      10_000, 10_000, 10_000, 10_000,
+    ]);
   });
 
   it("backs off one step per empty poll after that", () => {
-    expect([4, 5, 6].map(dmPollDelayMs)).toEqual([10_000, 15_000, 20_000]);
+    expect([4, 5, 6, 7].map(dmPollDelayMs)).toEqual([
+      20_000, 30_000, 40_000, 50_000,
+    ]);
   });
 
-  it("never exceeds 20 s", () => {
-    expect(dmPollDelayMs(7)).toBe(20_000);
-    expect(dmPollDelayMs(1000)).toBe(20_000);
+  it("never exceeds 60 s", () => {
+    expect(dmPollDelayMs(8)).toBe(60_000);
+    expect(dmPollDelayMs(1000)).toBe(60_000);
   });
 });
 

@@ -1,6 +1,6 @@
 export const DM_BODY_MAX_LENGTH = 2000;
 export const DM_PAGE_SIZE = 50;
-export const DM_POLL_MS = 5000;
+export const DM_POLL_MS = 10_000;
 // Photos use the same 400 KB target as post photos.
 export { POST_PHOTO_MAX_BYTES as DM_PHOTO_MAX_BYTES } from "@/features/social/constants/social";
 

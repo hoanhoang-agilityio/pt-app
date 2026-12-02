@@ -115,7 +115,7 @@ Constraint: Vercel functions are short-lived and do not share memory, so there i
 
 | Option                                              | How                                                                                                                                                     | Latency   | Cost at pt-app scale (tens of trainees)                                                                                                                    | Effort / risk                                                                                                                                                |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **A. Adaptive polling** (route handler + Turso)     | `GET /api/chat/messages?after=<id>` every 3 s while the chat is open and visible; badge poll every 30-60 s on other pages; stop when the tab is hidden. | 0-3 s     | $0: function invocations and Turso row reads stay far inside the free tiers (estimate in section 10).                                                      | Lowest. No vendor, no secret, works on every browser and in e2e. Wasted requests when idle.                                                                  |
+| **A. Adaptive polling** (route handler + Turso)     | `GET /api/chat/messages?after=<id>` every 10 s while the chat is open and visible; badge poll every 30-60 s on other pages; stop when the tab is hidden. | 0-10 s    | $0: function invocations and Turso row reads stay far inside the free tiers (estimate in section 10).                                                      | Lowest. No vendor, no secret, works on every browser and in e2e. Wasted requests when idle.                                                                  |
 | B. SSE from a Vercel function                       | Stream held open; the function itself polls Turso every 1-2 s and pushes new rows.                                                                      | 1-2 s     | Each open chat holds a function for up to its max duration; billed by active CPU + memory time. Still polls Turso inside.                                  | Medium. Needs reconnect logic at the duration limit; no gain over A without a pub/sub backend.                                                               |
 | **C. Hosted pub/sub: Ably** / Pusher Channels       | Server action inserts the row, then publishes to channel `conversation-<id>`; clients subscribe with a token minted by our route (private channels).    | <300 ms   | Free tiers (check current limits: Ably and Pusher both offer free plans with ~100-200 concurrent connections and daily/monthly message caps) cover pt-app. | Medium. New vendor + 2 secrets, token auth route, fallback to polling when the socket drops. Lock-in limited to a thin `ChatTransport` adapter.              |
 | D. Supabase Realtime                                | Broadcast channel (we would not move the DB, so no Postgres changes feed).                                                                              | <300 ms   | Free tier, but the project pauses after inactivity.                                                                                                        | Medium. A second platform account only for sockets; pausing is a real risk for a small app.                                                                  |
@@ -134,7 +134,7 @@ How it works:
 - **Receive**: the client subscribes with a short-lived Ably token (15 min TTL) minted by our route `GET /api/chat/ably-token`, guarded by `getApiUser`/`getApiAdmin`. Capabilities: a trainee gets `subscribe` on its own conversation channel and `chat:user:<id>` only; an admin gets `subscribe` on `chat:conversation:*` and `chat:inbox`. Nobody gets `publish`: only the server publishes, so a client cannot inject or spoof messages.
 - **Badges**: the server also publishes a small event to `chat:inbox` (admins) and `chat:user:<id>` (trainee), so unread badges update instantly on any page.
 - **Read receipts** ("Đã xem"): the mark-read action publishes a `read` event on the conversation channel.
-- **Fallback**: on connect and reconnect the client fetches `GET /api/chat/messages?after=<lastId>` to fill gaps. While Ably reports `suspended`/`failed`, the client polls every 5 s. With no `ABLY_API_KEY` (local dev, e2e) the transport is polling only (3 s), so dev and CI need no vendor account.
+- **Fallback**: on connect and reconnect the client fetches `GET /api/chat/messages?after=<lastId>` to fill gaps. While Ably reports `suspended`/`failed`, the client polls every 15 s. With no `ABLY_API_KEY` (local dev, e2e) the transport is polling only (10 s), so dev and CI need no vendor account.
 - **Locking (D1, D6)**: the server publishes a `locked` event, refuses new tokens for that trainee, and rejects sends in both directions; an old token only lets the trainee hear events until it expires.
 
 Expected delivery latency: typically well under a second.
@@ -147,7 +147,7 @@ Polling details (fallback and e2e): fetch `after=<lastId>`, immediately on `focu
 - Every chat read/write checks ownership: a trainee only ever reaches their own conversation (looked up by `user.id`, never by an id from the client); an admin reaches any conversation.
 - Sends validate with Zod: `body` trimmed 1..2000 chars, `clientId` uuid; reject when `chat_enabled` is not true (error message "PT đã tạm khoá nhắn tin").
 - Errors go through `services/action-errors.ts` (generic message + reference id in production).
-- No rate limit on sending messages (D13, Hoan 2026-11-04): chat is only open to trainees an admin enabled, and the admin can lock a trainee at any time. The `rate_limits` table added in KAN-97 stays unused (dropping it would not be additive). The polling client still never polls faster than 3 s.
+- No rate limit on sending messages (D13, Hoan 2026-11-04): chat is only open to trainees an admin enabled, and the admin can lock a trainee at any time. The `rate_limits` table added in KAN-97 stays unused (dropping it would not be additive). The polling client still never polls faster than 10 s.
 - Push subscribe/unsubscribe endpoints use the same guards.
 
 ## 7. Security and privacy
@@ -206,7 +206,7 @@ Shared components in `features/chat/components`: `ChatThread`, `MessageBubble`, 
 
 Worst case if the app had to poll all the time (fallback). Assume 30 trainees, each with chat open 10 minutes a day, 3 admins with the inbox open 1 hour a day.
 
-- Chat polling: 30 × 600 s / 3 s ≈ 6,000 requests/day; admin inbox ≈ 3 × 3,600 / 3 ≈ 3,600/day; badges ≈ 30 × 4 h × 80/h ≈ 10,000/day. Total ≈ 20k requests/day ≈ 600k/month, each a few ms of CPU and 1-3 row reads.
+- Chat polling: 30 × 600 s / 10 s ≈ 1,800 requests/day; admin inbox ≈ 3 × 3,600 / 3 ≈ 3,600/day; badges ≈ 30 × 4 h × 80/h ≈ 10,000/day. Total ≈ 15k requests/day ≈ 450k/month, each a few ms of CPU and 1-3 row reads.
 - Turso: ≈ 600k × ~3 rows ≈ 2M row reads/month; writes are just messages. Both well inside the free tier.
 - Vercel Hobby: function invocations and active CPU well inside the included usage. pt-app is non-commercial (D2), so Hobby's terms fit.
 - Web Push: free (browser push services). Library `web-push` (MIT), VAPID keys as two env vars.
@@ -327,7 +327,7 @@ e2e runs on the existing throwaway SQLite (`e2e/.tmp`), without `ABLY_API_KEY`, 
 
 | Risk                                                          | Mitigation                                                                              |
 | ------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Ably outage or free-plan limit reached                        | Turso is the source of truth; the polling fallback keeps chat working with a 5 s delay. |
+| Ably outage or free-plan limit reached                        | Turso is the source of truth; the polling fallback keeps chat working with a 15 s delay. |
 | Ably key leaks                                                | Server-only env var; clients only get short-lived subscribe-only tokens.                |
 | iOS push only in installed app; many trainees use Safari tabs | Install banner already exists (KAN-79); badge on next open still works.                 |
 | Duplicate messages on flaky mobile networks                   | `clientId` unique per conversation.                                                     |

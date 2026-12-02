@@ -37,15 +37,15 @@ describe("shouldCheck", () => {
 
   it("blocks a check inside the interval", () => {
     expect(shouldCheck(1_000, 1_000, VERSION_CHECK_INTERVAL_MS)).toBe(false);
-    expect(shouldCheck(1_000, 60_999, VERSION_CHECK_INTERVAL_MS)).toBe(false);
+    expect(shouldCheck(1_000, 600_999, VERSION_CHECK_INTERVAL_MS)).toBe(false);
   });
 
   it("allows a check exactly at and after the interval", () => {
-    expect(shouldCheck(1_000, 61_000, VERSION_CHECK_INTERVAL_MS)).toBe(true);
-    expect(shouldCheck(1_000, 120_000, VERSION_CHECK_INTERVAL_MS)).toBe(true);
+    expect(shouldCheck(1_000, 601_000, VERSION_CHECK_INTERVAL_MS)).toBe(true);
+    expect(shouldCheck(1_000, 1_200_000, VERSION_CHECK_INTERVAL_MS)).toBe(true);
   });
 
-  it("uses a 60 second default interval", () => {
-    expect(VERSION_CHECK_INTERVAL_MS).toBe(60_000);
+  it("uses a 10 minute default interval", () => {
+    expect(VERSION_CHECK_INTERVAL_MS).toBe(600_000);
   });
 });

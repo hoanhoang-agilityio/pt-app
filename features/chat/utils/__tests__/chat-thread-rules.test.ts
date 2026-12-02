@@ -135,10 +135,10 @@ describe("shouldMarkRead", () => {
 });
 
 describe("pollIntervalFor", () => {
-  it("polls every 3 s without realtime and every 5 s when degraded", () => {
-    expect(pollIntervalFor("unavailable", false)).toBe(3000);
-    expect(pollIntervalFor("connecting", false)).toBe(3000);
-    expect(pollIntervalFor("degraded", false)).toBe(5000);
+  it("polls every 10 s without realtime and every 15 s when degraded", () => {
+    expect(pollIntervalFor("unavailable", false)).toBe(10_000);
+    expect(pollIntervalFor("connecting", false)).toBe(10_000);
+    expect(pollIntervalFor("degraded", false)).toBe(15_000);
   });
 
   it("does not poll while connected or while the tab is hidden", () => {

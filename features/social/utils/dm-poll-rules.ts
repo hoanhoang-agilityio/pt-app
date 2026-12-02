@@ -4,7 +4,12 @@ import { DM_POLL_MS } from "@/features/social/constants/dm";
 // with nothing new the delay grows one step at a time up to DM_POLL_MAX_MS,
 // and goes back to DM_POLL_MS on any activity (new message, delete, read mark,
 // send, Ably event, tab back in front).
-export const DM_POLL_MAX_MS = 20_000;
+export const DM_POLL_MAX_MS = 60_000;
+// While the Ably channel is attached, events already wake the thread, so the
+// poll only stays as a safety net for a missed realtime event. Read marks and
+// read-only changes publish no Ably event, so they ride on this poll too; it
+// is kept at 30 s so "seen" does not show up too late.
+export const DM_REALTIME_SAFETY_POLL_MS = 30_000;
 // Empty polls tolerated at the base interval before backing off.
 export const DM_POLL_FREE_EMPTY = 3;
 

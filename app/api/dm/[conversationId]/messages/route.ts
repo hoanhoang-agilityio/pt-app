@@ -19,7 +19,7 @@ const reply = (body: unknown, status = 200) =>
 const parseCursor = (value: string | null) =>
   value === null ? undefined : parseDmId(value);
 
-// GET: the thread of one trainee conversation, polled every 5 s by the
+// GET: the thread of one trainee conversation, polled every 10 s by the
 // client. `?after=<id>` returns newer messages, `?before=<id>` older ones, no
 // cursor the newest page. A trainee sees only their own conversations; a super
 // admin asks with `?as=admin` and reads only. Everyone else gets 404, so ids

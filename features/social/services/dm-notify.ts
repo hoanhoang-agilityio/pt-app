@@ -26,7 +26,7 @@ import { getPushTranslator } from "@/i18n/push-translator";
 import { logServerError } from "@/services/logger";
 
 // Realtime and push for trainee chats. Both are best effort and never throw:
-// the database is the source of truth and the thread polls every 5 s anyway.
+// the database is the source of truth and the thread polls every 10 s anyway.
 
 export const publishDmEvent = async (
   kind: keyof typeof DM_EVENTS,

@@ -14,12 +14,12 @@ import { isUserIdle, onUserActive } from "@/utils/user-idle";
 
 const TOKEN_URL = "/api/chat/ably-token?as=admin";
 // Without a live channel the inbox is refreshed on this slow tick.
-export const INBOX_FALLBACK_REFRESH_MS = 30_000;
+export const INBOX_FALLBACK_REFRESH_MS = 60_000;
 // Several events in a burst (a read plus a message) become one refresh.
 const COALESCE_MS = 300;
 
 // Renders nothing. Keeps the server-rendered inbox fresh: refreshes the route
-// on every inbox event from Ably, and on a 30 s tick while Ably is not
+// on every inbox event from Ably, and on a 60 s tick while Ably is not
 // connected (no key, failed, or still connecting). A hidden tab or an idle
 // user (5 min without input) pauses the tick and refreshes once on return.
 export const InboxLiveRefresh = () => {

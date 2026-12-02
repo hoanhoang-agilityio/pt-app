@@ -107,9 +107,9 @@ export const NEAR_BOTTOM_PX = 120;
 
 export const POLL_INTERVAL_MS = {
   // No realtime channel at all (no key, locked, or Ably failed).
-  POLLING_ONLY: 3000,
+  POLLING_ONLY: 10_000,
   // Ably configured but suspended/disconnected: keep it slow, it is a backup.
-  DEGRADED: 5000,
+  DEGRADED: 15_000,
 } as const;
 
 export const toThreadMessage = (

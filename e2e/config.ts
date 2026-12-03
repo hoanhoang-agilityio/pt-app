@@ -19,6 +19,7 @@ export const E2E_ENV = {
   TURSO_AUTH_TOKEN: "",
   SESSION_SECRET: "e2e-only-secret-at-least-32-characters-long",
   VERCEL: "",
+  WORKERS_CI: "",
   // Registers public/sw.js under `next dev` (the worker is production-only otherwise).
   NEXT_PUBLIC_ENABLE_SW: "1",
   // Public half of a throwaway P-256 key so the push opt-in card renders (KAN-104); no private key exists.

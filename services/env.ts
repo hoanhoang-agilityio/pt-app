@@ -7,6 +7,24 @@ import { AppError } from "@/utils/errors";
 export const isHostedBuild = () =>
   Boolean(process.env.VERCEL || process.env.WORKERS_CI);
 
+// Prebuild DB setup (schema push, seeds) writes to whatever Turso DB the build
+// vars name. Vercel always runs it; a Workers Build runs it only on the one
+// branch named by CF_DB_PUSH_BRANCH, so other branch builds never touch the DB.
+export const shouldRunPrebuildDbSetup = (
+  env: Record<string, string | undefined> = process.env,
+) => {
+  if (env.VERCEL) {
+    return true;
+  }
+  if (!env.WORKERS_CI) {
+    return false;
+  }
+  const branch = env.WORKERS_CI_BRANCH?.trim();
+  const pushBranch = env.CF_DB_PUSH_BRANCH?.trim();
+
+  return Boolean(branch && pushBranch && branch === pushBranch);
+};
+
 // True at runtime on Cloudflare Workers (workerd sets this documented
 // navigator.userAgent) and wherever a hosted build runs. Guards that must never
 // fall back to a local file use this.
@@ -52,7 +70,7 @@ export const getDatabaseConfig = () => {
     if (isHostedRuntime()) {
       throw new AppError(
         "CONFIG_MISSING",
-        `Thiếu TURSO_DATABASE_URL (hoặc ${REQUIRED_ENV.DATABASE_URL}) — kết nối database Turso trong Vercel → Storage`,
+        `Thiếu TURSO_DATABASE_URL (hoặc ${REQUIRED_ENV.DATABASE_URL}) — đặt biến này trong Vercel (Storage) hoặc Cloudflare Workers (Variables and Secrets)`,
       );
     }
     return { url: DEFAULT_LOCAL_DATABASE_URL, authToken: undefined };
@@ -61,7 +79,7 @@ export const getDatabaseConfig = () => {
   if (isHostedRuntime() && url.startsWith("file:")) {
     throw new AppError(
       "DB_FILE_UNAVAILABLE",
-      `Database URL "${url}" là file SQLite; Vercel không có ổ đĩa ghi được, hãy dùng Turso (libsql://…)`,
+      `Database URL "${url}" là file SQLite; Vercel và Cloudflare Workers không có ổ đĩa ghi được, hãy dùng Turso (libsql://…)`,
     );
   }
 

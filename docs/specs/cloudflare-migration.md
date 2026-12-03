@@ -98,7 +98,7 @@ Names (from `.env.example`): `DATABASE_URL`, `DATABASE_AUTH_TOKEN` (or `TURSO_DA
 | Runtime secrets | `wrangler secret put` or dashboard    | Never in `wrangler.jsonc`                   |
 | Preview DB      | Separate Turso DB `pt-app-cf-preview` | Never the production DB                     |
 
-`drizzle-kit push` runs in the Cloudflare build only when `WORKERS_CI` is set (same rule as `VERCEL`).
+`drizzle-kit push` and the seeds run in a Cloudflare build only when `WORKERS_CI` is set and `WORKERS_CI_BRANCH` equals the build variable `CF_DB_PUSH_BRANCH` (both non-empty); other branch builds log a skip line and never touch the DB. Vercel always runs it. Trial: set `CF_DB_PUSH_BRANCH=chore/cloudflare-preview`; at P3 set it to `main`.
 
 ## 7. Rollout
 

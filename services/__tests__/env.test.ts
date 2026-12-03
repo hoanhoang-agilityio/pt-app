@@ -6,6 +6,7 @@ import {
   getSuperAdminCredentials,
   isHostedBuild,
   isHostedRuntime,
+  shouldRunPrebuildDbSetup,
 } from "@/services/env";
 import { AppError } from "@/utils/errors";
 
@@ -34,7 +35,10 @@ afterEach(() => {
 });
 
 describe("getDatabaseConfig", () => {
-  beforeEach(clearDatabaseEnv);
+  beforeEach(() => {
+    clearDatabaseEnv();
+    vi.stubEnv("WORKERS_CI", "");
+  });
 
   it("falls back to the local SQLite file outside Vercel", () => {
     vi.stubEnv("VERCEL", "");
@@ -207,5 +211,42 @@ describe("isHostedRuntime", () => {
     vi.stubEnv("DATABASE_URL", "file:local.db");
 
     expect(catchError(getDatabaseConfig).code).toBe("DB_FILE_UNAVAILABLE");
+  });
+});
+
+describe("shouldRunPrebuildDbSetup", () => {
+  it("always runs on Vercel", () => {
+    expect(shouldRunPrebuildDbSetup({ VERCEL: "1" })).toBe(true);
+  });
+
+  it("does not run locally", () => {
+    expect(shouldRunPrebuildDbSetup({})).toBe(false);
+  });
+
+  it("runs on Workers Builds only for the opted-in branch", () => {
+    const base = { WORKERS_CI: "1", CF_DB_PUSH_BRANCH: "main" };
+
+    expect(
+      shouldRunPrebuildDbSetup({ ...base, WORKERS_CI_BRANCH: "main" }),
+    ).toBe(true);
+    expect(
+      shouldRunPrebuildDbSetup({ ...base, WORKERS_CI_BRANCH: "feat/x" }),
+    ).toBe(false);
+  });
+
+  it("skips on Workers Builds when either branch value is empty", () => {
+    expect(
+      shouldRunPrebuildDbSetup({ WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" }),
+    ).toBe(false);
+    expect(
+      shouldRunPrebuildDbSetup({ WORKERS_CI: "1", CF_DB_PUSH_BRANCH: "main" }),
+    ).toBe(false);
+    expect(
+      shouldRunPrebuildDbSetup({
+        WORKERS_CI: "1",
+        WORKERS_CI_BRANCH: "",
+        CF_DB_PUSH_BRANCH: "",
+      }),
+    ).toBe(false);
   });
 });

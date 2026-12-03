@@ -6,7 +6,10 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const nextConfig: NextConfig = {
   env: {
     // Versions the service worker URL so each deploy reinstalls it.
-    NEXT_PUBLIC_BUILD_ID: process.env.VERCEL_GIT_COMMIT_SHA ?? "dev",
+    NEXT_PUBLIC_BUILD_ID:
+      process.env.VERCEL_GIT_COMMIT_SHA ??
+      process.env.WORKERS_CI_COMMIT_SHA ??
+      "dev",
   },
   reactCompiler: true,
   images: {

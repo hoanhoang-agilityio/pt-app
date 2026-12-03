@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pt-app",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "pt-app",
+    },
+  ],
+  "images": {
+    "binding": "IMAGES",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  // Trial setup: no R2/KV/D1 bindings (free-tier friendly). unstable_cache and
+  // the Next incremental cache use OpenNext's default (no persistent cache).
+  // Secrets (TURSO_*, SESSION_SECRET, VAPID_*, ABLY_API_KEY, ...) are set with
+  // `wrangler secret put` or the dashboard, never in this file.
+}

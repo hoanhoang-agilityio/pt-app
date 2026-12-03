@@ -2,8 +2,10 @@ import { DEFAULT_LOCAL_DATABASE_URL, REQUIRED_ENV } from "@/constants/errors";
 import { MIN_SESSION_SECRET_LENGTH } from "@/constants/session";
 import { AppError } from "@/utils/errors";
 
-// Vercel sets VERCEL=1 on every build and function.
-const isVercel = () => Boolean(process.env.VERCEL);
+// Vercel sets VERCEL=1 on every build and function; Cloudflare Workers Builds
+// sets WORKERS_CI=1 during the build only (not at runtime).
+export const isHostedBuild = () =>
+  Boolean(process.env.VERCEL || process.env.WORKERS_CI);
 
 const readEnv = (name: string) => process.env[name]?.trim() || undefined;
 
@@ -39,7 +41,7 @@ export const getDatabaseConfig = () => {
     readEnv("TURSO_AUTH_TOKEN") ?? readEnv("DATABASE_AUTH_TOKEN");
 
   if (!url) {
-    if (isVercel()) {
+    if (isHostedBuild()) {
       throw new AppError(
         "CONFIG_MISSING",
         `Thiếu TURSO_DATABASE_URL (hoặc ${REQUIRED_ENV.DATABASE_URL}) — kết nối database Turso trong Vercel → Storage`,
@@ -48,14 +50,14 @@ export const getDatabaseConfig = () => {
     return { url: DEFAULT_LOCAL_DATABASE_URL, authToken: undefined };
   }
 
-  if (isVercel() && url.startsWith("file:")) {
+  if (isHostedBuild() && url.startsWith("file:")) {
     throw new AppError(
       "DB_FILE_UNAVAILABLE",
       `Database URL "${url}" là file SQLite; Vercel không có ổ đĩa ghi được, hãy dùng Turso (libsql://…)`,
     );
   }
 
-  if (isVercel() && !authToken) {
+  if (isHostedBuild() && !authToken) {
     throw new AppError(
       "CONFIG_MISSING",
       "Thiếu TURSO_AUTH_TOKEN (hoặc DATABASE_AUTH_TOKEN) để đăng nhập vào database Turso",

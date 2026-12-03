@@ -4,6 +4,7 @@ import {
   getDatabaseConfig,
   getSessionSecret,
   getSuperAdminCredentials,
+  isHostedBuild,
 } from "@/services/env";
 import { AppError } from "@/utils/errors";
 
@@ -139,5 +140,28 @@ describe("getSuperAdminCredentials", () => {
     clear();
 
     expect(getSuperAdminCredentials()).toEqual({ username: "", password: "" });
+  });
+});
+
+describe("isHostedBuild", () => {
+  it("is true on Vercel", () => {
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("WORKERS_CI", "");
+
+    expect(isHostedBuild()).toBe(true);
+  });
+
+  it("is true on Cloudflare Workers Builds", () => {
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("WORKERS_CI", "1");
+
+    expect(isHostedBuild()).toBe(true);
+  });
+
+  it("is false locally", () => {
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("WORKERS_CI", "");
+
+    expect(isHostedBuild()).toBe(false);
   });
 });

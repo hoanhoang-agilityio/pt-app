@@ -25,6 +25,7 @@ import { insertMissingSeedFoods } from "@/features/foods/services/seed-foods-ser
 import {
   describeDatabaseConfig,
   getSuperAdminCredentials,
+  isHostedBuild,
 } from "@/services/env";
 import { hashPassword } from "@/services/password";
 import { toUsernameKey } from "@/utils/username";
@@ -111,7 +112,7 @@ const verifyLegacyAdmins = async () => {
 };
 
 const setupDatabase = async () => {
-  if (IS_PREBUILD && !process.env.VERCEL) {
+  if (IS_PREBUILD && !isHostedBuild()) {
     // Local `pnpm build` must not touch the database.
     return;
   }

@@ -4,6 +4,9 @@ import {
   getDatabaseConfig,
   getSessionSecret,
   getSuperAdminCredentials,
+  isHostedBuild,
+  isHostedRuntime,
+  shouldRunPrebuildDbSetup,
 } from "@/services/env";
 import { AppError } from "@/utils/errors";
 
@@ -32,7 +35,10 @@ afterEach(() => {
 });
 
 describe("getDatabaseConfig", () => {
-  beforeEach(clearDatabaseEnv);
+  beforeEach(() => {
+    clearDatabaseEnv();
+    vi.stubEnv("WORKERS_CI", "");
+  });
 
   it("falls back to the local SQLite file outside Vercel", () => {
     vi.stubEnv("VERCEL", "");
@@ -139,5 +145,108 @@ describe("getSuperAdminCredentials", () => {
     clear();
 
     expect(getSuperAdminCredentials()).toEqual({ username: "", password: "" });
+  });
+});
+
+describe("isHostedBuild", () => {
+  it("is true on Vercel", () => {
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("WORKERS_CI", "");
+
+    expect(isHostedBuild()).toBe(true);
+  });
+
+  it("is true on Cloudflare Workers Builds", () => {
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("WORKERS_CI", "1");
+
+    expect(isHostedBuild()).toBe(true);
+  });
+
+  it("is false locally", () => {
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("WORKERS_CI", "");
+
+    expect(isHostedBuild()).toBe(false);
+  });
+});
+
+describe("isHostedRuntime", () => {
+  beforeEach(() => {
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("WORKERS_CI", "");
+    clearDatabaseEnv();
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("is true on Cloudflare Workers at runtime", () => {
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
+
+    expect(isHostedRuntime()).toBe(true);
+  });
+
+  it("is false for another user agent without hosted env vars", () => {
+    vi.stubGlobal("navigator", { userAgent: "node" });
+
+    expect(isHostedRuntime()).toBe(false);
+  });
+
+  it("is true when a hosted build variable is set", () => {
+    vi.stubGlobal("navigator", { userAgent: "node" });
+    vi.stubEnv("WORKERS_CI", "1");
+
+    expect(isHostedRuntime()).toBe(true);
+  });
+
+  it("makes a missing database URL throw on Workers", () => {
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
+
+    expect(catchError(getDatabaseConfig).code).toBe("CONFIG_MISSING");
+  });
+
+  it("rejects a SQLite file URL on Workers", () => {
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
+    vi.stubEnv("DATABASE_URL", "file:local.db");
+
+    expect(catchError(getDatabaseConfig).code).toBe("DB_FILE_UNAVAILABLE");
+  });
+});
+
+describe("shouldRunPrebuildDbSetup", () => {
+  it("always runs on Vercel", () => {
+    expect(shouldRunPrebuildDbSetup({ VERCEL: "1" })).toBe(true);
+  });
+
+  it("does not run locally", () => {
+    expect(shouldRunPrebuildDbSetup({})).toBe(false);
+  });
+
+  it("runs on Workers Builds only for the opted-in branch", () => {
+    const base = { WORKERS_CI: "1", CF_DB_PUSH_BRANCH: "main" };
+
+    expect(
+      shouldRunPrebuildDbSetup({ ...base, WORKERS_CI_BRANCH: "main" }),
+    ).toBe(true);
+    expect(
+      shouldRunPrebuildDbSetup({ ...base, WORKERS_CI_BRANCH: "feat/x" }),
+    ).toBe(false);
+  });
+
+  it("skips on Workers Builds when either branch value is empty", () => {
+    expect(
+      shouldRunPrebuildDbSetup({ WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" }),
+    ).toBe(false);
+    expect(
+      shouldRunPrebuildDbSetup({ WORKERS_CI: "1", CF_DB_PUSH_BRANCH: "main" }),
+    ).toBe(false);
+    expect(
+      shouldRunPrebuildDbSetup({
+        WORKERS_CI: "1",
+        WORKERS_CI_BRANCH: "",
+        CF_DB_PUSH_BRANCH: "",
+      }),
+    ).toBe(false);
   });
 });

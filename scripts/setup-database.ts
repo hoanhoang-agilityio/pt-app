@@ -25,6 +25,7 @@ import { insertMissingSeedFoods } from "@/features/foods/services/seed-foods-ser
 import {
   describeDatabaseConfig,
   getSuperAdminCredentials,
+  shouldRunPrebuildDbSetup,
 } from "@/services/env";
 import { hashPassword } from "@/services/password";
 import { toUsernameKey } from "@/utils/username";
@@ -111,8 +112,14 @@ const verifyLegacyAdmins = async () => {
 };
 
 const setupDatabase = async () => {
-  if (IS_PREBUILD && !process.env.VERCEL) {
-    // Local `pnpm build` must not touch the database.
+  if (IS_PREBUILD && !shouldRunPrebuildDbSetup()) {
+    // Local `pnpm build` and non-opted-in Cloudflare branch builds must not
+    // touch the database.
+    console.log(
+      process.env.WORKERS_CI
+        ? "▸ Bỏ qua bước database: nhánh này không khớp CF_DB_PUSH_BRANCH"
+        : "▸ Bỏ qua bước database khi build local",
+    );
     return;
   }
 

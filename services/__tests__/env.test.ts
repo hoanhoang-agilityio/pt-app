@@ -5,6 +5,7 @@ import {
   getSessionSecret,
   getSuperAdminCredentials,
   isHostedBuild,
+  isHostedRuntime,
 } from "@/services/env";
 import { AppError } from "@/utils/errors";
 
@@ -163,5 +164,48 @@ describe("isHostedBuild", () => {
     vi.stubEnv("WORKERS_CI", "");
 
     expect(isHostedBuild()).toBe(false);
+  });
+});
+
+describe("isHostedRuntime", () => {
+  beforeEach(() => {
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("WORKERS_CI", "");
+    clearDatabaseEnv();
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("is true on Cloudflare Workers at runtime", () => {
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
+
+    expect(isHostedRuntime()).toBe(true);
+  });
+
+  it("is false for another user agent without hosted env vars", () => {
+    vi.stubGlobal("navigator", { userAgent: "node" });
+
+    expect(isHostedRuntime()).toBe(false);
+  });
+
+  it("is true when a hosted build variable is set", () => {
+    vi.stubGlobal("navigator", { userAgent: "node" });
+    vi.stubEnv("WORKERS_CI", "1");
+
+    expect(isHostedRuntime()).toBe(true);
+  });
+
+  it("makes a missing database URL throw on Workers", () => {
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
+
+    expect(catchError(getDatabaseConfig).code).toBe("CONFIG_MISSING");
+  });
+
+  it("rejects a SQLite file URL on Workers", () => {
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
+    vi.stubEnv("DATABASE_URL", "file:local.db");
+
+    expect(catchError(getDatabaseConfig).code).toBe("DB_FILE_UNAVAILABLE");
   });
 });

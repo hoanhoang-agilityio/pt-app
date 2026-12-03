@@ -7,6 +7,14 @@ import { AppError } from "@/utils/errors";
 export const isHostedBuild = () =>
   Boolean(process.env.VERCEL || process.env.WORKERS_CI);
 
+// True at runtime on Cloudflare Workers (workerd sets this documented
+// navigator.userAgent) and wherever a hosted build runs. Guards that must never
+// fall back to a local file use this.
+export const isHostedRuntime = () =>
+  isHostedBuild() ||
+  (typeof navigator !== "undefined" &&
+    navigator.userAgent === "Cloudflare-Workers");
+
 const readEnv = (name: string) => process.env[name]?.trim() || undefined;
 
 // Optional: without it chat falls back to polling only.
@@ -41,7 +49,7 @@ export const getDatabaseConfig = () => {
     readEnv("TURSO_AUTH_TOKEN") ?? readEnv("DATABASE_AUTH_TOKEN");
 
   if (!url) {
-    if (isHostedBuild()) {
+    if (isHostedRuntime()) {
       throw new AppError(
         "CONFIG_MISSING",
         `Thiếu TURSO_DATABASE_URL (hoặc ${REQUIRED_ENV.DATABASE_URL}) — kết nối database Turso trong Vercel → Storage`,
@@ -50,14 +58,14 @@ export const getDatabaseConfig = () => {
     return { url: DEFAULT_LOCAL_DATABASE_URL, authToken: undefined };
   }
 
-  if (isHostedBuild() && url.startsWith("file:")) {
+  if (isHostedRuntime() && url.startsWith("file:")) {
     throw new AppError(
       "DB_FILE_UNAVAILABLE",
       `Database URL "${url}" là file SQLite; Vercel không có ổ đĩa ghi được, hãy dùng Turso (libsql://…)`,
     );
   }
 
-  if (isHostedBuild() && !authToken) {
+  if (isHostedRuntime() && !authToken) {
     throw new AppError(
       "CONFIG_MISSING",
       "Thiếu TURSO_AUTH_TOKEN (hoặc DATABASE_AUTH_TOKEN) để đăng nhập vào database Turso",
